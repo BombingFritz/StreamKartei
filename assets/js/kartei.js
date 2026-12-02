@@ -493,10 +493,11 @@
         return t;
     }
 
+    /** Nur abgelaufene Tage, ohne Nachkommastelle: 37,8 → „37 Tage“ (Nutzer, 2.12.2026). */
     function tageText(tage) {
         if (tage === null) return null;
-        var gerundet = Math.round(tage * 10) / 10;
-        return formatZahl(gerundet, gerundet % 1 ? 1 : 0) + (gerundet === 1 ? ' Tag' : ' Tage');
+        var voll = Math.floor(tage);
+        return formatZahl(voll) + (voll === 1 ? ' Tag' : ' Tage');
     }
 
     function istObjekt(wert) {
