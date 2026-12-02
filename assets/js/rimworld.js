@@ -173,7 +173,7 @@
         if (p.statusLabel && p.statusLabel !== 'in der Kolonie' && p.statusLabel !== 'verstorben') {
             reihe.appendChild(el('li', { className: 'stempel stempel-unterwegs', text: p.statusLabel }));
         }
-        if (p.viewerLinked) reihe.appendChild(el('li', { className: 'stempel stempel-zuschauer', text: 'Zuschauerfigur' }));
+        // Kein Stempel „Zuschauerfigur“: trifft auf fast alle zu (Nutzer, 2.12.2026).
         return reihe.childNodes.length ? reihe : null;
     }
 
@@ -201,13 +201,24 @@
         var formular = el('dl', { className: 'formular' });
         zeilen.forEach(function (z, i) { formular.appendChild(formularZeile(i + 1, z[0], z[1])); });
 
-        return el('article', { className: 'karte' + (p.viewerLinked ? ' karte-zuschauer' : '') },
+        // Angaben aufklappbar und beim Laden zu, damit auch 20 und mehr
+        // Kolonisten übersichtlich bleiben (Nutzer, 2.12.2026). Im Titel das Wichtigste.
+        var kurz = [];
+        if (p.ageBiological !== null) kurz.push(p.ageBiological + (p.ageBiological === 1 ? ' Jahr' : ' Jahre'));
+        if (p.mood !== null) kurz.push('Stimmung ' + Math.max(0, Math.min(100, Math.round(p.mood))) + ' %');
+        if (tage) kurz.push(tage + ' dabei');
+        var angaben = zeilen.length ? el('details', { className: 'akte angaben-block' },
+            el('summary', null, el('span', { className: 'akte-wort', text: 'Angaben' }), ' ',
+                el('span', { className: 'akte-inhalt', text: kurz.join(' · ') || zeilen.length + ' Zeilen' })),
+            el('div', null, formular)) : null;
+
+        return el('article', { className: 'karte' },
             el('div', { className: 'karte-kopf' },
                 el('p', { className: 'karte-formular', 'aria-hidden': 'true', text: 'Personalakte' }),
                 stempel(p)),
             el('h3', { className: 'karte-name', text: p.name }),
             p.title ? el('p', { className: 'karte-titel-rolle', text: p.title }) : null,
-            formular,
+            angaben,
             fertigkeiten(p),
             akte(p));
     }
@@ -227,7 +238,6 @@
             zeile.length ? el('p', { className: 'tafel-dienst', text: zeile.join(' · ') }) : null,
             p.diedLabel ? el('p', { className: 'tafel-tod' }, 'gestorben ', el('time', { text: p.diedLabel })) : null,
             tage ? el('p', { className: 'tafel-feindfahrten', text: tage + ' in der Kolonie' }) : null,
-            p.viewerLinked ? el('p', { className: 'tafel-orden', text: 'Zuschauerfigur' }) : null,
             merkmale.length ? el('p', { className: 'tafel-merkmale', text: merkmale.join(', ') }) : null,
             abschuesse ? el('p', { className: 'tafel-merkmale', text: 'Getötet: ' + abschuesse }) : null,
             akte(p, 'akte-tafel'));
