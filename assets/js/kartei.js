@@ -424,6 +424,59 @@
         return t && t !== p.name ? t : null;
     }
 
+    /** Römische Zahl für 1 bis 3999. */
+    function roemisch(n) {
+        var werte = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+            [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+        var t = '';
+        werte.forEach(function (w) { while (n >= w[0]) { t += w[1]; n -= w[0]; } });
+        return t;
+    }
+
+    /**
+     * Tag im RimWorld-Kalender aus einem Datumstext wie „7. Aprimay 5501“
+     * (auch englisch „7th of Aprimay, 5501“); null, wenn nicht lesbar.
+     * Ein Jahr hat vier Quadrume zu je 15 Tagen.
+     */
+    function rimworldTag(label) {
+        var m = /(\d{1,2})(?:\.|st|nd|rd|th)?\s*(?:of\s+)?(Aprimay|Jugust|Septober|Decembary),?\s*(\d{3,5})/i.exec(String(label || ''));
+        if (!m) return null;
+        var q = ['aprimay', 'jugust', 'septober', 'decembary'].indexOf(m[2].toLowerCase());
+        return Number(m[3]) * 60 + q * 15 + Number(m[1]);
+    }
+
+    /**
+     * Gleiche Namen durchnummerieren (Nutzer, 2.12.2026): Stirbt eine
+     * Zuschauerfigur, bekommt der Zuschauer eine neue mit demselben Namen.
+     * Teilen sich mehrere Figuren einen Namen, heißen sie „Rübe I“, „Rübe II“ …:
+     * erst die Verstorbenen nach Todestag (diedLabel; ist er nicht bei allen
+     * lesbar, in der Reihenfolge der Daten), dann die Lebenden. Setzt
+     * `anzeigeName` an jeder Person; einzelne Namen bleiben unverändert.
+     */
+    function nummeriereNamen(lebende, verstorbene) {
+        var gruppen = {};
+        var reihenfolge = [];
+        function dazu(p, tot, i) {
+            p.anzeigeName = p.name;
+            var schluessel = String(p.name || '').trim().toLocaleLowerCase('de');
+            if (!schluessel) return;
+            if (!gruppen[schluessel]) { gruppen[schluessel] = []; reihenfolge.push(schluessel); }
+            gruppen[schluessel].push({ p: p, tot: tot, i: i, tag: tot ? rimworldTag(p.diedLabel) : null });
+        }
+        (verstorbene || []).forEach(function (p, i) { dazu(p, true, i); });
+        (lebende || []).forEach(function (p, i) { dazu(p, false, i); });
+        reihenfolge.forEach(function (k) {
+            var g = gruppen[k];
+            if (g.length < 2) return;
+            var tote = g.filter(function (x) { return x.tot; });
+            var alleMitTag = tote.every(function (x) { return x.tag !== null; });
+            tote.sort(function (a, b) { return (alleMitTag ? a.tag - b.tag : 0) || a.i - b.i; });
+            tote.concat(g.filter(function (x) { return !x.tot; })).forEach(function (x, n) {
+                x.p.anzeigeName = x.p.name + ' ' + roemisch(n + 1);
+            });
+        });
+    }
+
     /** Leidenschaft als Stufe: 0 keine, 1 Interesse, 2 Leidenschaft (Text aus dem Spiel). */
     function leidenschaft(passion) {
         var t = String(passion || '').toLowerCase();
@@ -796,6 +849,9 @@
         normalisiereRimworld: normalisiereRimworld,
         normalisiereKolonie: normalisiereKolonie,
         vollerName: vollerName,
+        roemisch: roemisch,
+        rimworldTag: rimworldTag,
+        nummeriereNamen: nummeriereNamen,
         leidenschaft: leidenschaft,
         alterText: alterText,
         tageText: tageText,
