@@ -1,0 +1,242 @@
+/* RimWorld-Seite: Personalakten der Kolonisten und „Wir gedenken“ aus rimworld/pawns.json. */
+(function () {
+    'use strict';
+    var K = window.Kartei;
+    var el = K.el;
+    var wurzel = new URL('../', location.href);
+
+    var hinweise = document.getElementById('hinweise');
+    var seite = document.getElementById('seite');
+    var kolonistenZiel = document.getElementById('kolonisten-liste');
+    var verstorbeneZiel = document.getElementById('verstorbene');
+
+    // Links behalten den Beispielmodus.
+    [['zur-start', '../'], ['zur-start-fuss', '../'], ['zur-kolonie', 'kolonie/'], ['zur-kolonie-fuss', 'kolonie/']].forEach(function (l) {
+        var a = document.getElementById(l[0]);
+        if (a) a.setAttribute('href', K.mitModus(l[1]));
+    });
+
+    // ------------------------------------------------------------ Kopf
+
+    function setzeZeit(id, datum, mitAlter) {
+        var dd = document.getElementById(id);
+        dd.textContent = '';
+        if (!datum) { dd.textContent = 'unbekannt'; return; }
+        dd.appendChild(el('time', { datetime: datum.toISOString(), text: K.formatZeitpunkt(datum) }));
+        if (mitAlter) dd.appendChild(el('span', { className: 'alter', text: ' (' + K.formatVorher(datum) + ')' }));
+    }
+
+    function zeigeKopf(daten) {
+        setzeZeit('stand-gespeichert', daten.generatedAt, true);
+        setzeZeit('stand-veroeffentlicht', daten.publishedAt, false);
+        if (daten.gameVersion) {
+            document.getElementById('stand-version').textContent = daten.gameVersion;
+            document.getElementById('stand-version-zeile').hidden = false;
+        }
+    }
+
+    // ------------------------------------------------------- Bausteine
+
+    function formularZeile(nr, beschriftung, wert) {
+        return el('div', { className: 'zeile' },
+            el('dt', null, el('span', { className: 'zeile-nr', 'aria-hidden': 'true', text: String(nr) }), el('span', { text: beschriftung })),
+            el('dd', null, wert));
+    }
+
+    /** Stimmung als Zahl mit kleinem Balken. */
+    function stimmungWert(mood) {
+        var p = Math.max(0, Math.min(100, Math.round(mood)));
+        var art = p < 25 ? 'schlecht' : (p < 50 ? 'mittel' : 'gut');
+        return el('span', { className: 'stimmung' },
+            el('span', { className: 'stimmung-balken', 'aria-hidden': 'true' },
+                el('span', { className: 'stimmung-fuellung stimmung-' + art, style: null, 'data-wert': String(p) })),
+            el('span', { text: p + ' %' }));
+    }
+
+    function abschuesseText(p) {
+        var teile = [];
+        if (p.killsHumanlike !== null) teile.push(p.killsHumanlike + (p.killsHumanlike === 1 ? ' Mensch' : ' Menschen'));
+        if (p.killsAnimals !== null) teile.push(p.killsAnimals + (p.killsAnimals === 1 ? ' Tier' : ' Tiere'));
+        return teile.length ? teile.join(', ') : null;
+    }
+
+    function gesundheitText(p) {
+        if (!p.health.length) return null;
+        return p.health.map(function (h) { return h.part ? h.label + ' (' + h.part + ')' : h.label; }).join(', ');
+    }
+
+    function beziehungenText(p) {
+        if (!p.relations.length) return null;
+        return p.relations.map(function (r) { return r.label + ': ' + r.other; }).join(', ');
+    }
+
+    /** Fertigkeiten als Liste mit Balken (Stufe 0–20) und Leidenschaft. */
+    function fertigkeiten(p) {
+        if (!p.skills.length) return null;
+        var liste = el('ul', { className: 'fertigkeiten' });
+        p.skills.forEach(function (s) {
+            var stufe = K.leidenschaft(s.passion);
+            var level = s.level === null ? 0 : Math.max(0, Math.min(20, s.level));
+            var zeile = el('li', { className: 'fertigkeit' + (s.disabled ? ' fertigkeit-gesperrt' : '') + (stufe ? ' fertigkeit-leidenschaft-' + stufe : '') },
+                el('span', { className: 'fertigkeit-name', text: s.name }),
+                el('span', { className: 'fertigkeit-balken', 'aria-hidden': 'true' },
+                    el('span', { className: 'fertigkeit-fuellung', 'data-wert': String(level) })),
+                el('span', { className: 'fertigkeit-wert', text: s.disabled ? 'gesperrt' : (s.level === null ? '–' : String(s.level)) }),
+                el('span', { className: 'fertigkeit-flamme', title: s.passion || '', text: stufe === 2 ? '▲▲' : (stufe === 1 ? '▲' : '') }));
+            if (stufe && s.passion) zeile.setAttribute('aria-label', s.name + ': ' + (s.disabled ? 'gesperrt' : 'Stufe ' + s.level) + ', ' + s.passion);
+            liste.appendChild(zeile);
+        });
+        return el('div', { className: 'fertigkeiten-block' },
+            el('h4', { className: 'merkmale-titel', text: 'Fertigkeiten' }),
+            liste,
+            el('p', { className: 'fertigkeiten-legende', text: '▲ Interesse · ▲▲ Leidenschaft' }));
+    }
+
+    /** Balken nach dem Einhängen setzen (Breite aus data-wert, ohne Inline-HTML). */
+    function setzeBalken(wurzelKnoten) {
+        wurzelKnoten.querySelectorAll('.fertigkeit-fuellung').forEach(function (f) {
+            f.style.width = (Number(f.getAttribute('data-wert')) / 20 * 100) + '%';
+        });
+        wurzelKnoten.querySelectorAll('.stimmung-fuellung').forEach(function (f) {
+            f.style.width = Number(f.getAttribute('data-wert')) + '%';
+        });
+    }
+
+    /** Aufklappbare Akte: Lebenslauf (Kindheit, Erwachsenenalter). */
+    function akte(p, extraKlasse) {
+        var abschnitte = [['Kindheit', p.childhood], ['Erwachsenenalter', p.adulthood]].filter(function (a) { return a[1]; });
+        if (!abschnitte.length) return null;
+        var inhalt = el('div', { className: 'lebenslauf' });
+        abschnitte.forEach(function (a) {
+            inhalt.appendChild(el('h4', { className: 'merkmale-titel' }, a[0] + (a[1].title ? ': ' : ''), a[1].title ? el('span', { className: 'lebenslauf-titel', text: a[1].title }) : null));
+            a[1].description.forEach(function (absatz) { inhalt.appendChild(el('p', { text: absatz })); });
+        });
+        return el('details', { className: 'akte' + (extraKlasse ? ' ' + extraKlasse : '') },
+            el('summary', null, el('span', { className: 'akte-wort', text: 'Akte' }), ' ', el('span', { className: 'akte-inhalt', text: 'Lebenslauf' })),
+            inhalt);
+    }
+
+    function stempel(p) {
+        var reihe = el('ul', { className: 'stempel-reihe' });
+        if (p.statusLabel && p.statusLabel !== 'in der Kolonie' && p.statusLabel !== 'verstorben') {
+            reihe.appendChild(el('li', { className: 'stempel stempel-unterwegs', text: p.statusLabel }));
+        }
+        if (p.viewerLinked) reihe.appendChild(el('li', { className: 'stempel stempel-zuschauer', text: 'Zuschauerfigur' }));
+        return reihe.childNodes.length ? reihe : null;
+    }
+
+    /** Personalakte eines Kolonisten. */
+    function karte(p) {
+        var zeilen = [];
+        var voll = K.vollerName(p);
+        if (voll) zeilen.push(['Name', voll]);
+        if (p.genderLabel) zeilen.push(['Geschlecht', p.genderLabel]);
+        var alter = K.alterText(p);
+        if (alter) zeilen.push(['Alter', alter]);
+        if (p.xenotype) zeilen.push(['Xenotyp', p.xenotype]);
+        if (p.mood !== null) zeilen.push(['Stimmung', stimmungWert(p.mood)]);
+        var tage = K.tageText(p.daysAsColonist);
+        if (tage) zeilen.push(['In der Kolonie', tage]);
+        if (p.traits.length) zeilen.push(['Eigenschaften', p.traits.join(', ')]);
+        var gesundheit = gesundheitText(p);
+        if (gesundheit) zeilen.push(['Gesundheit', gesundheit]);
+        if (p.weapon) zeilen.push(['Waffe', p.weapon]);
+        if (p.apparel.length) zeilen.push(['Kleidung', p.apparel.join(', ')]);
+        var beziehungen = beziehungenText(p);
+        if (beziehungen) zeilen.push(['Beziehungen', beziehungen]);
+        var abschuesse = abschuesseText(p);
+        if (abschuesse) zeilen.push(['Getötet', abschuesse]);
+        var formular = el('dl', { className: 'formular' });
+        zeilen.forEach(function (z, i) { formular.appendChild(formularZeile(i + 1, z[0], z[1])); });
+
+        return el('article', { className: 'karte' + (p.viewerLinked ? ' karte-zuschauer' : '') },
+            el('div', { className: 'karte-kopf' },
+                el('p', { className: 'karte-formular', 'aria-hidden': 'true', text: 'Personalakte' }),
+                stempel(p)),
+            el('h3', { className: 'karte-name', text: p.name }),
+            p.title ? el('p', { className: 'karte-titel-rolle', text: p.title }) : null,
+            formular,
+            fertigkeiten(p),
+            akte(p));
+    }
+
+    /** Eintrag unter „Wir gedenken“. */
+    function gedenkEintrag(p) {
+        var zeile = [];
+        if (p.title) zeile.push(p.title);
+        var alter = K.alterText(p);
+        if (alter) zeile.push(alter);
+        var tage = K.tageText(p.daysAsColonist);
+        var merkmale = p.traits.slice();
+        var abschuesse = abschuesseText(p);
+        return el('li', { className: 'tafel' },
+            el('p', { className: 'tafel-name', text: p.name }),
+            K.vollerName(p) ? el('p', { className: 'tafel-dienst', text: K.vollerName(p) }) : null,
+            zeile.length ? el('p', { className: 'tafel-dienst', text: zeile.join(' · ') }) : null,
+            p.diedLabel ? el('p', { className: 'tafel-tod' }, 'gestorben ', el('time', { text: p.diedLabel })) : null,
+            tage ? el('p', { className: 'tafel-feindfahrten', text: tage + ' in der Kolonie' }) : null,
+            p.viewerLinked ? el('p', { className: 'tafel-orden', text: 'Zuschauerfigur' }) : null,
+            merkmale.length ? el('p', { className: 'tafel-merkmale', text: merkmale.join(', ') }) : null,
+            abschuesse ? el('p', { className: 'tafel-merkmale', text: 'Getötet: ' + abschuesse }) : null,
+            akte(p, 'akte-tafel'));
+    }
+
+    // ------------------------------------------------------- Aufbau
+
+    function zeigeKolonisten(liste) {
+        kolonistenZiel.textContent = '';
+        document.getElementById('kolonisten-anzahl').textContent = liste.length ? '(' + liste.length + ')' : '';
+        if (!liste.length) {
+            kolonistenZiel.appendChild(K.hinweis('info', 'Keine Kolonisten im Stand.', 'Die Mod hat keine Kolonisten gemeldet.'));
+            return;
+        }
+        liste.forEach(function (p) { kolonistenZiel.appendChild(karte(p)); });
+        setzeBalken(kolonistenZiel);
+    }
+
+    function zeigeVerstorbene(liste) {
+        var abschnitt = document.getElementById('gedenken');
+        verstorbeneZiel.textContent = '';
+        abschnitt.hidden = liste.length === 0;
+        document.getElementById('sprung-gedenken').hidden = liste.length === 0;
+        if (!liste.length) return;
+        document.getElementById('gedenken-satz').textContent = 'Wir gedenken: ' + liste.map(function (p) { return p.name; }).join(', ') + '.';
+        liste.forEach(function (p) { verstorbeneZiel.appendChild(gedenkEintrag(p)); });
+    }
+
+    // ------------------------------------------------------- Laden
+
+    function zeige(ergebnis) {
+        var daten = K.normalisiereRimworld(ergebnis.json);
+        hinweise.textContent = '';
+        if (ergebnis.beispiel) hinweise.appendChild(K.beispielHinweis(ergebnis.grund));
+        var schema = K.schemaHinweis(daten.schema);
+        if (schema) hinweise.appendChild(schema);
+        if (K.istAlt(daten.generatedAt)) {
+            hinweise.appendChild(K.hinweis('info', 'Länger nicht gespielt.',
+                daten.generatedAt
+                    ? 'Der letzte Stand ist vom ' + K.formatZeitpunkt(daten.generatedAt) + ' (' + K.formatVorher(daten.generatedAt) + '). Seitdem kann sich in der Kolonie einiges geändert haben.'
+                    : 'Wann der Stand erstellt wurde, ist nicht bekannt.'));
+        }
+        zeigeKopf(daten);
+        zeigeKolonisten(daten.colonists);
+        zeigeVerstorbene(daten.deceased);
+        seite.hidden = false;
+    }
+
+    function lade() {
+        hinweise.textContent = '';
+        hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Personalakten …' }));
+        K.ladeDaten('rimworld/pawns.json', wurzel).then(zeige).catch(function (fehler) {
+            hinweise.textContent = '';
+            seite.hidden = true;
+            ['stand-gespeichert', 'stand-veroeffentlicht'].forEach(function (id) {
+                document.getElementById(id).textContent = 'unbekannt';
+            });
+            hinweise.appendChild(K.fehlerHinweis(fehler, lade));
+            if (window.console) console.warn('Stream-Kartei:', fehler);
+        });
+    }
+
+    lade();
+})();

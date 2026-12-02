@@ -219,6 +219,70 @@ index.games.forEach(g => {
     pruefe(Object.prototype.hasOwnProperty.call(K.SPIELSEITEN, g.game), 'Seite für ' + g.game + ' vorhanden');
 });
 
+// ------------------------------------------------------------ RimWorld (Stufe 2)
+// Vertrag: Server-Spec stream-kartei.md, „Stufe 2: RimWorld“.
+
+const VERBOTEN_RIMWORLD = ['linkedUserId', 'twitchLogin', 'twitchName', 'login', 'userLogin', 'userName', 'displayName', 'file', 'fileName'];
+
+function pruefeRimworldPerson(p, wo, verstorben) {
+    pruefe(p && typeof p === 'object', wo + ': Objekt');
+    pruefe(typeof p.name === 'string' && p.name.trim() !== '', wo + ': name nicht leer');
+    ['nameFirst', 'nameNick', 'nameLast', 'title', 'genderLabel', 'xenotype', 'statusLabel', 'weapon', 'diedLabel'].forEach(f =>
+        pruefe(p[f] === undefined || istTextOderNull(p[f]), wo + ': ' + f + ' Text oder null'));
+    ['ageBiological', 'ageChronological', 'mood', 'killsHumanlike', 'killsAnimals', 'daysAsColonist'].forEach(f =>
+        pruefe(p[f] === undefined || istZahlOderNull(p[f]), wo + ': ' + f + ' Zahl oder null'));
+    ['childhood', 'adulthood'].forEach(f => pruefe(p[f] === undefined || p[f] === null ||
+        (typeof p[f] === 'object' && istTextOderNull(p[f].title) && istTextOderNull(p[f].description)), wo + ': ' + f + ' {title, description} oder null'));
+    pruefe(p.traits === undefined || istTextListe(p.traits), wo + ': traits Textliste');
+    pruefe(p.apparel === undefined || istTextListe(p.apparel), wo + ': apparel Textliste');
+    pruefe(p.skills === undefined || (Array.isArray(p.skills) && p.skills.every(s => typeof s.name === 'string' && istZahlOderNull(s.level) && typeof s.disabled === 'boolean')), wo + ': skills [{name, level, passion, disabled}]');
+    pruefe(p.health === undefined || (Array.isArray(p.health) && p.health.every(h => typeof h.label === 'string' && istTextOderNull(h.part))), wo + ': health [{label, part}]');
+    pruefe(p.relations === undefined || (Array.isArray(p.relations) && p.relations.every(r => typeof r.label === 'string' && typeof r.other === 'string')), wo + ': relations [{label, other}]');
+    pruefe(p.viewerLinked === undefined || typeof p.viewerLinked === 'boolean', wo + ': viewerLinked Wahrheitswert');
+    VERBOTEN_RIMWORLD.forEach(f => pruefe(!Object.prototype.hasOwnProperty.call(p, f), wo + ': Feld „' + f + '“ gehört nicht in die veröffentlichten Daten'));
+    if (verstorben) pruefe(p.mood === null || p.mood === undefined, wo + ': Verstorbene ohne Stimmung');
+}
+
+function pruefeRimworldDateien(pawnsDatei, colonyDatei, alsBeispiel) {
+    const vorher = fehler;
+    const pn = path.relative(WURZEL, pawnsDatei) || pawnsDatei;
+    const cn = path.relative(WURZEL, colonyDatei) || colonyDatei;
+    const p = lies(pawnsDatei);
+    const c = lies(colonyDatei);
+    [[p, pn], [c, cn]].forEach(([j, n]) => {
+        pruefe(j.schemaVersion === 1 && j.game === 'rimworld', n + ': schemaVersion 1, game rimworld');
+        pruefe(j.generatedAt === undefined || j.generatedAt === null || istIso(j.generatedAt), n + ': generatedAt ISO');
+        pruefe(istIso(j.publishedAt), n + ': publishedAt ISO');
+        pruefe(!/linkedUserId/.test(JSON.stringify(j)), n + ': nirgends linkedUserId');
+    });
+    pruefe(Array.isArray(p.colonists) && Array.isArray(p.deceased), pn + ': colonists und deceased Listen');
+    (p.colonists || []).forEach((x, i) => pruefeRimworldPerson(x, pn + ' colonists[' + i + '] ' + x.name, false));
+    (p.deceased || []).forEach((x, i) => pruefeRimworldPerson(x, pn + ' deceased[' + i + '] ' + x.name, true));
+    ['colonyName', 'factionName', 'dateLabel', 'storyteller', 'difficulty', 'biome'].forEach(f => pruefe(c[f] === undefined || istTextOderNull(c[f]), cn + ': ' + f + ' Text oder null'));
+    ['daysPassed', 'colonists', 'prisoners', 'animals', 'deceased', 'averageMood'].forEach(f => pruefe(c[f] === undefined || istZahlOderNull(c[f]), cn + ': ' + f + ' Zahl oder null'));
+    pruefe(c.wealth === undefined || c.wealth === null || ['total', 'items', 'buildings', 'pawns'].every(f => istZahlOderNull(c.wealth[f])), cn + ': wealth Zahlen');
+    pruefe(c.colonyKarma === undefined || c.colonyKarma === null || (istZahlOderNull(c.colonyKarma.value) && istTextOderNull(c.colonyKarma.label)), cn + ': colonyKarma {value, label} oder null');
+    pruefe(c.mods === undefined || istTextListe(c.mods), cn + ': mods Textliste');
+    if (alsBeispiel) {
+        pruefe(p.colonists.length >= 3 && p.deceased.length >= 1, pn + ': mehrere Kolonisten und mindestens ein Verstorbener');
+        pruefe(p.colonists.some(x => x.viewerLinked) && p.colonists.some(x => !x.viewerLinked), pn + ': mit und ohne Zuschauerfigur');
+        pruefe(p.colonists.some(x => x.statusLabel && x.statusLabel !== 'in der Kolonie'), pn + ': jemand unterwegs');
+        pruefe(p.colonists.some(x => (x.skills || []).some(s => s.disabled)), pn + ': gesperrte Fertigkeit');
+        pruefe(c.colonists === p.colonists.length && c.deceased === p.deceased.length, cn + ': Zahlen passen zu pawns.json');
+    }
+    if (fehler === vorher) ok(pn + ' und ' + cn + ' (' + (p.colonists || []).length + ' Kolonisten, ' + (p.deceased || []).length + ' verstorben)');
+}
+
+pruefeRimworldDateien(path.join(WURZEL, 'beispiel', 'rimworld', 'pawns.json'), path.join(WURZEL, 'beispiel', 'rimworld', 'colony.json'), true);
+(function rimworldIndex() {
+    const r = index.games.find(g => g.game === 'rimworld');
+    pruefe(!!r, 'beispiel/index.json: Eintrag rimworld');
+    if (r) {
+        pruefe(r.path === 'rimworld/pawns.json' && r.colonyPath === 'rimworld/colony.json', 'beispiel/index.json: Pfade für RimWorld wie im Vertrag');
+        pruefe(r.savedAt === lies(path.join(WURZEL, 'beispiel', 'rimworld', 'pawns.json')).generatedAt, 'beispiel/index.json: savedAt = generatedAt von pawns.json');
+    }
+})();
+
 // Optional echte Dateien vom Server prüfen.
 const extra = process.argv.slice(2);
 if (extra[0]) pruefeCrewDatei(path.resolve(extra[0]), false);
@@ -271,10 +335,11 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     try { K.normalisiereIndex(null); } catch (e) { warfFehler = true; }
     pruefe(warfFehler, 'index.json null wird abgelehnt');
 
-    const idx = K.normalisiereIndex({ schemaVersion: 1, games: [{ game: 'uboat', title: 'UBOAT' }, { game: 'rimworld' }, { game: 'constructor' }] });
+    const idx = K.normalisiereIndex({ schemaVersion: 1, games: [{ game: 'uboat', title: 'UBOAT' }, { game: 'stellaris' }, { game: 'constructor' }, { game: 'rimworld', title: 'RimWorld' }] });
     pruefe(idx.games[0].seite === 'uboat/', 'UBOAT hat eine Seite');
-    pruefe(idx.games[1].seite === null && idx.games[1].title === 'rimworld', 'unbekanntes Spiel ohne Seite, Titel aus Schlüssel');
+    pruefe(idx.games[1].seite === null && idx.games[1].title === 'stellaris', 'unbekanntes Spiel ohne Seite, Titel aus Schlüssel');
     pruefe(idx.games[2].seite === null, 'kein Zugriff auf Object-Prototyp über game');
+    pruefe(idx.games[3].seite === 'rimworld/', 'RimWorld hat eine Seite');
 
     // Datum und Zeit
     pruefe(K.formatKalenderdatum(K.kalenderdatum('1942-03-02')) === '2. März 1942', 'Kalenderdatum deutsch');
@@ -363,6 +428,31 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(mg[0].mods[0].name === 'Typ IX' && mg[1].mods[0].link && !mg[1].mods[1].link, 'Mods: DLC-Name, Link nur mit gültiger Nummer');
     pruefe(K.gruppiereMods(null).length === 0, 'Mods null: keine Gruppen');
 
+    // RimWorld: Aufbereitung verträgt fehlende und kaputte Felder
+    const rw = K.normalisiereRimworld({ schemaVersion: 1, colonists: [
+        { name: 'Kiwi', nameFirst: 'Karla', nameNick: 'Kiwi', nameLast: 'Weber', ageBiological: 31, ageChronological: 95, mood: 64,
+          skills: [{ name: 'Pflanzen', level: 9, passion: 'Leidenschaft' }, { level: 3 }, null], health: [{ label: 'Narbe', part: null }, {}],
+          relations: [{ label: 'Schwester', other: 'Rolf' }, { label: 'x' }], childhood: { title: 'Bauernkind', description: 'A\nB' }, adulthood: {},
+          viewerLinked: 'ja', linkedUserId: '123', unbekannt: 1 },
+        null, { nameFirst: 'Ohne' }
+    ], deceased: 'kaputt' });
+    pruefe(rw.colonists.length === 2 && rw.deceased.length === 0, 'RimWorld: ungültige Einträge und Listen entfallen');
+    const kiwi = rw.colonists[0];
+    pruefe(kiwi.skills.length === 1 && kiwi.health.length === 1 && kiwi.relations.length === 1, 'RimWorld: Teil-Listen bereinigt');
+    pruefe(kiwi.childhood.description.length === 2 && kiwi.adulthood === null, 'RimWorld: Lebenslauf in Absätzen, leerer Abschnitt null');
+    pruefe(kiwi.viewerLinked === false && !('linkedUserId' in kiwi), 'RimWorld: viewerLinked nur bei true, linkedUserId nie übernommen');
+    pruefe(rw.colonists[1].name === 'Unbekannt', 'RimWorld: fehlender Name wird „Unbekannt“');
+    pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
+    pruefe(K.alterText(kiwi) === '31 Jahre (chronologisch 95)' && K.alterText({ ageBiological: 1, ageChronological: 1 }) === '1 Jahr', 'RimWorld: Alter');
+    pruefe(K.leidenschaft('Leidenschaft') === 2 && K.leidenschaft('Interesse') === 1 && K.leidenschaft('keine') === 0 && K.leidenschaft(null) === 0, 'RimWorld: Leidenschaft');
+    pruefe(K.tageText(37.24) === '37,2 Tage' && K.tageText(1) === '1 Tag' && K.tageText(null) === null, 'RimWorld: Tage');
+    let rwFehler = false;
+    try { K.normalisiereRimworld([]); } catch (e) { rwFehler = true; }
+    pruefe(rwFehler, 'RimWorld: pawns.json als Liste wird abgelehnt');
+    const ko = K.normalisiereKolonie({ colonyName: 'Spargelhof', wealth: { total: '100', items: 'x' }, colonyKarma: { label: null, value: null }, mods: ['A', '', 3], colonists: 4.5 });
+    pruefe(ko.wealth.total === 100 && ko.wealth.items === null && ko.colonyKarma === null && ko.mods.join(',') === 'A,3' && ko.colonists === null, 'Kolonie: Werte aufbereitet');
+    pruefe(K.normalisiereKolonie({}).wealth === null && K.normalisiereKolonie({}).mods.length === 0, 'Kolonie: fehlende Felder');
+
     if (fehler === vorher) ok('Hilfen in assets/js/kartei.js');
 })();
 
@@ -370,7 +460,8 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 
 (function seiten() {
     const vorher = fehler;
-    const dateien = ['index.html', 'uboat/index.html', 'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js'];
+    const dateien = ['index.html', 'uboat/index.html', 'rimworld/index.html', 'rimworld/kolonie/index.html',
+        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js'];
     dateien.forEach(d => {
         const inhalt = fs.readFileSync(path.join(WURZEL, d), 'utf8');
         pruefe(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(inhalt), d + ': kein HTML aus Daten');

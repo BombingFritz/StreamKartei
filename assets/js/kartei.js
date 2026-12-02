@@ -30,7 +30,7 @@
     var ZEITZONE = 'Europe/Berlin';
 
     /** Seiten, die es schon gibt (Schlüssel = `game` aus index.json). */
-    var SPIELSEITEN = { uboat: 'uboat/' };
+    var SPIELSEITEN = { uboat: 'uboat/', rimworld: 'rimworld/' };
 
     // ---------------------------------------------------------------- Werte
 
@@ -312,6 +312,138 @@
             }
         });
         return gruppen.filter(function (g) { return g.mods.length > 0; });
+    }
+
+    // ------------------------------------------------------ RimWorld (Stufe 2)
+    // Format: Server-Spec stream-kartei.md, „Stufe 2: RimWorld“; Feldbeschreibungen
+    // in der Mod (BombingFritz/TwitchCompanion_RimWorld, docs/specs/kartei.md).
+
+    function lebenslaufAbschnitt(a) {
+        if (!istObjekt(a)) return null;
+        var titel = text(a.title);
+        var beschreibung = absaetze(a.description);
+        if (titel === null && !beschreibung.length) return null;
+        return { title: titel, description: beschreibung };
+    }
+
+    function rimworldPerson(p) {
+        var skills = Array.isArray(p.skills) ? p.skills.filter(istObjekt).map(function (s) {
+            var name = text(s.name);
+            if (name === null) return null;
+            return { name: name, level: zahl(s.level), passion: text(s.passion), disabled: s.disabled === true };
+        }).filter(function (s) { return s !== null; }) : [];
+        var health = Array.isArray(p.health) ? p.health.filter(istObjekt).map(function (h) {
+            return { label: text(h.label), part: text(h.part) };
+        }).filter(function (h) { return h.label !== null; }) : [];
+        var relations = Array.isArray(p.relations) ? p.relations.filter(istObjekt).map(function (r) {
+            return { label: text(r.label), other: text(r.other) };
+        }).filter(function (r) { return r.label !== null && r.other !== null; }) : [];
+        return {
+            name: text(p.name) || 'Unbekannt',
+            nameFirst: text(p.nameFirst),
+            nameNick: text(p.nameNick),
+            nameLast: text(p.nameLast),
+            title: text(p.title),
+            genderLabel: text(p.genderLabel),
+            ageBiological: ganzzahlOderNull(p.ageBiological),
+            ageChronological: ganzzahlOderNull(p.ageChronological),
+            xenotype: text(p.xenotype),
+            statusLabel: text(p.statusLabel),
+            mood: zahl(p.mood),
+            childhood: lebenslaufAbschnitt(p.childhood),
+            adulthood: lebenslaufAbschnitt(p.adulthood),
+            traits: textListe(p.traits),
+            skills: skills,
+            health: health,
+            weapon: text(p.weapon),
+            apparel: textListe(p.apparel),
+            relations: relations,
+            killsHumanlike: ganzzahlOderNull(p.killsHumanlike),
+            killsAnimals: ganzzahlOderNull(p.killsAnimals),
+            daysAsColonist: zahl(p.daysAsColonist),
+            viewerLinked: p.viewerLinked === true,
+            diedLabel: text(p.diedLabel)
+        };
+    }
+
+    function rimworldPersonen(liste) {
+        if (!Array.isArray(liste)) return [];
+        return liste.filter(istObjekt).map(rimworldPerson);
+    }
+
+    /** rimworld/pawns.json → aufbereitet. Wirft bei unbrauchbarer Form. */
+    function normalisiereRimworld(json) {
+        if (!istObjekt(json)) throw new Error('pawns.json ist kein Objekt');
+        return {
+            schema: schemaInfo(json),
+            game: text(json.game),
+            gameVersion: text(json.gameVersion),
+            generatedAt: zeitpunkt(json.generatedAt),
+            publishedAt: zeitpunkt(json.publishedAt),
+            colonists: rimworldPersonen(json.colonists),
+            deceased: rimworldPersonen(json.deceased)
+        };
+    }
+
+    /** rimworld/colony.json → aufbereitet. Wirft bei unbrauchbarer Form. */
+    function normalisiereKolonie(json) {
+        if (!istObjekt(json)) throw new Error('colony.json ist kein Objekt');
+        var w = istObjekt(json.wealth) ? json.wealth : null;
+        var karma = istObjekt(json.colonyKarma) ? { value: zahl(json.colonyKarma.value), label: text(json.colonyKarma.label) } : null;
+        return {
+            schema: schemaInfo(json),
+            game: text(json.game),
+            gameVersion: text(json.gameVersion),
+            generatedAt: zeitpunkt(json.generatedAt),
+            publishedAt: zeitpunkt(json.publishedAt),
+            colonyName: text(json.colonyName),
+            factionName: text(json.factionName),
+            dateLabel: text(json.dateLabel),
+            daysPassed: zahl(json.daysPassed),
+            storyteller: text(json.storyteller),
+            difficulty: text(json.difficulty),
+            biome: text(json.biome),
+            wealth: w ? { total: zahl(w.total), items: zahl(w.items), buildings: zahl(w.buildings), pawns: zahl(w.pawns) } : null,
+            colonists: ganzzahlOderNull(json.colonists),
+            prisoners: ganzzahlOderNull(json.prisoners),
+            animals: ganzzahlOderNull(json.animals),
+            deceased: ganzzahlOderNull(json.deceased),
+            averageMood: zahl(json.averageMood),
+            colonyKarma: karma && (karma.value !== null || karma.label) ? karma : null,
+            mods: textListe(json.mods)
+        };
+    }
+
+    /** „Karla „Kiwi“ Weber“ aus Vor-, Spitz- und Nachname; null, wenn nichts dazukommt. */
+    function vollerName(p) {
+        var teile = [];
+        if (p.nameFirst) teile.push(p.nameFirst);
+        if (p.nameNick && p.nameNick !== p.nameFirst && p.nameNick !== p.nameLast) teile.push('„' + p.nameNick + '“');
+        if (p.nameLast) teile.push(p.nameLast);
+        var t = teile.join(' ');
+        return t && t !== p.name ? t : null;
+    }
+
+    /** Leidenschaft als Stufe: 0 keine, 1 Interesse, 2 Leidenschaft (Text aus dem Spiel). */
+    function leidenschaft(passion) {
+        var t = String(passion || '').toLowerCase();
+        if (/leidenschaft|burning|major/.test(t)) return 2;
+        if (/interesse|minor/.test(t)) return 1;
+        return 0;
+    }
+
+    /** Alter: „31 Jahre“ bzw. „31 Jahre (geboren vor 95 Jahren)“, wenn chronologisch abweicht. */
+    function alterText(p) {
+        if (p.ageBiological === null) return null;
+        var t = p.ageBiological + (p.ageBiological === 1 ? ' Jahr' : ' Jahre');
+        if (p.ageChronological !== null && p.ageChronological !== p.ageBiological) t += ' (chronologisch ' + p.ageChronological + ')';
+        return t;
+    }
+
+    function tageText(tage) {
+        if (tage === null) return null;
+        var gerundet = Math.round(tage * 10) / 10;
+        return formatZahl(gerundet, gerundet % 1 ? 1 : 0) + (gerundet === 1 ? ' Tag' : ' Tage');
     }
 
     function istObjekt(wert) {
@@ -636,6 +768,12 @@
         dlcName: dlcName,
         steamLink: steamLink,
         gruppiereMods: gruppiereMods,
+        normalisiereRimworld: normalisiereRimworld,
+        normalisiereKolonie: normalisiereKolonie,
+        vollerName: vollerName,
+        leidenschaft: leidenschaft,
+        alterText: alterText,
+        tageText: tageText,
         gruppiereLeistungen: gruppiereLeistungen,
         schiffsname: schiffsname,
         summeBrt: summeBrt,
