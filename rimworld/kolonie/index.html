@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Statistik unserer RimWorld-Kolonie: Wohlstand, Bewohner, Stimmung und aktive Mods">
+    <title>Statistik der Kolonie – RimWorld</title>
+    <!-- Vorschau beim Verlinken (Discord, Messenger usw.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://bombingfritz.github.io/StreamKartei/rimworld/kolonie/">
+    <meta property="og:title" content="Statistik der Kolonie – RimWorld">
+    <meta property="og:description" content="Statistik unserer RimWorld-Kolonie: Wohlstand, Bewohner, Stimmung und aktive Mods">
+    <meta property="og:image" content="https://bombingfritz.github.io/StreamKartei/assets/img/vorschau.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aktenordner mit der Aufschrift Streamkartei und dem bF-Logo von BombingFritz">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="stylesheet" href="../../assets/css/kartei.css">
+</head>
+<body class="seite-rimworld seite-kolonie">
+    <header class="kopf">
+        <div class="kopf-innen">
+            <p class="kopf-marke"><a href="../" id="zur-akten">← Personalakten</a></p>
+            <h1>RimWorld <span class="kopf-unter">Statistik der Kolonie</span></h1>
+            <dl class="kopf-stand" id="stand" aria-live="polite">
+                <div><dt>Stand vom</dt><dd id="stand-gespeichert">…</dd></div>
+                <div><dt>veröffentlicht</dt><dd id="stand-veroeffentlicht">…</dd></div>
+                <div id="stand-version-zeile" hidden><dt>Spielversion</dt><dd id="stand-version"></dd></div>
+            </dl>
+        </div>
+    </header>
+
+    <main class="inhalt" id="inhalt">
+        <div id="hinweise"></div>
+
+        <div id="seite" hidden>
+            <section id="kolonie" aria-labelledby="kolonie-titel">
+                <h2 id="kolonie-titel" class="abschnitt-titel">Die Kolonie</h2>
+                <div class="kolonie-karte" id="kolonie-karte"></div>
+            </section>
+
+            <section id="bewohner" aria-labelledby="bewohner-titel" hidden>
+                <h2 id="bewohner-titel" class="abschnitt-titel">Bewohner</h2>
+                <div class="karriere" id="bewohner-inhalt"></div>
+            </section>
+
+            <section id="wohlstand" aria-labelledby="wohlstand-titel" hidden>
+                <h2 id="wohlstand-titel" class="abschnitt-titel">Wohlstand</h2>
+                <div class="karriere" id="wohlstand-inhalt"></div>
+            </section>
+
+            <section id="mods" class="mods" aria-labelledby="mods-titel" hidden>
+                <h2 id="mods-titel" class="abschnitt-titel">Aktive Mods <span class="anzahl" id="mods-anzahl"></span></h2>
+                <div class="mods-blatt" id="mods-inhalt"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="fuss">
+        <p><a href="../" id="zur-akten-fuss">← Personalakten der Kolonie</a> · <a href="../../" id="zur-start-fuss">Spielauswahl</a></p>
+        <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Werte der Heimatkarte mit den meisten Kolonisten.</p>
+        <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
+    </footer>
+
+    <script src="../../assets/js/kartei.js"></script>
+    <script src="../../assets/js/kolonie.js"></script>
+</body>
+</html>

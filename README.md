@@ -13,7 +13,11 @@
   - die Ehrentafel der Gefallenen,
   - ganz unten die aktiven Mods des Spielstands (DLC, Steam Workshop mit Link, Sonstige; ohne das Spiel selbst). Im Beispielmodus ohne Links, weil die Workshop-Nummern dort erfunden sind.
   - Nicht angezeigt: die zurückgelegte Strecke (`distanceTravelled`, Einheit ungeklärt) und die Gedenktafeln (`plaques`, Wunsch des Nutzers).
-- **RimWorld** folgt später als eigene Seite.
+- **RimWorld** (`/rimworld/`, Daten aus der RimWorld-Mod über den Server):
+  - Personalakten der Kolonisten: Name mit Vor- und Nachname, Rolle, Alter, Xenotyp, Stimmung, Tage in der Kolonie, Eigenschaften, Gesundheit, Ausrüstung, Beziehungen, Getötete, Fertigkeiten als Balken (0–20, ▲ Interesse, ▲▲ Leidenschaft, gesperrte durchgestrichen) und eine aufklappbare Akte mit dem Lebenslauf (Kindheit, Erwachsenenalter); Stempel „Zuschauerfigur“ und z. B. „mit einer Karawane unterwegs“,
+  - „Wir gedenken: …“ mit den Verstorbenen,
+  - Unterseite **Statistik der Kolonie** (`/rimworld/kolonie/`): Name, Fraktion, Datum, Erzähler, Schwierigkeit, Biom, Bewohner, Stimmung, Karma, Wohlstand mit Anteilen und die aktiven Mods.
+  - Gleiche Aktenoptik wie UBOAT, aber ohne Marine-Elemente: „Personalakte“ statt „Soldbuch“, Schablonenschrift statt Fraktur, schiefergrüner Aktendeckel.
 
 Rein statisch: HTML, CSS und Vanilla-JavaScript, kein Build-Schritt, keine Abhängigkeiten. Keine Cookies, kein Tracking, keine fremden Skripte oder Schriften. Twitch-Namen stehen nie auf der Seite, nur die Namen im Spiel.
 
@@ -21,7 +25,8 @@ Rein statisch: HTML, CSS und Vanilla-JavaScript, kein Build-Schritt, keine Abhä
 
 ```
 Twitch Companion JS server (Streaming-PC)
-   └─ GitHub-API ──> Zweig „data“ dieses Repositorys: index.json, uboat/crew.json
+   └─ GitHub-API ──> Zweig „data“ dieses Repositorys: index.json, uboat/crew.json,
+                     rimworld/pawns.json, rimworld/colony.json (von der RimWorld-Mod an den Server geschickt)
                                      │
 Website (GitHub Pages, Zweig „main“) ──fetch im Browser──> raw.githubusercontent.com/BombingFritz/StreamKartei/data/…
 ```
@@ -33,10 +38,10 @@ Website (GitHub Pages, Zweig „main“) ──fetch im Browser──> raw.githu
 
 ## Beispielmodus
 
-In [`beispiel/`](beispiel/) liegen **erfundene** Daten im selben Format (25 Crewmitglieder, 3 Gefallene, ein ausgedachtes Boot mit 10 Versenkungen). Die Seite nimmt sie
+In [`beispiel/`](beispiel/) liegen **erfundene** Daten im selben Format: für UBOAT 25 Crewmitglieder, 3 Gefallene und ein ausgedachtes Boot mit 10 Versenkungen; für RimWorld die Dummys der Mod (4 Kolonisten, 1 Verstorbener, Kolonie „Spargelhof“), so wie der Server sie veröffentlicht. Die Seiten nehmen sie je Datei
 
 - wenn die Adresse `?beispiel` enthält, z. B. https://bombingfritz.github.io/StreamKartei/?beispiel, oder
-- wenn der Zweig `data` noch fehlt (GitHub antwortet mit 404).
+- wenn die Datei im Zweig `data` noch fehlt (GitHub antwortet mit 404), z. B. solange die Mod noch keinen RimWorld-Stand geschickt hat.
 
 Dann steht oben deutlich „Beispieldaten“. Andere Ladefehler (keine Verbindung, kaputte Datei) zeigen einen Hinweis mit „Erneut versuchen“ statt einer leeren Seite.
 
@@ -50,18 +55,19 @@ Weitere Hinweise auf der Seite:
 |---|---|
 | `index.html` | Startseite |
 | `uboat/index.html` | UBOAT-Seite |
+| `rimworld/index.html`, `rimworld/kolonie/index.html` | RimWorld: Personalakten und Unterseite Statistik der Kolonie |
 | `assets/css/kartei.css` | Gestaltung im Stil der Marine der 1940er: Unterlage aus Aktenkarton, Akten, Soldbuch-Formular, Seekarte, Stempel; nur CSS, ohne Bilder und ohne Hoheitszeichen (hell und dunkel nach Systemeinstellung, Handy und PC) |
 | `assets/img/vorschau.jpg` | Vorschaubild für Links (1200 × 630): Aktenordner mit dem Logo von BombingFritz (Logo vom Nutzer bereitgestellt) |
 | `assets/img/favicon.svg` | Seitensymbol: Karteikasten in den Farben der Seite (eigene Zeichnung, ohne Hoheitszeichen) |
 | `assets/fonts/` | Frakturschrift UnifrakturMaguntia für Vordrucke und Titel (SIL Open Font License 1.1, Lizenz daneben); liegt hier, damit kein fremder Server abgerufen wird |
 | `assets/js/kartei.js` | Gemeinsame Hilfen: Laden mit Beispiel-Rückfall, Aufbereiten, Datum, Sortierung; läuft auch in Node für die Tests |
-| `assets/js/start.js`, `assets/js/uboat.js` | Aufbau der beiden Seiten |
+| `assets/js/start.js`, `assets/js/uboat.js`, `assets/js/rimworld.js`, `assets/js/kolonie.js` | Aufbau der einzelnen Seiten |
 | `beispiel/` | Erfundene Beispieldaten |
 | `test/format-test.js` | Prüft Beispieldaten und Hilfen |
 | `tools/serve.js` | Kleiner Server zum lokalen Testen |
 | `.nojekyll` | GitHub Pages veröffentlicht die Dateien unverändert |
 
-Eine neue Spielseite (z. B. RimWorld): eigener Ordner wie `uboat/`, eigenes Skript, Eintrag in `SPIELSEITEN` in `assets/js/kartei.js`. Spiele aus `index.json` ohne eigene Seite zeigt die Startseite mit „Seite folgt“.
+Eine neue Spielseite: eigener Ordner wie `uboat/` oder `rimworld/`, eigenes Skript, Eintrag in `SPIELSEITEN` in `assets/js/kartei.js`. Spiele aus `index.json` ohne eigene Seite zeigt die Startseite mit „Seite folgt“.
 
 ## Lokal testen
 

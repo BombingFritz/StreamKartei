@@ -1094,6 +1094,124 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .fuss a { color: var(--tisch-akzent); }
 .fuss p { margin: .3rem 0; }
 
+/* ------------------------------------------------------------ RimWorld
+   Gleiche Aktenoptik, aber ohne Marine: Personalakte statt Soldbuch,
+   Schablonenschrift statt Fraktur, schiefergrüner Aktendeckel. */
+
+.seite-rimworld {
+    --schrift-fraktur: var(--schrift-schablone);
+    --marine: #2b332e;
+    --marine-2: #3c4a41;
+}
+.seite-rimworld .kopf { border-bottom-color: #a88f55; }
+.seite-rimworld .abschnitt-titel,
+.seite-rimworld .unter-titel,
+.seite-rimworld .karte-formular,
+.seite-rimworld .merkmale-titel,
+.seite-rimworld .kopf-stand dt,
+.seite-rimworld .filter-label {
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+}
+.seite-rimworld .abschnitt-titel { font-size: 1.15rem; padding: .35rem 1rem .3rem; }
+.seite-rimworld .karte-formular { font-size: .72rem; letter-spacing: .3em; }
+.seite-rimworld .merkmale-titel { font-size: .72rem; }
+.seite-rimworld .zeile dt { font-family: var(--schrift); font-size: .8rem; }
+.seite-rimworld .kennzahl dt { font-family: var(--schrift); font-size: .8rem; }
+.seite-rimworld .kopf-stand dt { font-size: .72rem; }
+.seite-rimworld .kopf-unter { font-family: var(--schrift-maschine); font-size: .42em; text-transform: none; }
+.seite-rimworld .ehrentafel h2 {
+    font-family: var(--schrift);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+}
+
+.sprung a.sprung-unterseite { background: var(--papier); color: var(--tinte); border-color: var(--form-linie); font-weight: 700; }
+.sprung a.sprung-unterseite:hover { color: var(--form); }
+
+.karten-rimworld { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
+.karten-rimworld > .karte { min-width: 0; }
+.karte-titel-rolle {
+    margin: -.35rem .2rem .55rem;
+    font-family: var(--schrift-maschine);
+    font-size: .9rem;
+    color: var(--tinte-2);
+}
+.stempel-unterwegs { color: var(--stempel-grau); transform: rotate(3deg); white-space: normal; max-width: 100%; }
+.seite-rimworld .karte-kopf { flex-wrap: wrap; }
+.seite-rimworld .stempel-reihe { min-width: 0; max-width: 100%; }
+.stempel-zuschauer { color: var(--stempel-blau); }
+
+/* Stimmung */
+.stimmung { display: inline-flex; align-items: center; gap: .5rem; }
+.stimmung-balken, .fertigkeit-balken, .wohlstand-balken {
+    position: relative;
+    display: inline-block;
+    height: .55rem;
+    background: rgba(123, 74, 43, .12);
+    border: 1px solid var(--form-linie);
+}
+.stimmung-balken { width: 5rem; }
+.stimmung-fuellung, .fertigkeit-fuellung, .wohlstand-fuellung { position: absolute; inset: 0 auto 0 0; width: 0; }
+.stimmung-gut { background: var(--gruen-bord); }
+.stimmung-mittel { background: var(--messing); }
+.stimmung-schlecht { background: var(--stempel-rot); }
+
+/* Fertigkeiten 0–20 mit Leidenschaft */
+.fertigkeiten-block { margin: .7rem .2rem 0; }
+.fertigkeiten { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.fertigkeit {
+    display: grid;
+    grid-template-columns: 6.6rem minmax(0, 1fr) 4.6rem 1.6rem;
+    align-items: center;
+    gap: .5rem;
+    font-size: .82rem;
+}
+.fertigkeit-name { font-family: var(--schrift); color: var(--form); }
+.fertigkeit-balken { width: 100%; }
+.fertigkeit-fuellung { background: var(--blau); opacity: .7; }
+.fertigkeit-leidenschaft-1 .fertigkeit-fuellung { opacity: .85; }
+.fertigkeit-leidenschaft-2 .fertigkeit-fuellung { background: var(--stempel-rot); opacity: .8; }
+.fertigkeit-wert { font-family: var(--schrift-maschine); font-weight: 700; color: var(--blau); text-align: right; }
+.fertigkeit-flamme { font-size: .7rem; color: var(--stempel-rot); letter-spacing: -.1em; }
+.fertigkeit-gesperrt .fertigkeit-name, .fertigkeit-gesperrt .fertigkeit-wert { color: var(--tinte-2); text-decoration: line-through; font-weight: 400; }
+.fertigkeit-gesperrt .fertigkeit-balken { opacity: .4; }
+.fertigkeiten-legende { margin: .3rem 0 0; font-size: .72rem; color: var(--tinte-2); }
+.lebenslauf-titel { text-transform: none; letter-spacing: 0; font-family: var(--schrift-maschine); color: var(--blau); }
+.akte-tafel .lebenslauf-titel { color: var(--messing-hell); }
+
+/* Unterseite Kolonie */
+.kolonie-karte {
+    max-width: 44rem;
+    padding: 1.1rem 1.2rem;
+    color: var(--tinte);
+    background-color: var(--papier);
+    box-shadow: var(--papier-alter), var(--papier-schatten);
+    border-top: 6px solid var(--marine-2);
+}
+.kolonie-name {
+    display: inline-block;
+    margin: 0;
+    padding: .1rem .6rem;
+    border: 2px solid var(--tinte);
+    font-family: var(--schrift-schablone);
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+.kolonie-fraktion { margin: .5rem 0 0; font-family: var(--schrift-maschine); font-weight: 700; }
+.kolonie-datum { margin: .2rem 0 .8rem; color: var(--tinte-2); font-family: var(--schrift-maschine); }
+.wohlstand-gesamt { margin: 0 0 .8rem; }
+.wohlstand-gesamt .kennzahl-wert { font-size: 1.6rem; }
+.wohlstand-teile { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.wohlstand-teile li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 9rem; gap: .6rem; align-items: center; font-size: .9rem; }
+.wohlstand-name { color: var(--form); }
+.wohlstand-balken { width: 100%; height: .8rem; }
+.wohlstand-fuellung { background: var(--marine-2); }
+.wohlstand-wert { font-family: var(--schrift-maschine); font-weight: 700; color: var(--blau); text-align: right; }
+
 /* ------------------------------------------------------------ Handy */
 
 @media (max-width: 30rem) {
@@ -1108,6 +1226,9 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
     .kennzahlen-klein .kennzahl-wert { font-size: .92rem; }
     .zeile { grid-template-columns: 6.8rem minmax(0, 1fr); }
     .ehrentafel { margin-left: -1rem; margin-right: -1rem; }
+    .karten-rimworld { grid-template-columns: minmax(0, 1fr); }
+    .fertigkeit { grid-template-columns: 5.6rem minmax(0, 1fr) 4.2rem 1.4rem; gap: .35rem; }
+    .wohlstand-teile li { grid-template-columns: 5.6rem minmax(0, 1fr) 7.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Personalakten der Kolonisten aus unserem aktuellen RimWorld-Spielstand, mit Gedenken an die Verstorbenen">
+    <title>Personalakten der Kolonie – RimWorld</title>
+    <!-- Vorschau beim Verlinken (Discord, Messenger usw.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://bombingfritz.github.io/StreamKartei/rimworld/">
+    <meta property="og:title" content="Personalakten der Kolonie – RimWorld">
+    <meta property="og:description" content="Personalakten der Kolonisten aus unserem aktuellen RimWorld-Spielstand, mit Gedenken an die Verstorbenen">
+    <meta property="og:image" content="https://bombingfritz.github.io/StreamKartei/assets/img/vorschau.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aktenordner mit der Aufschrift Streamkartei und dem bF-Logo von BombingFritz">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/kartei.css">
+</head>
+<body class="seite-rimworld">
+    <header class="kopf">
+        <div class="kopf-innen">
+            <p class="kopf-marke"><a href="../" id="zur-start">← Spielauswahl</a></p>
+            <h1>RimWorld <span class="kopf-unter">Personalakten der Kolonie</span></h1>
+            <dl class="kopf-stand" id="stand" aria-live="polite">
+                <div><dt>Stand vom</dt><dd id="stand-gespeichert">…</dd></div>
+                <div><dt>veröffentlicht</dt><dd id="stand-veroeffentlicht">…</dd></div>
+                <div id="stand-version-zeile" hidden><dt>Spielversion</dt><dd id="stand-version"></dd></div>
+            </dl>
+        </div>
+    </header>
+
+    <main class="inhalt" id="inhalt">
+        <div id="hinweise"></div>
+
+        <div id="seite" hidden>
+            <nav class="sprung" aria-label="Auf dieser Seite">
+                <a href="#kolonisten">Kolonisten</a>
+                <a href="#gedenken" id="sprung-gedenken" hidden>Wir gedenken</a>
+                <a href="kolonie/" id="zur-kolonie" class="sprung-unterseite">Statistik der Kolonie →</a>
+            </nav>
+
+            <section id="kolonisten" aria-labelledby="kolonisten-titel">
+                <h2 id="kolonisten-titel" class="abschnitt-titel">Kolonisten <span class="anzahl" id="kolonisten-anzahl"></span></h2>
+                <div class="karten karten-rimworld" id="kolonisten-liste"></div>
+            </section>
+
+            <section id="gedenken" class="ehrentafel" aria-labelledby="gedenken-titel" hidden>
+                <h2 id="gedenken-titel">Wir gedenken</h2>
+                <p class="ehrentafel-satz" id="gedenken-satz"></p>
+                <ol class="ehrentafel-liste" id="verstorbene"></ol>
+            </section>
+        </div>
+    </main>
+
+    <footer class="fuss">
+        <p><a href="../" id="zur-start-fuss">← Zur Spielauswahl</a> · <a href="kolonie/" id="zur-kolonie-fuss">Statistik der Kolonie</a></p>
+        <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Twitch-Namen und -Konten stehen nicht hier; „Zuschauerfigur“ sagt nur, dass die Figur einem Zuschauer gehört.</p>
+        <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
+    </footer>
+
+    <script src="../assets/js/kartei.js"></script>
+    <script src="../assets/js/rimworld.js"></script>
+</body>
+</html>
