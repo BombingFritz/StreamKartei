@@ -216,14 +216,18 @@
             el('div', { className: 'karte-kopf' },
                 el('p', { className: 'karte-formular', 'aria-hidden': 'true', text: 'Personalakte' }),
                 stempel(p)),
-            el('h3', { className: 'karte-name', text: p.name }),
+            el('h3', { className: 'karte-name', text: p.anzeigeName || p.name }),
             p.title ? el('p', { className: 'karte-titel-rolle', text: p.title }) : null,
             angaben,
             fertigkeiten(p),
             akte(p));
     }
 
-    /** Eintrag unter „Wir gedenken“. */
+    /**
+     * Grab auf dem Friedhof unter „Wir gedenken“ (Nutzer, 2.12.2026): oben der
+     * Grabstein mit Namen und Todestag, darunter der Erdhügel, dann die Angaben.
+     * Eigene Zeichnung aus CSS, keine Spielgrafik.
+     */
     function gedenkEintrag(p) {
         var zeile = [];
         if (p.title) zeile.push(p.title);
@@ -232,11 +236,14 @@
         var tage = K.tageText(p.daysAsColonist);
         var merkmale = p.traits.slice();
         var abschuesse = abschuesseText(p);
-        return el('li', { className: 'tafel' },
-            el('p', { className: 'tafel-name', text: p.name }),
+        return el('li', { className: 'tafel grab' },
+            el('div', { className: 'grab-bild' },
+                el('div', { className: 'grab-stein' },
+                    el('p', { className: 'tafel-name', text: p.anzeigeName || p.name }),
+                    el('p', { className: 'grab-tod', text: '† ' + (p.diedLabel || 'unbekannt') })),
+                el('div', { className: 'grab-erde', 'aria-hidden': 'true' })),
             K.vollerName(p) ? el('p', { className: 'tafel-dienst', text: K.vollerName(p) }) : null,
             zeile.length ? el('p', { className: 'tafel-dienst', text: zeile.join(' · ') }) : null,
-            p.diedLabel ? el('p', { className: 'tafel-tod' }, 'gestorben ', el('time', { text: p.diedLabel })) : null,
             tage ? el('p', { className: 'tafel-feindfahrten', text: tage + ' in der Kolonie' }) : null,
             merkmale.length ? el('p', { className: 'tafel-merkmale', text: merkmale.join(', ') }) : null,
             abschuesse ? el('p', { className: 'tafel-merkmale', text: 'Getötet: ' + abschuesse }) : null,
@@ -262,7 +269,14 @@
         abschnitt.hidden = liste.length === 0;
         document.getElementById('sprung-gedenken').hidden = liste.length === 0;
         if (!liste.length) return;
-        document.getElementById('gedenken-satz').textContent = 'Wir gedenken: ' + liste.map(function (p) { return p.name; }).join(', ') + '.';
+        // Nach Todestag, wenn er bei allen lesbar ist; sonst Reihenfolge der Daten.
+        var tage = liste.map(function (p) { return K.rimworldTag(p.diedLabel); });
+        if (tage.every(function (t) { return t !== null; })) {
+            liste = liste.map(function (p, i) { return { p: p, t: tage[i], i: i }; })
+                .sort(function (a, b) { return a.t - b.t || a.i - b.i; })
+                .map(function (x) { return x.p; });
+        }
+        document.getElementById('gedenken-satz').textContent = 'Wir gedenken: ' + liste.map(function (p) { return p.anzeigeName || p.name; }).join(', ') + '.';
         liste.forEach(function (p) { verstorbeneZiel.appendChild(gedenkEintrag(p)); });
     }
 
@@ -286,6 +300,7 @@
                     ? 'Der letzte Stand ist vom ' + K.formatZeitpunkt(daten.generatedAt) + ' (' + K.formatVorher(daten.generatedAt) + '). Seitdem kann sich in der Kolonie einiges geändert haben.'
                     : 'Wann der Stand erstellt wurde, ist nicht bekannt.'));
         }
+        K.nummeriereNamen(daten.colonists, daten.deceased);
         zeigeKopf(daten, kolonie);
         zeigeKolonie(kolonie);
         zeigeKolonisten(daten.colonists);

@@ -17,7 +17,7 @@
   - im Kopf „Letzte Meldung vom“ mit dem Datum im Spiel (aus `colony.json`, sonst die echte Speicherzeit),
   - oben die Kolonie als Karte: Name, Fraktion, Tag seit der Landung, Erzähler, Schwierigkeit, Biom, Bewohner, Stimmung und Karma (fehlt `colony.json`, entfällt die Karte),
   - Personalakten der Kolonisten: Name mit Vor- und Nachname, Rolle, Alter, Xenotyp, Stimmung, Tage in der Kolonie, Eigenschaften, Gesundheit, Ausrüstung, Beziehungen, Getötete, Fertigkeiten aufklappbar (beim Laden zu, im Titel die drei besten) als Balken (0–20, ▲ Interesse, ▲▲ Leidenschaft, gesperrte durchgestrichen) und eine aufklappbare Akte mit dem Lebenslauf (Kindheit, Erwachsenenalter); Angaben, Fertigkeiten und Lebenslauf sind beim Laden zugeklappt; Stempel nur für besondere Lagen wie „mit einer Karawane unterwegs“ (kein Stempel „Zuschauerfigur“, das sind fast alle),
-  - „Wir gedenken: …“ mit den Verstorbenen,
+  - „Wir gedenken: …“ mit den Verstorbenen als Friedhof (Grabstein mit Name und Todestag, Erdhügel, darunter die Angaben; eigene CSS-Zeichnung, keine Spielgrafik), nach Todestag sortiert, wenn er lesbar ist. Gleiche Namen (ein Zuschauer bekommt nach dem Tod seiner Figur eine neue mit demselben Namen) werden durchnummeriert: „Rübe I“, „Rübe II“ … erst die Verstorbenen nach Todestag, dann die Lebenden,
   - Unterseite **Statistik der Kolonie** (`/rimworld/kolonie/`): Wohlstand mit Anteilen und die aktiven Mods.
   - Gleiche Aktenoptik wie UBOAT, aber ohne Marine-Elemente: „Personalakte“ statt „Soldbuch“, Schablonenschrift statt Fraktur, schiefergrüner Aktendeckel.
 

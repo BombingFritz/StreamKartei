@@ -443,6 +443,21 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(kiwi.viewerLinked === false && !('linkedUserId' in kiwi), 'RimWorld: viewerLinked nur bei true, linkedUserId nie übernommen');
     pruefe(rw.colonists[1].name === 'Unbekannt', 'RimWorld: fehlender Name wird „Unbekannt“');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
+
+    // Gleiche Namen durchnummerieren (Nutzer, 2.12.2026)
+    pruefe(K.roemisch(1) === 'I' && K.roemisch(4) === 'IV' && K.roemisch(14) === 'XIV', 'römische Zahlen');
+    pruefe(K.rimworldTag('7. Aprimay 5501') < K.rimworldTag('1. Jugust 5501') && K.rimworldTag('15th of Decembary, 5500') < K.rimworldTag('1. Aprimay 5501'), 'RimWorld-Datum vergleichbar');
+    pruefe(K.rimworldTag(null) === null && K.rimworldTag('gestern') === null, 'RimWorld-Datum unlesbar: null');
+    {
+        const tot = [{ name: 'Rübe', diedLabel: '3. Jugust 5501' }, { name: 'Kiwi', diedLabel: null }, { name: 'Rübe', diedLabel: '9. Aprimay 5501' }];
+        const leb = [{ name: 'Rübe' }, { name: 'Möhre' }];
+        K.nummeriereNamen(leb, tot);
+        pruefe(tot[2].anzeigeName === 'Rübe I' && tot[0].anzeigeName === 'Rübe II' && leb[0].anzeigeName === 'Rübe III', 'gleiche Namen: Verstorbene nach Todestag, dann die Lebenden');
+        pruefe(tot[1].anzeigeName === 'Kiwi' && leb[1].anzeigeName === 'Möhre', 'einzelne Namen bleiben ohne Nummer');
+        const tot2 = [{ name: 'Rübe', diedLabel: null }, { name: 'rübe', diedLabel: '1. Aprimay 5501' }];
+        K.nummeriereNamen([], tot2);
+        pruefe(tot2[0].anzeigeName === 'Rübe I' && tot2[1].anzeigeName === 'rübe II', 'ohne lesbaren Todestag: Reihenfolge der Daten');
+    }
     pruefe(K.alterText(kiwi) === '31 Jahre (chronologisch 95)' && K.alterText({ ageBiological: 1, ageChronological: 1 }) === '1 Jahr', 'RimWorld: Alter');
     pruefe(K.leidenschaft('Leidenschaft') === 2 && K.leidenschaft('Interesse') === 1 && K.leidenschaft('keine') === 0 && K.leidenschaft(null) === 0, 'RimWorld: Leidenschaft');
     pruefe(K.tageText(37.24) === '37,2 Tage' && K.tageText(1) === '1 Tag' && K.tageText(null) === null, 'RimWorld: Tage');
