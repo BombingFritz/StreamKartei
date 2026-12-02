@@ -27,7 +27,7 @@
             <p class="kopf-marke"><a href="../" id="zur-start">← Spielauswahl</a></p>
             <h1>RimWorld <span class="kopf-unter">Personalakten der Kolonie</span></h1>
             <dl class="kopf-stand" id="stand" aria-live="polite">
-                <div><dt>Stand vom</dt><dd id="stand-gespeichert">…</dd></div>
+                <div><dt>Letzte Meldung vom</dt><dd id="stand-gespeichert">…</dd></div>
                 <div><dt>veröffentlicht</dt><dd id="stand-veroeffentlicht">…</dd></div>
                 <div id="stand-version-zeile" hidden><dt>Spielversion</dt><dd id="stand-version"></dd></div>
             </dl>
@@ -39,10 +39,16 @@
 
         <div id="seite" hidden>
             <nav class="sprung" aria-label="Auf dieser Seite">
+                <a href="#kolonie" id="sprung-kolonie" hidden>Kolonie</a>
                 <a href="#kolonisten">Kolonisten</a>
                 <a href="#gedenken" id="sprung-gedenken" hidden>Wir gedenken</a>
                 <a href="kolonie/" id="zur-kolonie" class="sprung-unterseite">Statistik der Kolonie →</a>
             </nav>
+
+            <section id="kolonie" class="kolonie" aria-labelledby="kolonie-titel" hidden>
+                <h2 id="kolonie-titel" class="nur-vorlesen">Die Kolonie</h2>
+                <div class="kolonie-karte" id="kolonie-karte"></div>
+            </section>
 
             <section id="kolonisten" aria-labelledby="kolonisten-titel">
                 <h2 id="kolonisten-titel" class="abschnitt-titel">Kolonisten <span class="anzahl" id="kolonisten-anzahl"></span></h2>

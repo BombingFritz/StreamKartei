@@ -14,9 +14,11 @@
   - ganz unten die aktiven Mods des Spielstands (DLC, Steam Workshop mit Link, Sonstige; ohne das Spiel selbst). Im Beispielmodus ohne Links, weil die Workshop-Nummern dort erfunden sind.
   - Nicht angezeigt: die zurückgelegte Strecke (`distanceTravelled`, Einheit ungeklärt) und die Gedenktafeln (`plaques`, Wunsch des Nutzers).
 - **RimWorld** (`/rimworld/`, Daten aus der RimWorld-Mod über den Server):
-  - Personalakten der Kolonisten: Name mit Vor- und Nachname, Rolle, Alter, Xenotyp, Stimmung, Tage in der Kolonie, Eigenschaften, Gesundheit, Ausrüstung, Beziehungen, Getötete, Fertigkeiten als Balken (0–20, ▲ Interesse, ▲▲ Leidenschaft, gesperrte durchgestrichen) und eine aufklappbare Akte mit dem Lebenslauf (Kindheit, Erwachsenenalter); Stempel „Zuschauerfigur“ und z. B. „mit einer Karawane unterwegs“,
+  - im Kopf „Letzte Meldung vom“ mit dem Datum im Spiel (aus `colony.json`, sonst die echte Speicherzeit),
+  - oben die Kolonie als Karte: Name, Fraktion, Tag seit der Landung, Erzähler, Schwierigkeit, Biom, Bewohner, Stimmung und Karma (fehlt `colony.json`, entfällt die Karte),
+  - Personalakten der Kolonisten: Name mit Vor- und Nachname, Rolle, Alter, Xenotyp, Stimmung, Tage in der Kolonie, Eigenschaften, Gesundheit, Ausrüstung, Beziehungen, Getötete, Fertigkeiten aufklappbar (beim Laden zu, im Titel die drei besten) als Balken (0–20, ▲ Interesse, ▲▲ Leidenschaft, gesperrte durchgestrichen) und eine aufklappbare Akte mit dem Lebenslauf (Kindheit, Erwachsenenalter); Stempel „Zuschauerfigur“ und z. B. „mit einer Karawane unterwegs“,
   - „Wir gedenken: …“ mit den Verstorbenen,
-  - Unterseite **Statistik der Kolonie** (`/rimworld/kolonie/`): Name, Fraktion, Datum, Erzähler, Schwierigkeit, Biom, Bewohner, Stimmung, Karma, Wohlstand mit Anteilen und die aktiven Mods.
+  - Unterseite **Statistik der Kolonie** (`/rimworld/kolonie/`): Wohlstand mit Anteilen und die aktiven Mods.
   - Gleiche Aktenoptik wie UBOAT, aber ohne Marine-Elemente: „Personalakte“ statt „Soldbuch“, Schablonenschrift statt Fraktur, schiefergrüner Aktendeckel.
 
 Rein statisch: HTML, CSS und Vanilla-JavaScript, kein Build-Schritt, keine Abhängigkeiten. Keine Cookies, kein Tracking, keine fremden Skripte oder Schriften. Twitch-Namen stehen nie auf der Seite, nur die Namen im Spiel.
