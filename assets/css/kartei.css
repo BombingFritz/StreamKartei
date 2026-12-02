@@ -1142,7 +1142,6 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .stempel-unterwegs { color: var(--stempel-grau); transform: rotate(3deg); white-space: normal; max-width: 100%; }
 .seite-rimworld .karte-kopf { flex-wrap: wrap; }
 .seite-rimworld .stempel-reihe { min-width: 0; max-width: 100%; }
-.stempel-zuschauer { color: var(--stempel-blau); }
 
 /* Stimmung */
 .stimmung { display: inline-flex; align-items: center; gap: .5rem; }
@@ -1160,7 +1159,7 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .stimmung-schlecht { background: var(--stempel-rot); }
 
 /* Fertigkeiten 0–20 mit Leidenschaft */
-.fertigkeiten-block { margin: .7rem 0 0; }
+.fertigkeiten-block, .angaben-block { margin: .5rem .2rem 0; }
 .fertigkeiten { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
 .fertigkeit {
     display: grid;
