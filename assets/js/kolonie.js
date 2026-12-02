@@ -14,59 +14,8 @@
         if (a) a.setAttribute('href', K.mitModus(l[1]));
     });
 
-    function setzeZeit(id, datum, mitAlter) {
-        var dd = document.getElementById(id);
-        dd.textContent = '';
-        if (!datum) { dd.textContent = 'unbekannt'; return; }
-        dd.appendChild(el('time', { datetime: datum.toISOString(), text: K.formatZeitpunkt(datum) }));
-        if (mitAlter) dd.appendChild(el('span', { className: 'alter', text: ' (' + K.formatVorher(datum) + ')' }));
-    }
-
-    function kennzahl(beschriftung, wert, zusatz) {
-        return el('div', { className: 'kennzahl' },
-            el('dt', { text: beschriftung }),
-            el('dd', null, el('span', { className: 'kennzahl-wert', text: wert }),
-                zusatz ? el('span', { className: 'kennzahl-zusatz', text: ' ' + zusatz }) : null));
-    }
-
-    function liste(paare) {
-        var dl = el('dl', { className: 'kennzahlen kennzahlen-klein' });
-        paare.forEach(function (p) { if (p[1] !== null && p[1] !== undefined && p[1] !== '') dl.appendChild(kennzahl(p[0], p[1], p[2])); });
-        return dl.childNodes.length ? dl : null;
-    }
-
-    function zeigeKolonie(k) {
-        var karte = document.getElementById('kolonie-karte');
-        karte.textContent = '';
-        karte.appendChild(el('p', { className: 'kolonie-name', text: k.colonyName || 'Kolonie ohne Namen' }));
-        if (k.factionName) karte.appendChild(el('p', { className: 'kolonie-fraktion', text: k.factionName }));
-        if (k.dateLabel) karte.appendChild(el('p', { className: 'kolonie-datum', text: k.dateLabel }));
-        var daten = liste([
-            ['Erzähler', k.storyteller],
-            ['Schwierigkeit', k.difficulty],
-            ['Biom', k.biome],
-            ['Tage seit der Landung', k.daysPassed !== null ? K.formatZahl(k.daysPassed) : null]
-        ]);
-        if (daten) karte.appendChild(daten);
-    }
-
-    function zeigeBewohner(k) {
-        var ziel = document.getElementById('bewohner-inhalt');
-        ziel.textContent = '';
-        var karma = k.colonyKarma
-            ? [k.colonyKarma.value !== null ? K.formatZahl(k.colonyKarma.value) : null, k.colonyKarma.label].filter(Boolean).join(' · ')
-            : null;
-        var daten = liste([
-            ['Kolonisten', k.colonists !== null ? K.formatZahl(k.colonists) : null],
-            ['Gefangene', k.prisoners !== null ? K.formatZahl(k.prisoners) : null],
-            ['Tiere', k.animals !== null ? K.formatZahl(k.animals) : null],
-            ['Verstorbene', k.deceased !== null ? K.formatZahl(k.deceased) : null],
-            ['Stimmung im Schnitt', k.averageMood !== null ? K.formatZahl(Math.round(k.averageMood)) : null, '%'],
-            ['Karma der Kolonie', karma]
-        ]);
-        if (daten) ziel.appendChild(daten);
-        document.getElementById('bewohner').hidden = !daten;
-    }
+    // Kolonie und Bewohner stehen seit dem 2.12.2026 oben auf der Hauptseite
+    // (Wunsch des Nutzers); hier bleiben Wohlstand und Mods.
 
     /** Wohlstand: Gesamtwert groß, darunter die Anteile als Balken. */
     function zeigeWohlstand(w) {
@@ -120,14 +69,11 @@
                     ? 'Der letzte Stand ist vom ' + K.formatZeitpunkt(k.generatedAt) + ' (' + K.formatVorher(k.generatedAt) + ').'
                     : 'Wann der Stand erstellt wurde, ist nicht bekannt.'));
         }
-        setzeZeit('stand-gespeichert', k.generatedAt, true);
-        setzeZeit('stand-veroeffentlicht', k.publishedAt, false);
+        K.setzeMeldung(k.dateLabel, k.generatedAt, k.publishedAt);
         if (k.gameVersion) {
             document.getElementById('stand-version').textContent = k.gameVersion;
             document.getElementById('stand-version-zeile').hidden = false;
         }
-        zeigeKolonie(k);
-        zeigeBewohner(k);
         zeigeWohlstand(k.wealth);
         zeigeMods(k.mods);
         seite.hidden = false;

@@ -18,21 +18,67 @@
 
     // ------------------------------------------------------------ Kopf
 
-    function setzeZeit(id, datum, mitAlter) {
-        var dd = document.getElementById(id);
-        dd.textContent = '';
-        if (!datum) { dd.textContent = 'unbekannt'; return; }
-        dd.appendChild(el('time', { datetime: datum.toISOString(), text: K.formatZeitpunkt(datum) }));
-        if (mitAlter) dd.appendChild(el('span', { className: 'alter', text: ' (' + K.formatVorher(datum) + ')' }));
-    }
-
-    function zeigeKopf(daten) {
-        setzeZeit('stand-gespeichert', daten.generatedAt, true);
-        setzeZeit('stand-veroeffentlicht', daten.publishedAt, false);
+    function zeigeKopf(daten, kolonie) {
+        K.setzeMeldung(kolonie ? kolonie.dateLabel : null, daten.generatedAt, daten.publishedAt);
         if (daten.gameVersion) {
             document.getElementById('stand-version').textContent = daten.gameVersion;
             document.getElementById('stand-version-zeile').hidden = false;
         }
+    }
+
+    /** Kennzahl: Beschriftung, Wert, optional Zusatz. */
+    function kennzahl(beschriftung, wert, zusatz) {
+        return el('div', { className: 'kennzahl' },
+            el('dt', { text: beschriftung }),
+            el('dd', null, el('span', { className: 'kennzahl-wert', text: wert }),
+                zusatz ? el('span', { className: 'kennzahl-zusatz', text: ' ' + zusatz }) : null));
+    }
+
+    /**
+     * Kolonie oben als Karte, wie die Bootskarte bei UBOAT (Nutzer, 2.12.2026):
+     * Name, Fraktion und Tag seit der Landung, darunter Erzähler,
+     * Schwierigkeit und Biom, dann die Bewohner. Wohlstand und Mods stehen
+     * auf der Unterseite „Statistik der Kolonie“.
+     */
+    function zeigeKolonie(k) {
+        var abschnitt = document.getElementById('kolonie');
+        var karte = document.getElementById('kolonie-karte');
+        karte.textContent = '';
+        abschnitt.hidden = !k;
+        document.getElementById('sprung-kolonie').hidden = !k;
+        if (!k) return;
+
+        var kopf = el('div', { className: 'kolonie-kopf' },
+            el('p', { className: 'kolonie-name', text: k.colonyName || 'Kolonie ohne Namen' }));
+        if (k.factionName) kopf.appendChild(el('p', { className: 'kolonie-fraktion', text: k.factionName }));
+        if (k.daysPassed !== null) {
+            kopf.appendChild(el('p', { className: 'kolonie-tag' },
+                el('span', { className: 'kolonie-tag-wort', text: 'Tag' }), ' ',
+                el('span', { className: 'kolonie-tag-nr', text: K.formatZahl(k.daysPassed) })));
+        }
+        karte.appendChild(kopf);
+
+        var welt = [];
+        if (k.storyteller) welt.push('Erzähler ' + k.storyteller);
+        if (k.difficulty) welt.push(k.difficulty);
+        if (k.biome) welt.push(k.biome);
+        if (welt.length) karte.appendChild(el('p', { className: 'kolonie-welt', text: welt.join(' · ') }));
+
+        var zahlen = el('dl', { className: 'kennzahlen kolonie-zahlen' });
+        var dazu = function (beschriftung, wert, zusatz) {
+            if (wert === null || wert === undefined || wert === '') return;
+            zahlen.appendChild(kennzahl(beschriftung, wert, zusatz));
+        };
+        dazu('Kolonisten', k.colonists !== null ? K.formatZahl(k.colonists) : null);
+        dazu('Gefangene', k.prisoners !== null ? K.formatZahl(k.prisoners) : null);
+        dazu('Tiere', k.animals !== null ? K.formatZahl(k.animals) : null);
+        dazu('Verstorbene', k.deceased !== null ? K.formatZahl(k.deceased) : null);
+        dazu('Stimmung im Schnitt', k.averageMood !== null ? K.formatZahl(Math.round(k.averageMood)) : null, '%');
+        if (k.colonyKarma) {
+            dazu('Karma der Kolonie', k.colonyKarma.value !== null ? K.formatZahl(k.colonyKarma.value) : k.colonyKarma.label,
+                k.colonyKarma.value !== null ? k.colonyKarma.label : null);
+        }
+        if (zahlen.childNodes.length) karte.appendChild(zahlen);
     }
 
     // ------------------------------------------------------- Bausteine
@@ -86,10 +132,16 @@
             if (stufe && s.passion) zeile.setAttribute('aria-label', s.name + ': ' + (s.disabled ? 'gesperrt' : 'Stufe ' + s.level) + ', ' + s.passion);
             liste.appendChild(zeile);
         });
-        return el('div', { className: 'fertigkeiten-block' },
-            el('h4', { className: 'merkmale-titel', text: 'Fertigkeiten' }),
-            liste,
-            el('p', { className: 'fertigkeiten-legende', text: '▲ Interesse · ▲▲ Leidenschaft' }));
+        // Aufklappbar und beim Laden zu, damit die Akten kürzer werden (Nutzer, 2.12.2026).
+        var besteListe = p.skills.filter(function (s) { return !s.disabled && s.level !== null; })
+            .sort(function (a, b) { return b.level - a.level; }).slice(0, 3)
+            .map(function (s) { return s.name + ' ' + s.level; });
+        return el('details', { className: 'akte fertigkeiten-block' },
+            el('summary', null, el('span', { className: 'akte-wort', text: 'Fertigkeiten' }), ' ',
+                el('span', { className: 'akte-inhalt', text: besteListe.length ? 'beste: ' + besteListe.join(', ') : p.skills.length + ' Werte' })),
+            el('div', null,
+                liste,
+                el('p', { className: 'fertigkeiten-legende', text: '▲ Interesse · ▲▲ Leidenschaft' })));
     }
 
     /** Balken nach dem Einhängen setzen (Breite aus data-wert, ohne Inline-HTML). */
@@ -206,8 +258,14 @@
 
     // ------------------------------------------------------- Laden
 
-    function zeige(ergebnis) {
+    function zeige(ergebnisse) {
+        var ergebnis = ergebnisse[0];
         var daten = K.normalisiereRimworld(ergebnis.json);
+        var kolonie = null;
+        // Keine Beispiel-Kolonie über echten Kolonisten (und umgekehrt).
+        if (ergebnisse[1] && !!ergebnisse[1].beispiel === !!ergebnis.beispiel) {
+            try { kolonie = K.normalisiereKolonie(ergebnisse[1].json); } catch (e) { kolonie = null; }
+        }
         hinweise.textContent = '';
         if (ergebnis.beispiel) hinweise.appendChild(K.beispielHinweis(ergebnis.grund));
         var schema = K.schemaHinweis(daten.schema);
@@ -218,7 +276,8 @@
                     ? 'Der letzte Stand ist vom ' + K.formatZeitpunkt(daten.generatedAt) + ' (' + K.formatVorher(daten.generatedAt) + '). Seitdem kann sich in der Kolonie einiges geändert haben.'
                     : 'Wann der Stand erstellt wurde, ist nicht bekannt.'));
         }
-        zeigeKopf(daten);
+        zeigeKopf(daten, kolonie);
+        zeigeKolonie(kolonie);
         zeigeKolonisten(daten.colonists);
         zeigeVerstorbene(daten.deceased);
         seite.hidden = false;
@@ -227,7 +286,9 @@
     function lade() {
         hinweise.textContent = '';
         hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Personalakten …' }));
-        K.ladeDaten('rimworld/pawns.json', wurzel).then(zeige).catch(function (fehler) {
+        // colony.json ist freiwillig: fehlt sie, bleibt die Kolonie-Karte weg.
+        var kolonie = K.ladeDaten('rimworld/colony.json', wurzel).catch(function () { return null; });
+        Promise.all([K.ladeDaten('rimworld/pawns.json', wurzel), kolonie]).then(zeige).catch(function (fehler) {
             hinweise.textContent = '';
             seite.hidden = true;
             ['stand-gespeichert', 'stand-veroeffentlicht'].forEach(function (id) {

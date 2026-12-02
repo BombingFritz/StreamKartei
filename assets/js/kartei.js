@@ -742,6 +742,30 @@
         return box;
     }
 
+    /**
+     * Kopf der RimWorld-Seiten: „Letzte Meldung vom“ mit dem Datum im Spiel
+     * (dateLabel aus colony.json), ersatzweise der echten Speicherzeit;
+     * „veröffentlicht“ mit echter Zeit und Abstand (Nutzer, 2.12.2026).
+     */
+    function setzeMeldung(spielDatum, gespeichert, veroeffentlicht) {
+        var meldung = document.getElementById('stand-gespeichert');
+        var aus = document.getElementById('stand-veroeffentlicht');
+        meldung.textContent = '';
+        meldung.removeAttribute('title');
+        if (spielDatum) {
+            meldung.textContent = spielDatum;
+            if (gespeichert) meldung.setAttribute('title', 'gespeichert am ' + formatZeitpunkt(gespeichert));
+        } else if (gespeichert) {
+            meldung.appendChild(el('time', { datetime: gespeichert.toISOString(), text: formatZeitpunkt(gespeichert) }));
+        } else {
+            meldung.textContent = 'unbekannt';
+        }
+        aus.textContent = '';
+        if (!veroeffentlicht) { aus.textContent = 'unbekannt'; return; }
+        aus.appendChild(el('time', { datetime: veroeffentlicht.toISOString(), text: formatZeitpunkt(veroeffentlicht) }));
+        aus.appendChild(el('span', { className: 'alter', text: ' (' + formatVorher(veroeffentlicht) + ')' }));
+    }
+
     return {
         SCHEMA_VERSION: SCHEMA_VERSION,
         DATEN_BASIS: DATEN_BASIS,
@@ -754,6 +778,7 @@
         formatZeitpunkt: formatZeitpunkt,
         formatKalenderdatum: formatKalenderdatum,
         formatVorher: formatVorher,
+        setzeMeldung: setzeMeldung,
         istAlt: istAlt,
         suchform: suchform,
         normalisiereIndex: normalisiereIndex,
