@@ -460,7 +460,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     }
     pruefe(K.alterText(kiwi) === '31 Jahre (chronologisch 95)' && K.alterText({ ageBiological: 1, ageChronological: 1 }) === '1 Jahr', 'RimWorld: Alter');
     pruefe(K.leidenschaft('Leidenschaft') === 2 && K.leidenschaft('Interesse') === 1 && K.leidenschaft('keine') === 0 && K.leidenschaft(null) === 0, 'RimWorld: Leidenschaft');
-    pruefe(K.tageText(37.24) === '37,2 Tage' && K.tageText(1) === '1 Tag' && K.tageText(null) === null, 'RimWorld: Tage');
+    pruefe(K.tageText(37.24) === '37 Tage' && K.tageText(37.8) === '37 Tage' && K.tageText(1.9) === '1 Tag' && K.tageText(0.4) === '0 Tage' && K.tageText(null) === null, 'RimWorld: nur abgelaufene Tage');
     let rwFehler = false;
     try { K.normalisiereRimworld([]); } catch (e) { rwFehler = true; }
     pruefe(rwFehler, 'RimWorld: pawns.json als Liste wird abgelehnt');

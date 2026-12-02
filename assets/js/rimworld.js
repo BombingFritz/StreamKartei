@@ -78,8 +78,15 @@
             dazu('Karma der Kolonie', k.colonyKarma.value !== null ? K.formatZahl(k.colonyKarma.value) : k.colonyKarma.label,
                 k.colonyKarma.value !== null ? k.colonyKarma.label : null);
         }
-        // Silbergesamtwert auch hier, Anteile auf der Unterseite (Nutzer, 2.12.2026).
-        if (k.wealth && k.wealth.total !== null) dazu('Wohlstand', K.formatZahl(Math.round(k.wealth.total)), 'Silber');
+        // Silbergesamtwert auch hier; ein Klick führt zur Statistik der Kolonie
+        // mit den Anteilen (Nutzer, 2.12.2026).
+        if (k.wealth && k.wealth.total !== null) {
+            zahlen.appendChild(el('div', { className: 'kennzahl kennzahl-link' },
+                el('dt', null, 'Wohlstand ', el('span', { className: 'kennzahl-pfeil', 'aria-hidden': 'true', text: '→' })),
+                el('dd', null, el('a', { href: K.mitModus('kolonie/') + '#wohlstand', title: 'Zur Statistik der Kolonie' },
+                    el('span', { className: 'kennzahl-wert', text: K.formatZahl(Math.round(k.wealth.total)) }),
+                    el('span', { className: 'kennzahl-zusatz', text: ' Silber' })))));
+        }
         if (zahlen.childNodes.length) karte.appendChild(zahlen);
     }
 
