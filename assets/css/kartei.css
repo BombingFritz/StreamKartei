@@ -587,6 +587,19 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
     overflow-wrap: anywhere;
 }
 
+/* Name als Knopf: klappt alle Teile der Personalakte auf oder zu */
+.karte-name-knopf {
+    all: unset;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.karte-name-knopf:hover, .karte-name-knopf[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.karte-name-knopf:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.karte-name-knopf:disabled { cursor: default; text-decoration: none; }
+.karte-name-knopf::after { content: " ▾"; font-size: .6em; color: var(--form); opacity: .7; vertical-align: middle; }
+.karte-name-knopf[aria-expanded="true"]::after { content: " ▴"; }
+.karte-name-knopf:disabled::after { content: none; }
+
 /* Feindfahrten der Person, gleich unter dem Namen */
 .karte-feindfahrten {
     display: inline-block;
