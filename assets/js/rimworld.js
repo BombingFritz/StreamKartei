@@ -78,6 +78,8 @@
             dazu('Karma der Kolonie', k.colonyKarma.value !== null ? K.formatZahl(k.colonyKarma.value) : k.colonyKarma.label,
                 k.colonyKarma.value !== null ? k.colonyKarma.label : null);
         }
+        // Silbergesamtwert auch hier, Anteile auf der Unterseite (Nutzer, 2.12.2026).
+        if (k.wealth && k.wealth.total !== null) dazu('Wohlstand', K.formatZahl(Math.round(k.wealth.total)), 'Silber');
         if (zahlen.childNodes.length) karte.appendChild(zahlen);
     }
 
@@ -212,15 +214,36 @@
                 el('span', { className: 'akte-inhalt', text: kurz.join(' · ') || zeilen.length + ' Zeilen' })),
             el('div', null, formular)) : null;
 
-        return el('article', { className: 'karte' },
+        // Klick auf den Namen klappt alle Teile der Akte auf bzw. wieder zu (Nutzer, 2.12.2026).
+        var name = el('button', { type: 'button', className: 'karte-name-knopf', 'aria-expanded': 'false',
+            title: 'Alles auf- oder zuklappen', text: p.anzeigeName || p.name });
+
+        var artikel = el('article', { className: 'karte' },
             el('div', { className: 'karte-kopf' },
                 el('p', { className: 'karte-formular', 'aria-hidden': 'true', text: 'Personalakte' }),
                 stempel(p)),
-            el('h3', { className: 'karte-name', text: p.anzeigeName || p.name }),
+            el('h3', { className: 'karte-name' }, name),
             p.title ? el('p', { className: 'karte-titel-rolle', text: p.title }) : null,
             angaben,
             fertigkeiten(p),
             akte(p));
+        var teile = artikel.querySelectorAll('details');
+        if (!teile.length) {
+            name.disabled = true;
+            name.removeAttribute('title');
+            name.removeAttribute('aria-expanded');
+            return artikel;
+        }
+        var alleOffen = function () { return Array.prototype.every.call(teile, function (d) { return d.open; }); };
+        name.addEventListener('click', function () {
+            var auf = !alleOffen();
+            Array.prototype.forEach.call(teile, function (d) { d.open = auf; });
+            name.setAttribute('aria-expanded', String(auf));
+        });
+        Array.prototype.forEach.call(teile, function (d) {
+            d.addEventListener('toggle', function () { name.setAttribute('aria-expanded', String(alleOffen())); });
+        });
+        return artikel;
     }
 
     /**
