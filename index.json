@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "publishedAt": "2026-12-04T22:13:22.311Z",
+  "games": [
+    {
+      "game": "uboat",
+      "title": "UBOAT",
+      "path": "uboat/crew.json",
+      "savedAt": "2026-12-04T22:05:21.524Z",
+      "publishedAt": "2026-12-04T22:13:22.311Z"
+    },
+    {
+      "game": "rimworld",
+      "title": "RimWorld",
+      "path": "rimworld/pawns.json",
+      "colonyPath": "rimworld/colony.json",
+      "savedAt": "2026-12-04T22:10:51.068Z",
+      "publishedAt": "2026-12-04T22:10:51.454Z"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "game": "rimworld",
+  "gameVersion": "1.7.5028 rev893",
+  "generatedAt": "2026-12-04T22:10:51.068Z",
+  "colonyName": "Spargonien",
+  "factionName": "Die Spargeldübler",
+  "dateLabel": "9. Jugust 5500",
+  "daysPassed": 8,
+  "storyteller": "Cassandra Classic",
+  "difficulty": "Ums Überleben kämpfen",
+  "biome": "Borealer Nadelwald",
+  "wealth": {
+    "total": 17724,
+    "items": 10235,
+    "buildings": 3423,
+    "pawns": 4065
+  },
+  "colonists": 8,
+  "prisoners": 0,
+  "animals": 3,
+  "deceased": 2,
+  "averageMood": 49,
+  "colonyKarma": {
+    "value": 0,
+    "label": "ausgeglichen"
+  },
+  "mods": [
+    "Harmony",
+    "[CAP] Rimworld Interactive Chat Service",
+    "I will be back",
+    "Pick Up And Haul",
+    "Twitch Companion for RimWorld",
+    "Treat Dying First"
+  ],
+  "publishedAt": "2026-12-04T22:10:51.454Z"
+}
