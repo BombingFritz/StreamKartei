@@ -444,6 +444,26 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(rw.colonists[1].name === 'Unbekannt', 'RimWorld: fehlender Name wird „Unbekannt“');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
 
+    // Farbcodes aus dem Spiel entfernen (Nutzer, 7.12.2026)
+    pruefe(K.ohneSpielTags('<color=#D09B61FF>Xkyo</color>s Eltern') === 'Xkyos Eltern' && K.ohneSpielTags('<b>a</b> < b') === 'a < b', 'Farbcodes aus Texten entfernt');
+    {
+        const p = K.normalisiereRimworld({ schemaVersion: 1, colonists: [{ name: 'X', childhood: { title: '<i>Kind</i>', description: '<color=#FF0000FF>X</color>s Eltern\n\nHandwerk: +3' } }], deceased: [] }).colonists[0];
+        pruefe(p.childhood.title === 'Kind' && p.childhood.description[0] === 'Xs Eltern' && p.childhood.description[1] === 'Handwerk: +3', 'Lebenslauf ohne Farbcodes');
+    }
+    // Gesundheit wie im Spiel: nur der oberste fehlende Teil (Nutzer, 7.12.2026)
+    {
+        const h = [['Bissnarbe (quälend)', 'Torso'], ['Schnitt (Ikwa, Klinge)', 'Rechtes Bein'], ['Abgeschnitten', 'Rechter Arm'],
+            ['Zertrümmert', 'Rechter Oberarmknochen'], ['Zertrümmert', 'Rechte Speiche'], ['Abgeschnitten', 'Rechte Hand'],
+            ['Abgeschnitten', 'Rechter kleiner Finger'], ['Abgeschnitten', 'Rechter Daumen'], ['Prellung', 'Linke Hand'],
+            ['Lebensmittelvergiftung (stark)', null], ['Prellung (Keule, Kopf)', 'Torso'], ['Prellung (Keule, Kopf)', 'Torso']]
+            .map(x => ({ label: x[0], part: x[1] }));
+        const z = K.fasseGesundheitZusammen(h).map(x => x.label + (x.part ? ' (' + x.part + ')' : '') + (x.anzahl > 1 ? ' ×' + x.anzahl : ''));
+        pruefe(z.join('; ') === 'Bissnarbe (quälend) (Torso); Schnitt (Ikwa, Klinge) (Rechtes Bein); Abgeschnitten (Rechter Arm); Prellung (Linke Hand); Lebensmittelvergiftung (stark); Prellung (Keule, Kopf) (Torso) ×2',
+            'Gesundheit: Teile unter einem fehlenden Arm entfallen, andere Seite bleibt, Doppelte ×2');
+        const zeh = K.fasseGesundheitZusammen([{ label: 'Abgeschlagen', part: 'Rechter Fuß' }, { label: 'Abgeschlagen', part: 'Rechter Ringzeh' }, { label: 'Schnitt', part: 'Rechtes Schienbein' }]);
+        pruefe(zeh.length === 2 && zeh[0].part === 'Rechter Fuß' && zeh[1].part === 'Rechtes Schienbein', 'Gesundheit: Zehen unter fehlendem Fuß entfallen, Schienbein bleibt');
+    }
+
     // Gleiche Namen durchnummerieren (Nutzer, 2.12.2026)
     pruefe(K.roemisch(1) === 'I' && K.roemisch(4) === 'IV' && K.roemisch(14) === 'XIV', 'römische Zahlen');
     pruefe(K.rimworldTag('7. Aprimay 5501') < K.rimworldTag('1. Jugust 5501') && K.rimworldTag('15th of Decembary, 5500') < K.rimworldTag('1. Aprimay 5501'), 'RimWorld-Datum vergleichbar');

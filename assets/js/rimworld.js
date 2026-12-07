@@ -117,7 +117,9 @@
 
     function gesundheitText(p) {
         if (!p.health.length) return null;
-        return p.health.map(function (h) { return h.part ? h.label + ' (' + h.part + ')' : h.label; }).join(', ');
+        return K.fasseGesundheitZusammen(p.health).map(function (h) {
+            return (h.part ? h.label + ' (' + h.part + ')' : h.label) + (h.anzahl > 1 ? ' ×' + h.anzahl : '');
+        }).join(', ');
     }
 
     function beziehungenText(p) {
