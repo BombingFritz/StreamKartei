@@ -318,51 +318,136 @@
     // Format: Server-Spec stream-kartei.md, „Stufe 2: RimWorld“; Feldbeschreibungen
     // in der Mod (BombingFritz/TwitchCompanion_RimWorld, docs/specs/kartei.md).
 
+    /**
+     * Formatierungen aus RimWorld-Texten entfernen, z. B. „<color=#D09B61FF>Name</color>“
+     * im Lebenslauf (Nutzer, 7.12.2026). Nur die bekannten Auszeichnungen des
+     * Spiels, nichts anderes; eingesetzt wird ohnehin nur als Text.
+     */
+    function ohneSpielTags(wert) {
+        if (wert === null || wert === undefined) return wert;
+        return String(wert).replace(/<\/?(?:color|b|i|u|s|size|material|quad|sup|sub|mark|noparse|nobr|align|font|link)(?:=[^>]*)?>/gi, '');
+    }
+
+    function rwText(wert) {
+        return text(ohneSpielTags(wert));
+    }
+
+    function rwTextListe(wert) {
+        return Array.isArray(wert) ? wert.map(rwText).filter(function (t) { return t !== null; }) : [];
+    }
+
+    /**
+     * Körperteile des Menschen in RimWorld (deutsche Namen ohne Seite) mit
+     * ihrem übergeordneten Teil. Nur die Glieder, an denen Teile abgetrennt
+     * werden können; Finger und Zehen erkennt teilVorfahren am Wortende.
+     */
+    var KOERPER_ELTERN = {
+        'schlüsselbein': 'schulter', 'arm': 'schulter',
+        'oberarmknochen': 'arm', 'speiche': 'arm', 'elle': 'arm', 'hand': 'arm',
+        'oberschenkel': 'bein', 'oberschenkelknochen': 'bein', 'schienbein': 'bein', 'fuß': 'bein'
+    };
+
+    /** „Rechter kleiner Finger“ → { seite: 'r', teil: 'kleiner finger' }. */
+    function koerperteil(name) {
+        var t = String(name || '').trim().toLowerCase();
+        var m = /^(linke[rsn]?|rechte[rsn]?)\s+(.*)$/.exec(t);
+        return { seite: m ? m[1].charAt(0) : '', teil: m ? m[2] : t };
+    }
+
+    /** Übergeordnete Teile eines Körperteils (ohne Seite), vom nächsten zum entferntesten. */
+    function teilVorfahren(teil) {
+        var liste = [];
+        var aktuell = teil;
+        if (/(finger|daumen)$/.test(aktuell)) {
+            aktuell = 'hand';
+            liste.push(aktuell);
+        } else if (/zehe?$/.test(aktuell)) {
+            aktuell = 'fuß';
+            liste.push(aktuell);
+        }
+        while (KOERPER_ELTERN[aktuell]) { aktuell = KOERPER_ELTERN[aktuell]; liste.push(aktuell); }
+        return liste;
+    }
+
+    /** Befund, der einen Körperteil fehlen lässt (abgetrennt, entfernt …). */
+    function istFehlend(label) {
+        return /^(abgeschnitten|abgeschlagen|abgebissen|abgerissen|abgetrennt|weggeschossen|weggesprengt|zerfetzt|fehlt|fehlend|entfernt|chirurgisch entfernt|amputiert)\b/i.test(String(label || ''));
+    }
+
+    /**
+     * Gesundheit wie im Spiel zusammenfassen (Nutzer, 7.12.2026): Fehlt ein
+     * Körperteil, entfallen alle Befunde an Teilen, die dazu gehören
+     * („Abgeschnitten (Rechter Arm)“ statt zusätzlich Hand, Finger, Knochen).
+     * Gleiche Befunde am gleichen Teil werden zu „… ×2“ zusammengefasst.
+     */
+    function fasseGesundheitZusammen(health) {
+        var fehlend = (health || []).filter(function (h) { return h.part && istFehlend(h.label); }).map(function (h) { return koerperteil(h.part); });
+        function gehoertZuFehlendem(h) {
+            if (!h.part) return false;
+            var k = koerperteil(h.part);
+            var vorfahren = teilVorfahren(k.teil);
+            return fehlend.some(function (f) {
+                return f.seite === k.seite && vorfahren.indexOf(f.teil) !== -1;
+            });
+        }
+        var ergebnis = [];
+        var schon = {};
+        (health || []).forEach(function (h) {
+            if (gehoertZuFehlendem(h)) return;
+            var schluessel = h.label + '\u0000' + (h.part || '');
+            if (schon[schluessel]) { schon[schluessel].anzahl++; return; }
+            var eintrag = { label: h.label, part: h.part, anzahl: 1 };
+            schon[schluessel] = eintrag;
+            ergebnis.push(eintrag);
+        });
+        return ergebnis;
+    }
+
     function lebenslaufAbschnitt(a) {
         if (!istObjekt(a)) return null;
-        var titel = text(a.title);
-        var beschreibung = absaetze(a.description);
+        var titel = rwText(a.title);
+        var beschreibung = absaetze(ohneSpielTags(a.description));
         if (titel === null && !beschreibung.length) return null;
         return { title: titel, description: beschreibung };
     }
 
     function rimworldPerson(p) {
         var skills = Array.isArray(p.skills) ? p.skills.filter(istObjekt).map(function (s) {
-            var name = text(s.name);
+            var name = rwText(s.name);
             if (name === null) return null;
-            return { name: name, level: zahl(s.level), passion: text(s.passion), disabled: s.disabled === true };
+            return { name: name, level: zahl(s.level), passion: rwText(s.passion), disabled: s.disabled === true };
         }).filter(function (s) { return s !== null; }) : [];
         var health = Array.isArray(p.health) ? p.health.filter(istObjekt).map(function (h) {
-            return { label: text(h.label), part: text(h.part) };
+            return { label: rwText(h.label), part: rwText(h.part) };
         }).filter(function (h) { return h.label !== null; }) : [];
         var relations = Array.isArray(p.relations) ? p.relations.filter(istObjekt).map(function (r) {
-            return { label: text(r.label), other: text(r.other) };
+            return { label: rwText(r.label), other: rwText(r.other) };
         }).filter(function (r) { return r.label !== null && r.other !== null; }) : [];
         return {
-            name: text(p.name) || 'Unbekannt',
-            nameFirst: text(p.nameFirst),
-            nameNick: text(p.nameNick),
-            nameLast: text(p.nameLast),
-            title: text(p.title),
-            genderLabel: text(p.genderLabel),
+            name: rwText(p.name) || 'Unbekannt',
+            nameFirst: rwText(p.nameFirst),
+            nameNick: rwText(p.nameNick),
+            nameLast: rwText(p.nameLast),
+            title: rwText(p.title),
+            genderLabel: rwText(p.genderLabel),
             ageBiological: ganzzahlOderNull(p.ageBiological),
             ageChronological: ganzzahlOderNull(p.ageChronological),
-            xenotype: text(p.xenotype),
-            statusLabel: text(p.statusLabel),
+            xenotype: rwText(p.xenotype),
+            statusLabel: rwText(p.statusLabel),
             mood: zahl(p.mood),
             childhood: lebenslaufAbschnitt(p.childhood),
             adulthood: lebenslaufAbschnitt(p.adulthood),
-            traits: textListe(p.traits),
+            traits: rwTextListe(p.traits),
             skills: skills,
             health: health,
-            weapon: text(p.weapon),
-            apparel: textListe(p.apparel),
+            weapon: rwText(p.weapon),
+            apparel: rwTextListe(p.apparel),
             relations: relations,
             killsHumanlike: ganzzahlOderNull(p.killsHumanlike),
             killsAnimals: ganzzahlOderNull(p.killsAnimals),
             daysAsColonist: zahl(p.daysAsColonist),
             viewerLinked: p.viewerLinked === true,
-            diedLabel: text(p.diedLabel)
+            diedLabel: rwText(p.diedLabel)
         };
     }
 
@@ -850,6 +935,8 @@
         normalisiereRimworld: normalisiereRimworld,
         normalisiereKolonie: normalisiereKolonie,
         vollerName: vollerName,
+        ohneSpielTags: ohneSpielTags,
+        fasseGesundheitZusammen: fasseGesundheitZusammen,
         roemisch: roemisch,
         rimworldTag: rimworldTag,
         nummeriereNamen: nummeriereNamen,
