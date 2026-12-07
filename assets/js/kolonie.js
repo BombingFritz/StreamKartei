@@ -22,7 +22,7 @@
         var abschnitt = document.getElementById('wohlstand');
         var ziel = document.getElementById('wohlstand-inhalt');
         ziel.textContent = '';
-        if (!w || w.total === null) { abschnitt.hidden = true; return; }
+        if (!w || w.total === null) { abschnitt.hidden = true; document.getElementById('sprung-wohlstand').hidden = true; return; }
         ziel.appendChild(el('p', { className: 'wohlstand-gesamt' },
             el('span', { className: 'kennzahl-wert', text: K.formatZahl(Math.round(w.total)) }),
             el('span', { className: 'kennzahl-zusatz', text: ' Silber Gesamtwert' })));
@@ -41,6 +41,7 @@
             ziel.appendChild(balken);
         }
         abschnitt.hidden = false;
+        document.getElementById('sprung-wohlstand').hidden = false;
     }
 
     /** Mods: bei RimWorld nur Namen (ohne die offiziellen Inhalte), Reihenfolge wie geliefert. */
@@ -49,6 +50,7 @@
         var ziel = document.getElementById('mods-inhalt');
         ziel.textContent = '';
         abschnitt.hidden = mods.length === 0;
+        document.getElementById('sprung-mods').hidden = mods.length === 0;
         if (!mods.length) return;
         document.getElementById('mods-anzahl').textContent = '(' + mods.length + ')';
         ziel.appendChild(el('p', { className: 'mods-satz', text: 'Aktiv im Spiel, ohne die offiziellen Inhalte, Reihenfolge der Ladeliste.' }));

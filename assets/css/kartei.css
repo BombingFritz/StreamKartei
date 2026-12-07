@@ -1143,6 +1143,7 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 
 .sprung a.sprung-unterseite { background: var(--papier); color: var(--tinte); border-color: var(--form-linie); font-weight: 700; }
 .sprung a.sprung-unterseite:hover { color: var(--form); }
+.sprung-kolonie { margin-bottom: 1rem; }
 
 .karten-rimworld { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
 .karten-rimworld > .karte { min-width: 0; }
