@@ -526,6 +526,11 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(/el\('details', \{ className: 'gruppe /.test(uboatJs) && !/'gruppe[^']*', open/.test(uboatJs), 'UBOAT: Gruppen aufklappbar und beim Laden zu');
     pruefe(/currentPatrol/.test(uboatJs) && /Feindfahrt/.test(uboatJs), 'UBOAT: Feindfahrt beim Boot');
 
+    // Totenkopfliste unten auf der RimWorld-Seite (Nutzer, 17.12.2026)
+    const rwHtml = fs.readFileSync(path.join(WURZEL, 'rimworld/index.html'), 'utf8');
+    pruefe(rwHtml.indexOf('id="totenkopf"') > rwHtml.indexOf('id="gedenken"'), 'RimWorld: Totenkopfliste unten, nach „Wir gedenken“');
+    pruefe(/RimWorld-Preisliste/.test(rwHtml.match(/<nav class="sprung"[\s\S]*?<\/nav>/)[0]), 'RimWorld: Regelwerk in der Sprungleiste');
+
     if (fehler === vorher) ok('Seiten ohne innerHTML, Cookies und fremde Skripte; UBOAT-Aufbau wie gewünscht');
 })();
 

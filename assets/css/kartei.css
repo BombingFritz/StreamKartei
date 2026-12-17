@@ -132,7 +132,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 
 /* Papierblatt als Grundbaustein */
-.blatt, .karte, .kachel, .hinweis, .filter, .boot-karte, .karriere, .tabelle-rahmen, .mods-blatt, .fahrt-blatt {
+.blatt, .karte, .kachel, .hinweis, .filter, .boot-karte, .karriere, .tabelle-rahmen, .mods-blatt, .fahrt-blatt, .totenkopf-blatt {
     color: var(--tinte);
     background-color: var(--papier);
     background-image: linear-gradient(160deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 40%, rgba(120, 90, 40, .07));
@@ -968,6 +968,34 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 
 .mods { margin: 2rem 0 0; }
 .mods-blatt { padding: 1rem 1.2rem 1.1rem; }
+
+/* Totenkopfliste (RimWorld): ein Totenkopf je Getötetem, nur Schrift, keine Spielgrafik */
+#totenkopf { margin-top: 2rem; }
+.totenkopf-blatt { padding: 1rem 1.2rem 1.1rem; }
+.totenkopf-satz { margin: 0 0 .8rem; font-size: .9rem; font-style: italic; color: var(--tinte-2); }
+.totenkopf-liste { margin: 0; padding: 0; list-style: none; }
+.totenkopf-eintrag {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) minmax(7rem, 11rem) 1fr;
+    gap: .25rem 1rem;
+    align-items: baseline;
+    padding: .45rem 0;
+    border-bottom: 1px dashed var(--form-linie);
+}
+.totenkopf-eintrag:last-child { border-bottom: 0; }
+.totenkopf-name { font-family: var(--schrift-maschine); font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; }
+.totenkopf-zahl { font-size: .85rem; color: var(--tinte-2); }
+.totenkopf-schaedel { line-height: 1.5; overflow-wrap: anywhere; }
+.schaedel-reihe { margin-right: .5rem; }
+.schaedel { font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols", sans-serif; letter-spacing: .08em; }
+.schaedel-mensch { color: var(--tinte); font-size: 1.15rem; }
+.schaedel-tier { color: var(--form); font-size: .9rem; opacity: .85; }
+.schaedel-mehr { font-size: .85rem; font-weight: 700; color: var(--tinte-2); }
+.totenkopf-legende { margin: .8rem 0 0; font-size: .8rem; color: var(--tinte-2); }
+@media (max-width: 560px) {
+    .totenkopf-eintrag { grid-template-columns: 1fr auto; }
+    .totenkopf-schaedel { grid-column: 1 / -1; }
+}
 .mods-satz { margin: 0 0 .8rem; font-size: .85rem; font-style: italic; color: var(--tinte-2); }
 .mods-gruppe { margin: 0 0 .9rem; }
 .mods-gruppe:last-child { margin-bottom: 0; }
