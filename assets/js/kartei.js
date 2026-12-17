@@ -678,8 +678,91 @@
             averageMood: zahl(json.averageMood),
             colonyKarma: karma && (karma.value !== null || karma.label) ? karma : null,
             mods: textListe(json.mods),
-            supplies: vorraete(json.supplies)
+            supplies: vorraete(json.supplies),
+            colonyAnimals: Array.isArray(json.colonyAnimals) ? json.colonyAnimals.filter(istObjekt).map(tier).filter(function (t) { return t.id !== null; }) : null,
+            colonyAnimalsDeceased: Array.isArray(json.colonyAnimalsDeceased) ? json.colonyAnimalsDeceased.filter(istObjekt).map(function (t) {
+                return { id: rwText(t.id), name: rwText(t.name), species: rwText(t.species) };
+            }).filter(function (t) { return t.id !== null; }) : [],
+            colonyAnimalsTruncated: json.colonyAnimalsTruncated === true
         };
+    }
+
+    /** Ein Tier aus colonyAnimals (Mod-Spec kartei.md, „Tiere“). */
+    function tier(t) {
+        return {
+            id: rwText(t.id),
+            name: rwText(t.name),
+            species: rwText(t.species) || 'Unbekannte Art',
+            genderLabel: rwText(t.genderLabel),
+            ageBiological: ganzzahlOderNull(t.ageBiological),
+            lifeStage: rwText(t.lifeStage),
+            trainings: rwTextListe(t.trainings),
+            bondedWithId: rwText(t.bondedWithId),
+            motherId: rwText(t.motherId),
+            fatherId: rwText(t.fatherId),
+            health: Array.isArray(t.health) ? t.health.filter(istObjekt).map(function (h) {
+                return { label: rwText(h.label), part: rwText(h.part) };
+            }).filter(function (h) { return h.label !== null; }) : []
+        };
+    }
+
+    /**
+     * Stammbäume der Tiere: Gruppen, die über Mutter oder Vater verbunden sind, nach Generationen
+     * (älteste oben). Eltern, die in keiner Liste stehen, erscheinen als „nicht mehr in der Kolonie“.
+     */
+    function tierStammbaeume(tiere, verstorbene) {
+        var knoten = {};
+        var reihenfolge = [];
+        (tiere || []).forEach(function (t) { if (!knoten[t.id]) { knoten[t.id] = { id: t.id, name: t.name, species: t.species, tot: false, fehlt: false }; reihenfolge.push(t.id); } });
+        (verstorbene || []).forEach(function (t) { if (!knoten[t.id]) { knoten[t.id] = { id: t.id, name: t.name, species: t.species, tot: true, fehlt: false }; reihenfolge.push(t.id); } });
+        var nachbarn = {};
+        function kante(kind, eltern, rolle) {
+            if (!eltern || eltern === kind) return;
+            if (!knoten[eltern]) { knoten[eltern] = { id: eltern, name: null, species: knoten[kind].species, tot: false, fehlt: true }; reihenfolge.push(eltern); }
+            knoten[eltern].rollen = knoten[eltern].rollen || [];
+            var kindName = knoten[kind].name || ('Jungtier (' + knoten[kind].species + ')');
+            knoten[eltern].rollen.push(rolle + ' von ' + kindName);
+            (nachbarn[kind] = nachbarn[kind] || []).push({ id: eltern, gen: -1 });
+            (nachbarn[eltern] = nachbarn[eltern] || []).push({ id: kind, gen: 1 });
+        }
+        (tiere || []).forEach(function (t) {
+            kante(t.id, t.motherId, 'Mutter');
+            kante(t.id, t.fatherId, 'Vater');
+        });
+        var familien = [];
+        var besucht = {};
+        reihenfolge.forEach(function (start) {
+            if (besucht[start] || !nachbarn[start]) return;
+            var gen = {}; gen[start] = 0; besucht[start] = true;
+            var warte = [start], mitglieder = [];
+            while (warte.length) {
+                var id = warte.shift();
+                mitglieder.push(id);
+                (nachbarn[id] || []).forEach(function (n) {
+                    if (besucht[n.id]) return;
+                    besucht[n.id] = true; gen[n.id] = gen[id] + n.gen; warte.push(n.id);
+                });
+            }
+            var kleinste = Math.min.apply(null, mitglieder.map(function (m) { return gen[m]; }));
+            var stufen = [];
+            mitglieder.forEach(function (m) { var g = gen[m] - kleinste; (stufen[g] = stufen[g] || []).push(knoten[m]); });
+            stufen = stufen.filter(function (st) { return st && st.length; }).map(function (st) {
+                return st.sort(function (a, b) { return reihenfolge.indexOf(a.id) - reihenfolge.indexOf(b.id); });
+            });
+            familien.push({ species: knoten[start].species, stufen: stufen, groesse: mitglieder.length });
+        });
+        return familien;
+    }
+
+    /** Tiere je Art: benannte einzeln, unbenannte gezählt. Reihenfolge wie geliefert. */
+    function tiereNachArt(tiere) {
+        var arten = [];
+        var index = {};
+        (tiere || []).forEach(function (t) {
+            if (!index.hasOwnProperty(t.species)) { index[t.species] = arten.length; arten.push({ species: t.species, benannt: [], unbenannt: [] }); }
+            arten[index[t.species]][t.name ? 'benannt' : 'unbenannt'].push(t);
+        });
+        return arten;
     }
 
     var VORRAT_SORTEN = ['food', 'meals', 'medicine', 'drugs', 'weapons', 'apparel', 'resources', 'silver'];
@@ -1166,6 +1249,8 @@
         loeseBeziehungenAuf: loeseBeziehungenAuf,
         rimworldGeflecht: rimworldGeflecht,
         nahrungTage: nahrungTage,
+        tierStammbaeume: tierStammbaeume,
+        tiereNachArt: tiereNachArt,
         leidenschaft: leidenschaft,
         alterText: alterText,
         tageText: tageText,
