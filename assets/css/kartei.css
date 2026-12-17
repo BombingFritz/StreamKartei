@@ -132,7 +132,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 
 /* Papierblatt als Grundbaustein */
-.blatt, .karte, .kachel, .hinweis, .filter, .boot-karte, .karriere, .tabelle-rahmen, .mods-blatt, .fahrt-blatt, .totenkopf-blatt {
+.blatt, .karte, .kachel, .hinweis, .filter, .boot-karte, .karriere, .tabelle-rahmen, .mods-blatt, .fahrt-blatt, .totenkopf-blatt, .geflecht-blatt {
     color: var(--tinte);
     background-color: var(--papier);
     background-image: linear-gradient(160deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 40%, rgba(120, 90, 40, .07));
@@ -968,6 +968,89 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 
 .mods { margin: 2rem 0 0; }
 .mods-blatt { padding: 1rem 1.2rem 1.1rem; }
+
+/* Soziales Geflecht (RimWorld-Unterseite): Paare, Stammbaum nach Generationen, Freunde und Rivalen */
+.seite-geflecht section { margin-bottom: 2rem; }
+.geflecht-blatt { padding: 1rem 1.2rem 1.1rem; margin: 0 0 1rem; }
+.geflecht-satz { margin: 0 0 .8rem; font-size: .88rem; font-style: italic; color: var(--tinte-2); }
+#familien > .geflecht-satz { color: var(--auf-tisch-2); }
+.paar-liste, .freunde-liste, .stammbaum-reihe { list-style: none; margin: 0; padding: 0; }
+.paar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr minmax(6rem, auto);
+    gap: .3rem .8rem;
+    align-items: baseline;
+    padding: .5rem 0;
+    border-bottom: 1px dashed var(--form-linie);
+}
+.paar:last-child { border-bottom: 0; }
+.paar-name { font-family: var(--schrift-maschine); font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; }
+.paar-name:first-child { text-align: right; }
+.paar-zeichen { font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols", sans-serif; font-size: 1.3rem; color: var(--stempel-rot); }
+.paar-art { font-size: .85rem; color: var(--tinte-2); font-style: italic; }
+.paar-ehemals .paar-zeichen { color: var(--stempel-grau); }
+.paar-ehemals .paar-name { color: var(--tinte-2); font-weight: 400; }
+
+.stammbaum { display: flex; flex-direction: column; gap: 1.4rem; }
+.stammbaum-reihe { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; position: relative; }
+.stammbaum-reihe + .stammbaum-reihe::before {
+    content: "";
+    position: absolute;
+    top: -1.3rem;
+    left: 50%;
+    height: 1.1rem;
+    border-left: 2px solid var(--form-linie);
+}
+.stammbaum-person {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 9rem;
+    max-width: 16rem;
+    padding: .5rem .7rem;
+    text-align: center;
+    background: var(--papier-2);
+    border: 1px solid var(--form-linie);
+    border-radius: 2px;
+}
+.stammbaum-aussen { background: transparent; border-style: dashed; }
+.stammbaum-name { font-family: var(--schrift-maschine); font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; }
+.stammbaum-tot .stammbaum-name { color: var(--tinte-2); }
+.stammbaum-ort { font-size: .75rem; color: var(--tinte-2); letter-spacing: .03em; }
+.stammbaum-rolle { font-size: .8rem; color: var(--form); }
+
+.freunde-eintrag {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    gap: .25rem .8rem;
+    align-items: baseline;
+    padding: .5rem 0;
+    border-bottom: 1px dashed var(--form-linie);
+}
+.freunde-eintrag:last-child { border-bottom: 0; }
+.freunde-art {
+    justify-self: start;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .1rem .45rem;
+    border: 2px solid currentColor;
+    border-radius: 2px;
+    transform: rotate(-2deg);
+}
+.freunde-freund .freunde-art { color: var(--stempel-blau); }
+.freunde-rivale .freunde-art { color: var(--stempel-rot); }
+.freunde-gemischt .freunde-art { color: var(--stempel-grau); }
+.freunde-paar { font-family: var(--schrift-maschine); font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; }
+.freunde-meinung { display: flex; flex-direction: column; font-size: .8rem; color: var(--tinte-2); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+    .paar { grid-template-columns: 1fr auto 1fr; }
+    .paar-art { grid-column: 1 / -1; text-align: center; }
+    .freunde-eintrag { grid-template-columns: auto 1fr; }
+    .freunde-meinung { grid-column: 1 / -1; text-align: left; }
+    .stammbaum-person { min-width: 0; flex: 1 1 8rem; }
+}
 
 /* Bodycount (RimWorld): ein Totenkopf je Getötetem, nur Schrift, keine Spielgrafik */
 #totenkopf { margin-top: 2rem; }
