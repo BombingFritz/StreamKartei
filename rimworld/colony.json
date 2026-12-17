@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "game": "rimworld",
+  "gameVersion": "1.7.5041 rev1065",
+  "generatedAt": "2026-12-17T20:58:01.850Z",
+  "colonyName": "Spargonien",
+  "factionName": "Die Spargeldübler",
+  "dateLabel": "6. Septober 5500",
+  "daysPassed": 20,
+  "storyteller": "Cassandra Classic",
+  "difficulty": "Ums Überleben kämpfen",
+  "biome": "Borealer Nadelwald",
+  "wealth": {
+    "total": 39950,
+    "items": 19943,
+    "buildings": 7753,
+    "pawns": 12255
+  },
+  "colonists": 11,
+  "prisoners": 0,
+  "animals": 9,
+  "deceased": 3,
+  "averageMood": 54,
+  "colonyKarma": {
+    "value": 0,
+    "label": "ausgeglichen"
+  },
+  "mods": [
+    "Harmony",
+    "[CAP] Rimworld Interactive Chat Service",
+    "I will be back",
+    "Pick Up And Haul",
+    "Twitch Companion for RimWorld",
+    "Treat Dying First"
+  ],
+  "colonyAnimals": [
+    {
+      "id": "a38443",
+      "name": "Cha-Cha",
+      "species": "Meerschweinchen",
+      "genderLabel": "Weibchen",
+      "ageBiological": 2,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a47470",
+      "name": "Heinz",
+      "species": "Muffalo",
+      "genderLabel": "Männchen",
+      "ageBiological": 18,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a47469",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 2,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (zweites Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a47473",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Männchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Kratznarbe (juckend)",
+          "part": "Linkes Vorderbein"
+        }
+      ]
+    },
+    {
+      "id": "a92630",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": []
+    },
+    {
+      "id": "a107746",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 1,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a107747",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Männchen",
+      "ageBiological": 4,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a107748",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a107749",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 6,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    }
+  ],
+  "colonyAnimalsDeceased": [],
+  "colonyAnimalsTruncated": false,
+  "wiki": {
+    "Cassandra Classic": "Cassandra Classic",
+    "Ums Überleben kämpfen": "Strive to survive",
+    "Borealer Nadelwald": "Boreal forest",
+    "Meerschweinchen": "Guinea pig",
+    "Zahmheit": "Tameness",
+    "Ziege": "Goat",
+    "Muffalo": "Muffalo",
+    "Trächtig (zweites Trimester)": "Pregnant",
+    "Kratznarbe (juckend)": "Scratch"
+  },
+  "supplies": {
+    "nutrition": 204.8,
+    "groups": [
+      {
+        "key": "food",
+        "label": "Nahrung",
+        "count": 4360,
+        "value": 4167
+      },
+      {
+        "key": "meals",
+        "label": "Mahlzeiten",
+        "count": 886,
+        "value": 1349
+      },
+      {
+        "key": "medicine",
+        "label": "Medizin",
+        "count": 51,
+        "value": 510
+      },
+      {
+        "key": "weapons",
+        "label": "Waffen",
+        "count": 11,
+        "value": 659
+      },
+      {
+        "key": "apparel",
+        "label": "Kleidung",
+        "count": 3,
+        "value": 541
+      },
+      {
+        "key": "resources",
+        "label": "Rohstoffe",
+        "count": 2292,
+        "value": 4164
+      },
+      {
+        "key": "silver",
+        "label": "Silber",
+        "count": 371,
+        "value": 371
+      }
+    ]
+  },
+  "publishedAt": "2026-12-17T20:58:02.342Z"
+}
