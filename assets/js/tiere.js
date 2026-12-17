@@ -46,14 +46,20 @@
         var mutter = elternName(t.motherId, k.colonyAnimals, k.colonyAnimalsDeceased);
         var vater = elternName(t.fatherId, k.colonyAnimals, k.colonyAnimalsDeceased);
         if (mutter || vater) zeilen.push(['Eltern', 'Mutter: ' + (mutter || 'unbekannt') + ' · Vater: ' + (vater || 'unbekannt')]);
-        if (t.trainings.length) zeilen.push(['Training', t.trainings.join(', ')]);
-        if (t.health.length) zeilen.push(['Gesundheit', K.fasseGesundheitZusammen(t.health).map(function (h) {
-            return (h.part ? h.label + ' (' + h.part + ')' : h.label) + (h.anzahl > 1 ? ' ×' + h.anzahl : '');
-        }).join(', ')]);
+        if (t.trainings.length) zeilen.push(['Training', K.begriffe(t.trainings, k.wiki)]);
+        if (t.health.length) {
+            var gesundheit = el('span');
+            K.fasseGesundheitZusammen(t.health).forEach(function (h, i) {
+                if (i) gesundheit.appendChild(document.createTextNode(', '));
+                gesundheit.appendChild(K.begriff(h.label, k.wiki));
+                gesundheit.appendChild(document.createTextNode((h.part ? ' (' + h.part + ')' : '') + (h.anzahl > 1 ? ' ×' + h.anzahl : '')));
+            });
+            zeilen.push(['Gesundheit', gesundheit]);
+        }
         return el('li', { className: 'tier' },
             el('span', { className: 'tier-name', text: t.name }),
             el.apply(null, ['dl', { className: 'tier-angaben' }].concat(zeilen.map(function (z) {
-                return el('div', null, z[0] ? el('dt', { text: z[0] }) : null, el('dd', { text: z[1] }));
+                return el('div', null, z[0] ? el('dt', { text: z[0] }) : null, el('dd', null, z[1]));
             }))));
     }
 
@@ -64,7 +70,7 @@
         document.getElementById('tiere-anzahl').textContent = k.colonyAnimals.length ? '(' + k.colonyAnimals.length + ')' : '';
         K.tiereNachArt(k.colonyAnimals).forEach(function (art) {
             var blatt = el('div', { className: 'geflecht-blatt tier-art' },
-                el('h3', { className: 'tier-art-titel', text: art.species + ' (' + (art.benannt.length + art.unbenannt.length) + ')' }));
+                el('h3', { className: 'tier-art-titel' }, K.begriff(art.species, k.wiki), ' (' + (art.benannt.length + art.unbenannt.length) + ')'));
             if (art.benannt.length) {
                 blatt.appendChild(el.apply(null, ['ul', { className: 'tier-liste' }].concat(art.benannt.map(function (t) { return tierKarte(t, k, menschen); }))));
             }

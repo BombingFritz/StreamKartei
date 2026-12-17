@@ -969,6 +969,10 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .mods { margin: 2rem 0 0; }
 .mods-blatt { padding: 1rem 1.2rem 1.1rem; }
 
+/* Wiki-Links (RimWorld): dezent, wie Tinte, gepunktet unterstrichen */
+a.wiki { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--form-linie); text-underline-offset: .18em; }
+a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: var(--form); text-decoration-style: solid; }
+
 /* Tiere (RimWorld-Unterseite): je Art ein Blatt, benannte Tiere einzeln, unbenannte gezählt */
 .seite-tiere section { margin-bottom: 2rem; }
 .tier-art-titel { margin: 0 0 .6rem; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--form); }

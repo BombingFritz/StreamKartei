@@ -488,6 +488,7 @@
             publishedAt: zeitpunkt(json.publishedAt),
             colonists: rimworldPersonen(json.colonists),
             deceased: rimworldPersonen(json.deceased),
+            wiki: wikiWoerterbuch(json.wiki),
             socialThresholds: {
                 friend: istObjekt(json.socialThresholds) && meinungOderNull(json.socialThresholds.friend) !== null ? meinungOderNull(json.socialThresholds.friend) : 20,
                 rival: istObjekt(json.socialThresholds) && meinungOderNull(json.socialThresholds.rival) !== null ? meinungOderNull(json.socialThresholds.rival) : -20
@@ -679,6 +680,7 @@
             colonyKarma: karma && (karma.value !== null || karma.label) ? karma : null,
             mods: textListe(json.mods),
             supplies: vorraete(json.supplies),
+            wiki: wikiWoerterbuch(json.wiki),
             colonyAnimals: Array.isArray(json.colonyAnimals) ? json.colonyAnimals.filter(istObjekt).map(tier).filter(function (t) { return t.id !== null; }) : null,
             colonyAnimalsDeceased: Array.isArray(json.colonyAnimalsDeceased) ? json.colonyAnimalsDeceased.filter(istObjekt).map(function (t) {
                 return { id: rwText(t.id), name: rwText(t.name), species: rwText(t.species) };
@@ -763,6 +765,47 @@
             arten[index[t.species]][t.name ? 'benannt' : 'unbenannt'].push(t);
         });
         return arten;
+    }
+
+    // ------------------------------------------------------ Wiki-Links
+
+    /** wiki aus pawns.json/colony.json: angezeigter Begriff → englischer Name (Mod-Spec kartei.md, „Wiki-Links“). */
+    function wikiWoerterbuch(j) {
+        var ergebnis = Object.create(null);
+        if (!istObjekt(j)) return ergebnis;
+        Object.keys(j).slice(0, 3000).forEach(function (k) {
+            var deutsch = rwText(k), englisch = typeof j[k] === 'string' ? rwText(j[k]) : null;
+            if (deutsch !== null && englisch !== null && englisch.length <= 80) ergebnis[deutsch] = englisch;
+        });
+        return ergebnis;
+    }
+
+    /** Link ins englische RimWorld-Wiki: Suche mit Direktsprung, wenn es eine Seite mit genau dem Namen gibt. */
+    function wikiLink(begriff, wiki) {
+        if (!wiki || begriff === null || begriff === undefined) return null;
+        var englisch = wiki[begriff];
+        if (!englisch) return null;
+        return 'https://rimworldwiki.com/index.php?title=Special:Search&go=Go&search=' + encodeURIComponent(englisch);
+    }
+
+    /** Begriff als Wiki-Link (neuer Tab, ohne Referrer) oder als Text, wenn kein englischer Name bekannt ist. */
+    function begriff(text, wiki) {
+        var url = wikiLink(text, wiki);
+        if (!url) return document.createTextNode(text);
+        var a = el('a', { className: 'wiki', href: url, title: 'Im RimWorld-Wiki nachschlagen (englisch)', text: text });
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+    }
+
+    /** Liste von Begriffen, getrennt (Vorgabe „, “), jeder für sich verlinkt. */
+    function begriffe(texte, wiki, trenner) {
+        var span = el('span');
+        (texte || []).forEach(function (t, i) {
+            if (i) span.appendChild(document.createTextNode(trenner === undefined ? ', ' : trenner));
+            span.appendChild(begriff(t, wiki));
+        });
+        return span;
     }
 
     var VORRAT_SORTEN = ['food', 'meals', 'medicine', 'drugs', 'weapons', 'apparel', 'resources', 'silver'];
@@ -1250,6 +1293,9 @@
         rimworldGeflecht: rimworldGeflecht,
         nahrungTage: nahrungTage,
         tierStammbaeume: tierStammbaeume,
+        wikiLink: wikiLink,
+        begriff: begriff,
+        begriffe: begriffe,
         tiereNachArt: tiereNachArt,
         leidenschaft: leidenschaft,
         alterText: alterText,

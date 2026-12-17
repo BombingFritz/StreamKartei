@@ -489,6 +489,13 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(tb[0].stufen[0].some(n => n.name === 'Luna' && n.tot) && tb[0].stufen[0].some(n => n.fehlt), 'Tiere: verstorbene und unbekannte Eltern oben');
     pruefe(K.tiereNachArt(tk.colonyAnimals).map(a => a.species + a.benannt.length + a.unbenannt.length).join(',') === 'Husky11,Huhn01', 'Tiere: je Art benannt und unbenannt');
     pruefe(K.normalisiereKolonie({ schemaVersion: 1 }).colonyAnimals === null, 'Tiere: ältere Stände ohne colonyAnimals');
+    // Wiki-Links (Mod-Spec kartei.md, „Wiki-Links“)
+    const wk = K.normalisiereRimworld({ schemaVersion: 1, colonists: [], wiki: { 'Revolver (gut)': 'Revolver', 'Leer': '', 'Zahl': 5, 'Lang': 'x'.repeat(81), 'Fleißig': 'Industrious' } }).wiki;
+    pruefe(Object.keys(wk).join(',') === 'Revolver (gut),Fleißig', 'Wiki: nur Texte, unsinnige Einträge entfallen');
+    pruefe(K.wikiLink('Revolver (gut)', wk) === 'https://rimworldwiki.com/index.php?title=Special:Search&go=Go&search=Revolver', 'Wiki: Link mit Direktsprung');
+    pruefe(K.wikiLink('Fleißig', { 'Fleißig': 'Night owl & co' }).endsWith('search=Night%20owl%20%26%20co'), 'Wiki: englischer Name kodiert');
+    pruefe(K.wikiLink('Kittel', wk) === null && K.wikiLink('constructor', wk) === null && K.wikiLink('x', null) === null, 'Wiki: unbekannter Begriff ohne Link');
+    pruefe(Object.keys(K.normalisiereKolonie({ schemaVersion: 1 }).wiki).length === 0, 'Wiki: ältere Stände ohne wiki');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
 
     // Farbcodes aus dem Spiel entfernen (Nutzer, 7.12.2026)
