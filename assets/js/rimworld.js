@@ -313,7 +313,7 @@
     }
 
     /**
-     * Totenkopfliste (Nutzer, 17.12.2026): Rangliste der Kolonisten und
+     * Bodycount (Nutzer, 17.12.2026, zuerst „Totenkopfliste“): Rangliste der Kolonisten und
      * Verstorbenen nach Kills, umschaltbar zwischen Menschen und Tieren; je
      * Zeile nur der passende Totenkopf und die Zahl. Quelle sind die Zähler des
      * Spiels (killsHumanlike, killsAnimals).
@@ -357,7 +357,7 @@
         });
     }
 
-    function zeigeTotenkopfliste(kolonisten, verstorbene) {
+    function zeigeBodycount(kolonisten, verstorbene) {
         var abschnitt = document.getElementById('totenkopf');
         var zahl = function (w) { return typeof w === 'number' && w > 0 ? Math.floor(w) : 0; };
         totenkopfEintraege = kolonisten.map(function (p) { return { p: p, tot: false }; })
@@ -403,7 +403,7 @@
         zeigeKolonie(kolonie);
         zeigeKolonisten(daten.colonists);
         zeigeVerstorbene(daten.deceased);
-        zeigeTotenkopfliste(daten.colonists, daten.deceased);
+        zeigeBodycount(daten.colonists, daten.deceased);
         seite.hidden = false;
     }
 

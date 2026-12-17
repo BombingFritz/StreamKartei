@@ -969,7 +969,7 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .mods { margin: 2rem 0 0; }
 .mods-blatt { padding: 1rem 1.2rem 1.1rem; }
 
-/* Totenkopfliste (RimWorld): ein Totenkopf je Getötetem, nur Schrift, keine Spielgrafik */
+/* Bodycount (RimWorld): ein Totenkopf je Getötetem, nur Schrift, keine Spielgrafik */
 #totenkopf { margin-top: 2rem; }
 .totenkopf-blatt { padding: 1rem 1.2rem 1.1rem; }
 .totenkopf-satz { margin: 0 0 .8rem; font-size: .9rem; font-style: italic; color: var(--tinte-2); }
