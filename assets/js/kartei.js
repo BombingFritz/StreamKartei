@@ -181,6 +181,12 @@
     }
 
     /** Nicht negative ganze Zahl oder null. */
+    /** Ganze Zahl, auch negativ (Meinungen von −100 bis 100), sonst null. */
+    function meinungOderNull(wert) {
+        var n = zahl(wert);
+        return n !== null && Math.floor(n) === n ? Math.max(-100, Math.min(100, n)) : null;
+    }
+
     function ganzzahlOderNull(wert) {
         var n = zahl(wert);
         return n !== null && n >= 0 && Math.floor(n) === n ? n : null;
@@ -424,8 +430,21 @@
         var relations = Array.isArray(p.relations) ? p.relations.filter(istObjekt).map(function (r) {
             return { label: rwText(r.label), otherId: rwText(r.otherId), other: rwText(r.other) };
         }).filter(function (r) { return r.label !== null && (r.otherId !== null || r.other !== null); }) : [];
+        // Soziales Geflecht (Mod-Spec kartei.md, „Soziales Geflecht“): nur über Kennungen.
+        var social = Array.isArray(p.social) ? p.social.filter(istObjekt).map(function (x) {
+            var rel = Array.isArray(x.relations) ? x.relations.filter(istObjekt).map(function (r) {
+                return { def: rwText(r.def), label: rwText(r.label) };
+            }).filter(function (r) { return r.def !== null || r.label !== null; }) : [];
+            return { otherId: rwText(x.otherId), opinion: meinungOderNull(x.opinion), relations: rel };
+        }).filter(function (x) { return x.otherId !== null; }) : null;
+        var familyOutside = Array.isArray(p.familyOutside) ? p.familyOutside.filter(istObjekt).map(function (f) {
+            return { ref: rwText(f.ref), name: rwText(f.name), def: rwText(f.def), label: rwText(f.label), dead: f.dead === true };
+        }).filter(function (f) { return f.ref !== null && f.label !== null; }) : [];
         return {
             id: rwText(p.id),
+            social: social || [],
+            hatGeflecht: social !== null,
+            familyOutside: familyOutside,
             name: rwText(p.name) || 'Unbekannt',
             nameFirst: rwText(p.nameFirst),
             nameNick: rwText(p.nameNick),
@@ -468,8 +487,169 @@
             generatedAt: zeitpunkt(json.generatedAt),
             publishedAt: zeitpunkt(json.publishedAt),
             colonists: rimworldPersonen(json.colonists),
-            deceased: rimworldPersonen(json.deceased)
+            deceased: rimworldPersonen(json.deceased),
+            socialThresholds: {
+                friend: istObjekt(json.socialThresholds) && meinungOderNull(json.socialThresholds.friend) !== null ? meinungOderNull(json.socialThresholds.friend) : 20,
+                rival: istObjekt(json.socialThresholds) && meinungOderNull(json.socialThresholds.rival) !== null ? meinungOderNull(json.socialThresholds.rival) : -20
+            }
         };
+    }
+
+    // ------------------------------------------------------ Soziales Geflecht
+
+    var PAAR_ARTEN = { Spouse: 'verheiratet', Fiance: 'verlobt', Lover: 'ein Paar', ExSpouse: 'geschieden', ExLover: 'getrennt' };
+    var PAAR_REIHENFOLGE = ['Spouse', 'Fiance', 'Lover', 'ExSpouse', 'ExLover'];
+    /** Generation der anderen Person relativ zu mir (negativ = älter). Blutsverwandtschaft des Spiels. */
+    var GENERATION = {
+        Parent: -1, ParentBirth: -1, Child: 1, Sibling: 0, HalfSibling: 0, Grandparent: -2, Grandchild: 2,
+        GreatGrandparent: -3, GreatGrandchild: 3, UncleOrAunt: -1, NephewOrNiece: 1, GranduncleOrGrandaunt: -2,
+        Cousin: 0, Kin: 0
+    };
+    var FAMILIE_EHE = { Spouse: 0, Fiance: 0 };
+
+    /**
+     * Wertet das Geflecht aus (Seite rimworld/geflecht/). Erwartet aufbereitete Daten nach
+     * nummeriereNamen. Verbindungen zu Kennungen, die nicht im Stand stehen, entfallen (Mod #57).
+     * Ergebnis: { vorhanden, paare, familien, beziehungen }.
+     */
+    function rimworldGeflecht(daten) {
+        var grenzen = daten.socialThresholds || { friend: 20, rival: -20 };
+        var personen = {};
+        var reihenfolge = [];
+        var vorhanden = false;
+        [[daten.colonists, false], [daten.deceased, true]].forEach(function (g) {
+            (g[0] || []).forEach(function (p) {
+                if (p.hatGeflecht) vorhanden = true;
+                if (p.id === null || p.id === undefined || personen[p.id]) return;
+                personen[p.id] = { id: p.id, name: p.anzeigeName || p.name, tot: g[1], person: p, innen: true };
+                reihenfolge.push(p.id);
+            });
+        });
+        var rang = function (id) { return reihenfolge.indexOf(id); };
+
+        // Paare: je Paar und Art einmal
+        var paare = [];
+        var gesehen = {};
+        reihenfolge.forEach(function (id) {
+            personen[id].person.social.forEach(function (x) {
+                if (!personen[x.otherId] || x.otherId === id) return;
+                x.relations.forEach(function (r) {
+                    if (!PAAR_ARTEN[r.def]) return;
+                    var ab = [id, x.otherId].sort(function (a, b) { return rang(a) - rang(b); });
+                    var schluessel = ab.join('|') + '|' + r.def;
+                    if (gesehen[schluessel]) return;
+                    gesehen[schluessel] = true;
+                    paare.push({ a: personen[ab[0]], b: personen[ab[1]], def: r.def, art: PAAR_ARTEN[r.def] });
+                });
+            });
+        });
+        paare.sort(function (x, y) {
+            return PAAR_REIHENFOLGE.indexOf(x.def) - PAAR_REIHENFOLGE.indexOf(y.def) || rang(x.a.id) - rang(y.a.id);
+        });
+
+        // Familien: Blutsverwandte und Ehen, auch mit Verwandten außerhalb der Kolonie
+        var knoten = {};
+        var kanten = [];
+        var blut = {};
+        function knotenFuer(id) {
+            if (!knoten[id]) {
+                var p = personen[id];
+                knoten[id] = p ? { id: id, name: p.name, tot: p.tot, innen: true, beschriftung: [] } : null;
+            }
+            return knoten[id];
+        }
+        reihenfolge.forEach(function (id) {
+            var ich = personen[id];
+            ich.person.social.forEach(function (x) {
+                if (!personen[x.otherId] || x.otherId === id) return;
+                x.relations.forEach(function (r) {
+                    var gen = GENERATION.hasOwnProperty(r.def) ? GENERATION[r.def] : (FAMILIE_EHE.hasOwnProperty(r.def) ? 0 : null);
+                    if (gen === null) return;
+                    knotenFuer(id); var anderer = knotenFuer(x.otherId);
+                    kanten.push({ von: id, zu: x.otherId, gen: gen });
+                    if (GENERATION.hasOwnProperty(r.def)) { blut[id] = true; blut[x.otherId] = true; }
+                    if (r.label) anderer.beschriftung.push(r.label + ' von ' + ich.name);
+                });
+            });
+            ich.person.familyOutside.forEach(function (f) {
+                var gen = GENERATION.hasOwnProperty(f.def) ? GENERATION[f.def] : 0;
+                var k = 'aussen:' + f.ref;
+                if (!knoten[k]) knoten[k] = { id: k, name: f.name || 'Name unbekannt', tot: f.dead, innen: false, beschriftung: [] };
+                knotenFuer(id);
+                kanten.push({ von: id, zu: k, gen: gen });
+                blut[id] = true; blut[k] = true;
+                knoten[k].beschriftung.push(f.label + ' von ' + ich.name);
+            });
+        });
+        var nachbarn = {};
+        kanten.forEach(function (e) {
+            (nachbarn[e.von] = nachbarn[e.von] || []).push({ id: e.zu, gen: e.gen });
+            (nachbarn[e.zu] = nachbarn[e.zu] || []).push({ id: e.von, gen: -e.gen });
+        });
+        var familien = [];
+        var besucht = {};
+        Object.keys(knoten).sort(function (a, b) {
+            var ra = rang(a), rb = rang(b);
+            return (ra < 0 ? 1e6 : ra) - (rb < 0 ? 1e6 : rb);
+        }).forEach(function (start) {
+            if (besucht[start] || !knoten[start]) return;
+            var gen = {}; gen[start] = 0; besucht[start] = true;
+            var warte = [start], mitglieder = [];
+            while (warte.length) {
+                var id = warte.shift();
+                mitglieder.push(id);
+                (nachbarn[id] || []).forEach(function (n) {
+                    if (besucht[n.id] || !knoten[n.id]) return;
+                    besucht[n.id] = true; gen[n.id] = gen[id] + n.gen; warte.push(n.id);
+                });
+            }
+            if (mitglieder.length < 2 || !mitglieder.some(function (m) { return blut[m]; })) return;
+            var kleinste = Math.min.apply(null, mitglieder.map(function (m) { return gen[m]; }));
+            var stufen = [];
+            mitglieder.forEach(function (m) {
+                var g = gen[m] - kleinste;
+                (stufen[g] = stufen[g] || []).push(knoten[m]);
+            });
+            stufen = stufen.filter(function (st) { return st && st.length; }).map(function (st) {
+                return st.sort(function (a, b) {
+                    return (a.innen === b.innen ? 0 : a.innen ? -1 : 1) || (rang(a.id) - rang(b.id)) || String(a.name).localeCompare(String(b.name), 'de');
+                });
+            });
+            familien.push({ stufen: stufen, groesse: mitglieder.length });
+        });
+        familien.forEach(function (f) {
+            f.stufen.forEach(function (st) { st.forEach(function (k) {
+                var doppelt = {};
+                k.beschriftung = k.beschriftung.filter(function (b) { if (doppelt[b]) return false; doppelt[b] = true; return true; });
+            }); });
+        });
+
+        // Freunde und Rivalen: nur Lebende, Meinung in beide Richtungen
+        var meinung = {};
+        reihenfolge.forEach(function (id) {
+            if (personen[id].tot) return;
+            personen[id].person.social.forEach(function (x) {
+                if (x.opinion !== null && personen[x.otherId] && !personen[x.otherId].tot) meinung[id + '>' + x.otherId] = x.opinion;
+            });
+        });
+        var beziehungen = [];
+        var lebende = reihenfolge.filter(function (id) { return !personen[id].tot; });
+        lebende.forEach(function (a, i) {
+            lebende.slice(i + 1).forEach(function (b) {
+                var ab = meinung.hasOwnProperty(a + '>' + b) ? meinung[a + '>' + b] : null;
+                var ba = meinung.hasOwnProperty(b + '>' + a) ? meinung[b + '>' + a] : null;
+                var stufe = function (w) { return w === null ? 0 : w >= grenzen.friend ? 1 : w <= grenzen.rival ? -1 : 0; };
+                var sa = stufe(ab), sb = stufe(ba);
+                if (!sa && !sb) return;
+                var art = sa === 1 && sb === 1 ? 'freunde' : sa === -1 && sb === -1 ? 'rivalen'
+                    : (sa === 1 && sb === -1) || (sa === -1 && sb === 1) ? 'gemischt' : (sa || sb) === 1 ? 'einseitig-freund' : 'einseitig-rivale';
+                beziehungen.push({ a: personen[a], b: personen[b], ab: ab, ba: ba, art: art });
+            });
+        });
+        var ordnung = ['freunde', 'einseitig-freund', 'gemischt', 'einseitig-rivale', 'rivalen'];
+        beziehungen.sort(function (x, y) { return ordnung.indexOf(x.art) - ordnung.indexOf(y.art); });
+
+        return { vorhanden: vorhanden, paare: paare, familien: familien, beziehungen: beziehungen, grenzen: grenzen };
     }
 
     /** rimworld/colony.json → aufbereitet. Wirft bei unbrauchbarer Form. */
@@ -959,6 +1139,7 @@
         rimworldTag: rimworldTag,
         nummeriereNamen: nummeriereNamen,
         loeseBeziehungenAuf: loeseBeziehungenAuf,
+        rimworldGeflecht: rimworldGeflecht,
         leidenschaft: leidenschaft,
         alterText: alterText,
         tageText: tageText,

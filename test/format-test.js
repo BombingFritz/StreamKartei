@@ -239,6 +239,8 @@ function pruefeRimworldPerson(p, wo, verstorben) {
     pruefe(p.health === undefined || (Array.isArray(p.health) && p.health.every(h => typeof h.label === 'string' && istTextOderNull(h.part))), wo + ': health [{label, part}]');
     pruefe(p.relations === undefined || (Array.isArray(p.relations) && p.relations.every(r => typeof r.label === 'string' && (typeof r.otherId === 'string' || typeof r.other === 'string'))), wo + ': relations [{label, otherId}] (früher other)');
     pruefe(p.id === undefined || typeof p.id === 'string', wo + ': id Text');
+    pruefe(p.social === undefined || (Array.isArray(p.social) && p.social.every(x => typeof x.otherId === 'string' && (x.opinion === null || Number.isInteger(x.opinion)) && Array.isArray(x.relations))), wo + ': social [{otherId, opinion, relations}]');
+    pruefe(p.familyOutside === undefined || (Array.isArray(p.familyOutside) && p.familyOutside.every(f => typeof f.ref === 'string' && typeof f.label === 'string' && typeof f.dead === 'boolean')), wo + ': familyOutside [{ref, name, def, label, dead}]');
     pruefe(p.viewerLinked === undefined || typeof p.viewerLinked === 'boolean', wo + ': viewerLinked Wahrheitswert');
     VERBOTEN_RIMWORLD.forEach(f => pruefe(!Object.prototype.hasOwnProperty.call(p, f), wo + ': Feld „' + f + '“ gehört nicht in die veröffentlichten Daten'));
     if (verstorben) pruefe(p.mood === null || p.mood === undefined, wo + ': Verstorbene ohne Stimmung');
@@ -454,6 +456,22 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(rel.colonists[0].relations.length === 1 && rel.colonists[0].relations[0].otherName === 'Bert II', 'RimWorld: Beziehung zeigt den Namen der Kennung (mit Nummer)');
     pruefe(!JSON.stringify(rel.colonists[0].relations).includes('Geheim'), 'RimWorld: Kennung ohne Figur im Stand: Beziehung entfällt, auch mit Namen');
     pruefe(rel.colonists[2].relations[0].otherName === 'Rolf', 'RimWorld: ältere Stände mit Namen (other) gehen weiter');
+    // Soziales Geflecht (Mod-Spec kartei.md, Nutzer 17.12.2026)
+    const gf = K.normalisiereRimworld({ schemaVersion: 1, socialThresholds: { friend: 20, rival: -20 }, colonists: [
+        { id: 'p1', name: 'Anna', social: [{ otherId: 'p2', opinion: 70, relations: [{ def: 'Spouse', label: 'Ehemann' }] }, { otherId: 'p3', opinion: -30, relations: [] },
+            { otherId: 'p9', opinion: 50, relations: [{ def: 'Lover', label: 'Geliebter' }] }],
+          familyOutside: [{ ref: 'x1', name: 'Hilde', def: 'Parent', label: 'Mutter', dead: true }, { ref: 'x2', name: null, def: 'Child', label: 'Sohn' }] },
+        { id: 'p2', name: 'Bert', social: [{ otherId: 'p1', opinion: 80, relations: [{ def: 'Spouse', label: 'Ehefrau' }] }, { otherId: 'p3', opinion: 'kaputt' }] },
+        { id: 'p3', name: 'Carl', social: [{ otherId: 'p1', opinion: 25 }] }
+    ], deceased: [{ id: 'p4', name: 'Dora', social: [{ otherId: 'p1', opinion: null, relations: [{ def: 'Sibling', label: 'Schwester' }] }] }] });
+    K.nummeriereNamen(gf.colonists, gf.deceased);
+    const gg = K.rimworldGeflecht(gf);
+    pruefe(gg.vorhanden && gg.paare.length === 1 && gg.paare[0].art === 'verheiratet' && gg.paare[0].a.name === 'Anna', 'Geflecht: Paar einmal, Kennung ohne Figur entfällt');
+    pruefe(gg.familien.length === 1 && gg.familien[0].stufen.length === 3, 'Geflecht: eine Familie über drei Generationen');
+    pruefe(gg.familien[0].stufen[0][0].name === 'Hilde' && gg.familien[0].stufen[2][0].name === 'Name unbekannt', 'Geflecht: Mutter oben, Kind ohne Namen unten');
+    pruefe(gg.familien[0].stufen[1].some(k => k.name === 'Dora' && k.tot), 'Geflecht: Verstorbene in der Familie');
+    pruefe(gg.beziehungen.length === 2 && gg.beziehungen.some(b => b.a.name === 'Anna' && b.b.name === 'Carl' && b.art === 'gemischt'), 'Geflecht: Freunde und Rivalen in beide Richtungen');
+    pruefe(!K.rimworldGeflecht(K.normalisiereRimworld({ colonists: [{ id: 'p1', name: 'A' }] })).vorhanden, 'Geflecht: ältere Stände ohne social');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
 
     // Farbcodes aus dem Spiel entfernen (Nutzer, 7.12.2026)
@@ -508,7 +526,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 (function seiten() {
     const vorher = fehler;
     const dateien = ['index.html', 'uboat/index.html', 'rimworld/index.html', 'rimworld/kolonie/index.html',
-        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js'];
+        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js'];
     dateien.forEach(d => {
         const inhalt = fs.readFileSync(path.join(WURZEL, d), 'utf8');
         pruefe(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(inhalt), d + ': kein HTML aus Daten');
