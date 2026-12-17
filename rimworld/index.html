@@ -42,7 +42,9 @@
                 <a href="#kolonie" id="sprung-kolonie" hidden>Kolonie</a>
                 <a href="#kolonisten">Kolonisten</a>
                 <a href="#gedenken" id="sprung-gedenken" hidden>Wir gedenken</a>
+                <a href="#totenkopf" id="sprung-totenkopf" hidden>Bodycount</a>
                 <a href="kolonie/" id="zur-kolonie" class="sprung-unterseite">Statistik der Kolonie →</a>
+                <a href="https://bombingfritz.github.io/RimWorld-Preisliste/" id="zum-regelwerk" class="sprung-unterseite" rel="noopener">Regelwerk: Befehle, Preise, Mechaniken →</a>
             </nav>
 
             <section id="kolonie" class="kolonie" aria-labelledby="kolonie-titel" hidden>
@@ -60,11 +62,23 @@
                 <p class="ehrentafel-satz" id="gedenken-satz"></p>
                 <ol class="ehrentafel-liste friedhof-feld" id="verstorbene"></ol>
             </section>
+
+            <section id="totenkopf" aria-labelledby="totenkopf-titel" hidden>
+                <h2 id="totenkopf-titel" class="abschnitt-titel">Bodycount</h2>
+                <div class="totenkopf-blatt">
+                    <p class="totenkopf-satz" id="totenkopf-satz"></p>
+                    <div class="totenkopf-wahl" role="group" aria-label="Rangliste nach">
+                        <button type="button" data-art="mensch" aria-pressed="true"><span class="schaedel schaedel-mensch" aria-hidden="true">☠&#xFE0E;</span> Menschen</button>
+                        <button type="button" data-art="tier" aria-pressed="false"><span class="schaedel schaedel-tier" aria-hidden="true">☠&#xFE0E;</span> Tiere</button>
+                    </div>
+                    <ol class="totenkopf-liste" id="totenkopf-liste"></ol>
+                </div>
+            </section>
         </div>
     </main>
 
     <footer class="fuss">
-        <p><a href="../" id="zur-start-fuss">← Zur Spielauswahl</a> · <a href="kolonie/" id="zur-kolonie-fuss">Statistik der Kolonie</a></p>
+        <p><a href="../" id="zur-start-fuss">← Zur Spielauswahl</a> · <a href="kolonie/" id="zur-kolonie-fuss">Statistik der Kolonie</a> · <a href="https://bombingfritz.github.io/RimWorld-Preisliste/" rel="noopener">Regelwerk</a></p>
         <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Twitch-Namen und -Konten stehen nicht hier.</p>
         <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
     </footer>

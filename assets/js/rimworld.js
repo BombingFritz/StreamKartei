@@ -312,6 +312,72 @@
         liste.forEach(function (p) { verstorbeneZiel.appendChild(gedenkEintrag(p)); });
     }
 
+    /**
+     * Bodycount (Nutzer, 17.12.2026, zuerst „Totenkopfliste“): Rangliste der Kolonisten und
+     * Verstorbenen nach Kills, umschaltbar zwischen Menschen und Tieren; je
+     * Zeile nur der passende Totenkopf und die Zahl. Quelle sind die Zähler des
+     * Spiels (killsHumanlike, killsAnimals).
+     */
+    var TOTENKOPF = '\u2620\uFE0E';
+    var KILL_ARTEN = {
+        mensch: { feld: 'menschen', ohne: 'Noch niemand hat einen Menschen getötet.' },
+        tier: { feld: 'tiere', ohne: 'Noch niemand hat ein Tier getötet.' }
+    };
+    var totenkopfEintraege = [];
+
+    function getoetetText(menschen, tiere) {
+        var teile = [];
+        if (menschen) teile.push(menschen + (menschen === 1 ? ' Mensch' : ' Menschen'));
+        if (tiere) teile.push(tiere + (tiere === 1 ? ' Tier' : ' Tiere'));
+        return teile.join(' und ');
+    }
+
+    function zeigeRangliste(art) {
+        var ziel = document.getElementById('totenkopf-liste');
+        var feld = KILL_ARTEN[art].feld;
+        ziel.textContent = '';
+        Array.prototype.forEach.call(document.querySelectorAll('.totenkopf-wahl button'), function (k) {
+            k.setAttribute('aria-pressed', String(k.getAttribute('data-art') === art));
+        });
+        var liste = totenkopfEintraege.filter(function (e) { return e[feld] > 0; })
+            .sort(function (a, b) { return b[feld] - a[feld] || a.i - b.i; });
+        if (!liste.length) {
+            ziel.appendChild(el('li', { className: 'totenkopf-leer', text: KILL_ARTEN[art].ohne }));
+            return;
+        }
+        var rang = 0;
+        liste.forEach(function (e, i) {
+            if (i === 0 || liste[i - 1][feld] !== e[feld]) rang = i + 1; // Gleichstand: gleicher Rang
+            ziel.appendChild(el('li', { className: 'totenkopf-eintrag' + (rang === 1 ? ' totenkopf-erster' : '') },
+                el('span', { className: 'totenkopf-rang', text: rang + '.' }),
+                el('span', { className: 'totenkopf-name', text: (e.p.anzeigeName || e.p.name) + (e.tot ? ' †' : '') }),
+                el('span', { className: 'totenkopf-wert' },
+                    el('span', { className: 'schaedel schaedel-' + art, 'aria-hidden': 'true', text: TOTENKOPF }),
+                    el('span', { className: 'totenkopf-zahl', text: String(e[feld]) }))));
+        });
+    }
+
+    function zeigeBodycount(kolonisten, verstorbene) {
+        var abschnitt = document.getElementById('totenkopf');
+        var zahl = function (w) { return typeof w === 'number' && w > 0 ? Math.floor(w) : 0; };
+        totenkopfEintraege = kolonisten.map(function (p) { return { p: p, tot: false }; })
+            .concat(verstorbene.map(function (p) { return { p: p, tot: true }; }))
+            .map(function (e, i) { e.menschen = zahl(e.p.killsHumanlike); e.tiere = zahl(e.p.killsAnimals); e.i = i; return e; })
+            .filter(function (e) { return e.menschen + e.tiere > 0; });
+        var leer = totenkopfEintraege.length === 0;
+        abschnitt.hidden = leer;
+        document.getElementById('sprung-totenkopf').hidden = leer;
+        if (leer) return;
+        var summe = totenkopfEintraege.reduce(function (s, e) { s[0] += e.menschen; s[1] += e.tiere; return s; }, [0, 0]);
+        document.getElementById('totenkopf-satz').textContent = 'Die Kolonie hat ' + getoetetText(summe[0], summe[1]) +
+            ' getötet. Gezählt sind die Kolonisten und Verstorbenen dieser Seite.';
+        zeigeRangliste('mensch');
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.totenkopf-wahl button'), function (k) {
+        k.addEventListener('click', function () { zeigeRangliste(k.getAttribute('data-art')); });
+    });
+
     // ------------------------------------------------------- Laden
 
     function zeige(ergebnisse) {
@@ -337,6 +403,7 @@
         zeigeKolonie(kolonie);
         zeigeKolonisten(daten.colonists);
         zeigeVerstorbene(daten.deceased);
+        zeigeBodycount(daten.colonists, daten.deceased);
         seite.hidden = false;
     }
 
