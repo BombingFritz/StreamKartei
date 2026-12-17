@@ -533,6 +533,9 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(/>Bodycount</.test(rwHtml), 'RimWorld: Liste heißt „Bodycount“ (Nutzer, 17.12.2026)');
     pruefe(/RimWorld-Preisliste/.test(rwHtml.match(/<nav class="sprung"[\s\S]*?<\/nav>/)[0]), 'RimWorld: Regelwerk in der Sprungleiste');
 
+    const kolHtml = fs.readFileSync(path.join(WURZEL, 'rimworld/kolonie/index.html'), 'utf8');
+    pruefe(/id="zur-akten-sprung"/.test(kolHtml.match(/<nav class="sprung[\s\S]*?<\/nav>/)[0]), 'Kolonie: Personalakten in der Sprungleiste (Nutzer, 17.12.2026)');
+
     if (fehler === vorher) ok('Seiten ohne innerHTML, Cookies und fremde Skripte; UBOAT-Aufbau wie gewünscht');
 })();
 
