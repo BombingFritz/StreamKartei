@@ -237,7 +237,8 @@ function pruefeRimworldPerson(p, wo, verstorben) {
     pruefe(p.apparel === undefined || istTextListe(p.apparel), wo + ': apparel Textliste');
     pruefe(p.skills === undefined || (Array.isArray(p.skills) && p.skills.every(s => typeof s.name === 'string' && istZahlOderNull(s.level) && typeof s.disabled === 'boolean')), wo + ': skills [{name, level, passion, disabled}]');
     pruefe(p.health === undefined || (Array.isArray(p.health) && p.health.every(h => typeof h.label === 'string' && istTextOderNull(h.part))), wo + ': health [{label, part}]');
-    pruefe(p.relations === undefined || (Array.isArray(p.relations) && p.relations.every(r => typeof r.label === 'string' && typeof r.other === 'string')), wo + ': relations [{label, other}]');
+    pruefe(p.relations === undefined || (Array.isArray(p.relations) && p.relations.every(r => typeof r.label === 'string' && (typeof r.otherId === 'string' || typeof r.other === 'string'))), wo + ': relations [{label, otherId}] (früher other)');
+    pruefe(p.id === undefined || typeof p.id === 'string', wo + ': id Text');
     pruefe(p.viewerLinked === undefined || typeof p.viewerLinked === 'boolean', wo + ': viewerLinked Wahrheitswert');
     VERBOTEN_RIMWORLD.forEach(f => pruefe(!Object.prototype.hasOwnProperty.call(p, f), wo + ': Feld „' + f + '“ gehört nicht in die veröffentlichten Daten'));
     if (verstorben) pruefe(p.mood === null || p.mood === undefined, wo + ': Verstorbene ohne Stimmung');
@@ -442,6 +443,17 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(kiwi.childhood.description.length === 2 && kiwi.adulthood === null, 'RimWorld: Lebenslauf in Absätzen, leerer Abschnitt null');
     pruefe(kiwi.viewerLinked === false && !('linkedUserId' in kiwi), 'RimWorld: viewerLinked nur bei true, linkedUserId nie übernommen');
     pruefe(rw.colonists[1].name === 'Unbekannt', 'RimWorld: fehlender Name wird „Unbekannt“');
+    // Beziehungen über Kennungen (Mod #57): Name aus der Liste, fehlende Figur = keine Beziehung, alte Stände mit Namen
+    const rel = K.normalisiereRimworld({ schemaVersion: 1, colonists: [
+        { id: 'p1', name: 'Anna', relations: [{ label: 'Ehemann', otherId: 'p2' }, { label: 'Bruder', otherId: 'p9', other: 'Geheim' }, { label: 'Ich', otherId: 'p1' }] },
+        { id: 'p2', name: 'Bert', relations: [{ label: 'Ehefrau', otherId: 'p1' }] },
+        { name: 'Alt', relations: [{ label: 'Schwester', other: 'Rolf' }] }
+    ], deceased: [{ id: 'p3', name: 'Bert', relations: [] }] });
+    K.nummeriereNamen(rel.colonists, rel.deceased);
+    K.loeseBeziehungenAuf(rel.colonists, rel.deceased);
+    pruefe(rel.colonists[0].relations.length === 1 && rel.colonists[0].relations[0].otherName === 'Bert II', 'RimWorld: Beziehung zeigt den Namen der Kennung (mit Nummer)');
+    pruefe(!JSON.stringify(rel.colonists[0].relations).includes('Geheim'), 'RimWorld: Kennung ohne Figur im Stand: Beziehung entfällt, auch mit Namen');
+    pruefe(rel.colonists[2].relations[0].otherName === 'Rolf', 'RimWorld: ältere Stände mit Namen (other) gehen weiter');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
 
     // Farbcodes aus dem Spiel entfernen (Nutzer, 7.12.2026)
@@ -532,6 +544,9 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(/data-art="mensch"/.test(rwHtml) && /data-art="tier"/.test(rwHtml), 'RimWorld: Bodycount nach Menschen oder Tieren sortierbar');
     pruefe(/>Bodycount</.test(rwHtml), 'RimWorld: Liste heißt „Bodycount“ (Nutzer, 17.12.2026)');
     pruefe(/RimWorld-Preisliste/.test(rwHtml.match(/<nav class="sprung"[\s\S]*?<\/nav>/)[0]), 'RimWorld: Regelwerk in der Sprungleiste');
+
+    const kolHtml = fs.readFileSync(path.join(WURZEL, 'rimworld/kolonie/index.html'), 'utf8');
+    pruefe(/id="zur-akten-sprung"/.test(kolHtml.match(/<nav class="sprung[\s\S]*?<\/nav>/)[0]), 'Kolonie: Personalakten in der Sprungleiste (Nutzer, 17.12.2026)');
 
     if (fehler === vorher) ok('Seiten ohne innerHTML, Cookies und fremde Skripte; UBOAT-Aufbau wie gewünscht');
 })();
