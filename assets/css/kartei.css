@@ -1416,6 +1416,17 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .wohlstand-fuellung { background: var(--marine-2); }
 .wohlstand-wert { font-family: var(--schrift-maschine); font-weight: 700; color: var(--blau); text-align: right; }
 
+/* Vorräte (RimWorld-Unterseite): je Sorte Stückzahl, Anteil am Wert als Balken, Wert */
+.vorrat-nahrung { margin: .2rem 0 1rem; font-family: var(--schrift-maschine); color: var(--tinte); }
+.vorrat-leer { margin: 0; font-style: italic; color: var(--tinte-2); }
+.vorrat-liste li { grid-template-columns: 7rem 6.5rem minmax(0, 1fr) 8rem; }
+.vorrat-anzahl { font-family: var(--schrift-maschine); color: var(--tinte); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 560px) {
+    .vorrat-liste li { grid-template-columns: 1fr auto; gap: .2rem .6rem; padding-bottom: .4rem; border-bottom: 1px dashed var(--form-linie); }
+    .vorrat-liste .wohlstand-balken { grid-column: 1 / -1; order: 3; }
+    .vorrat-liste .wohlstand-wert { grid-column: 1 / -1; order: 4; }
+}
+
 /* ------------------------------------------------------------ Handy */
 
 @media (max-width: 30rem) {

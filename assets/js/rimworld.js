@@ -11,7 +11,7 @@
     var verstorbeneZiel = document.getElementById('verstorbene');
 
     // Links behalten den Beispielmodus.
-    [['zur-start', '../'], ['zur-start-fuss', '../'], ['zur-kolonie', 'kolonie/'], ['zur-kolonie-fuss', 'kolonie/'], ['zum-geflecht', 'geflecht/'], ['zum-geflecht-fuss', 'geflecht/']].forEach(function (l) {
+    [['zur-start', '../'], ['zur-start-fuss', '../'], ['zur-kolonie', 'kolonie/'], ['zur-kolonie-fuss', 'kolonie/'], ['zum-geflecht', 'geflecht/'], ['zum-geflecht-fuss', 'geflecht/'], ['zu-vorraeten', 'vorraete/'], ['zu-vorraeten-fuss', 'vorraete/']].forEach(function (l) {
         var a = document.getElementById(l[0]);
         if (a) a.setAttribute('href', K.mitModus(l[1]));
     });
