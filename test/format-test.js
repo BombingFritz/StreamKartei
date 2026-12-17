@@ -472,6 +472,13 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(gg.familien[0].stufen[1].some(k => k.name === 'Dora' && k.tot), 'Geflecht: Verstorbene in der Familie');
     pruefe(gg.beziehungen.length === 2 && gg.beziehungen.some(b => b.a.name === 'Anna' && b.b.name === 'Carl' && b.art === 'gemischt'), 'Geflecht: Freunde und Rivalen in beide Richtungen');
     pruefe(!K.rimworldGeflecht(K.normalisiereRimworld({ colonists: [{ id: 'p1', name: 'A' }] })).vorhanden, 'Geflecht: ältere Stände ohne social');
+    // Vorräte (Mod-Spec kartei.md, Summen je Sorte, Nutzer 17.12.2026)
+    const vk = K.normalisiereKolonie({ schemaVersion: 1, colonists: 4, supplies: { nutrition: 100, groups: [
+        { key: 'silver', label: 'Silber', count: 50, value: 50 }, { key: 'food', count: 10, value: 'kaputt' }, { key: 'unbekannt', count: 1 }, { key: 'meals', count: -3 }, null] } });
+    pruefe(vk.supplies.groups.map(g => g.key).join(',') === 'food,silver', 'Vorräte: bekannte Sorten in fester Reihenfolge, Unsinn entfällt');
+    pruefe(vk.supplies.groups[0].label === 'Nahrung' && vk.supplies.groups[0].value === null, 'Vorräte: Name als Ersatz, kaputter Wert null');
+    pruefe(K.nahrungTage(100, 4) === 15 && K.nahrungTage(null, 4) === null && K.nahrungTage(100, 0) === null, 'Vorräte: Nahrung in Tagen');
+    pruefe(K.normalisiereKolonie({ schemaVersion: 1 }).supplies === null, 'Vorräte: ältere Stände ohne supplies');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
 
     // Farbcodes aus dem Spiel entfernen (Nutzer, 7.12.2026)
@@ -526,7 +533,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 (function seiten() {
     const vorher = fehler;
     const dateien = ['index.html', 'uboat/index.html', 'rimworld/index.html', 'rimworld/kolonie/index.html',
-        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js'];
+        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js', 'rimworld/vorraete/index.html', 'assets/js/vorraete.js'];
     dateien.forEach(d => {
         const inhalt = fs.readFileSync(path.join(WURZEL, d), 'utf8');
         pruefe(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(inhalt), d + ': kein HTML aus Daten');

@@ -677,8 +677,33 @@
             deceased: ganzzahlOderNull(json.deceased),
             averageMood: zahl(json.averageMood),
             colonyKarma: karma && (karma.value !== null || karma.label) ? karma : null,
-            mods: textListe(json.mods)
+            mods: textListe(json.mods),
+            supplies: vorraete(json.supplies)
         };
+    }
+
+    var VORRAT_SORTEN = ['food', 'meals', 'medicine', 'drugs', 'weapons', 'apparel', 'resources', 'silver'];
+    var VORRAT_NAMEN = { food: 'Nahrung', meals: 'Mahlzeiten', medicine: 'Medizin', drugs: 'Drogen', weapons: 'Waffen', apparel: 'Kleidung', resources: 'Rohstoffe', silver: 'Silber' };
+
+    /** supplies aus colony.json (Mod-Spec kartei.md, „Vorräte“): bekannte Sorten in fester Reihenfolge, sonst null. */
+    function vorraete(j) {
+        if (!istObjekt(j)) return null;
+        var gruppen = Array.isArray(j.groups) ? j.groups.filter(istObjekt).map(function (g) {
+            var key = text(g.key);
+            var anzahl = ganzzahlOderNull(g.count);
+            if (VORRAT_SORTEN.indexOf(key) < 0 || anzahl === null) return null;
+            var wert = zahl(g.value);
+            return { key: key, label: rwText(g.label) || VORRAT_NAMEN[key], count: anzahl, value: wert !== null && wert >= 0 ? wert : null };
+        }).filter(function (g) { return g !== null; }) : [];
+        gruppen.sort(function (a, b) { return VORRAT_SORTEN.indexOf(a.key) - VORRAT_SORTEN.indexOf(b.key); });
+        var naehr = zahl(j.nutrition);
+        return { nutrition: naehr !== null && naehr >= 0 ? naehr : null, groups: gruppen };
+    }
+
+    /** Ungefähre Tage, die die Nahrung reicht: 1,6 Nährwert je Kolonist und Tag (Mod-Spec, ungefähr). */
+    function nahrungTage(nutrition, kolonisten) {
+        if (nutrition === null || nutrition === undefined || !kolonisten) return null;
+        return Math.floor(nutrition / (1.6 * kolonisten));
     }
 
     /** „Karla „Kiwi“ Weber“ aus Vor-, Spitz- und Nachname; null, wenn nichts dazukommt. */
@@ -1140,6 +1165,7 @@
         nummeriereNamen: nummeriereNamen,
         loeseBeziehungenAuf: loeseBeziehungenAuf,
         rimworldGeflecht: rimworldGeflecht,
+        nahrungTage: nahrungTage,
         leidenschaft: leidenschaft,
         alterText: alterText,
         tageText: tageText,

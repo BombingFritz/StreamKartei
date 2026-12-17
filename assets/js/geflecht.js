@@ -10,7 +10,7 @@
 
     // Links behalten den Beispielmodus.
     [['zur-akten', '../'], ['zur-akten-sprung', '../'], ['zur-akten-fuss', '../'], ['zur-kolonie-sprung', '../kolonie/'],
-        ['zur-kolonie-fuss', '../kolonie/'], ['zur-start-fuss', '../../']].forEach(function (l) {
+        ['zur-kolonie-fuss', '../kolonie/'], ['zur-start-fuss', '../../'], ['zu-vorraeten-sprung', '../vorraete/']].forEach(function (l) {
         var a = document.getElementById(l[0]);
         if (a) a.setAttribute('href', K.mitModus(l[1]));
     });
