@@ -124,7 +124,7 @@
 
     function beziehungenText(p) {
         if (!p.relations.length) return null;
-        return p.relations.map(function (r) { return r.label + ': ' + r.other; }).join(', ');
+        return p.relations.map(function (r) { return r.label + ': ' + r.otherName; }).join(', ');
     }
 
     /** Fertigkeiten als Liste mit Balken (Stufe 0–20) und Leidenschaft. */
@@ -399,6 +399,7 @@
                     : 'Wann der Stand erstellt wurde, ist nicht bekannt.'));
         }
         K.nummeriereNamen(daten.colonists, daten.deceased);
+        K.loeseBeziehungenAuf(daten.colonists, daten.deceased);
         zeigeKopf(daten, kolonie);
         zeigeKolonie(kolonie);
         zeigeKolonisten(daten.colonists);

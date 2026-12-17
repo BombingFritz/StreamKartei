@@ -420,10 +420,12 @@
         var health = Array.isArray(p.health) ? p.health.filter(istObjekt).map(function (h) {
             return { label: rwText(h.label), part: rwText(h.part) };
         }).filter(function (h) { return h.label !== null; }) : [];
+        // Beziehungen verweisen mit otherId auf die Kennung einer anderen Figur (Mod #57); ältere Stände nennen den Namen (other).
         var relations = Array.isArray(p.relations) ? p.relations.filter(istObjekt).map(function (r) {
-            return { label: rwText(r.label), other: rwText(r.other) };
-        }).filter(function (r) { return r.label !== null && r.other !== null; }) : [];
+            return { label: rwText(r.label), otherId: rwText(r.otherId), other: rwText(r.other) };
+        }).filter(function (r) { return r.label !== null && (r.otherId !== null || r.other !== null); }) : [];
         return {
+            id: rwText(p.id),
             name: rwText(p.name) || 'Unbekannt',
             nameFirst: rwText(p.nameFirst),
             nameNick: rwText(p.nameNick),
@@ -559,6 +561,24 @@
             tote.concat(g.filter(function (x) { return !x.tot; })).forEach(function (x, n) {
                 x.p.anzeigeName = x.p.name + ' ' + roemisch(n + 1);
             });
+        });
+    }
+
+    /**
+     * Setzt in den Beziehungen den Namen der anderen Figur ein (`otherName`, mit Nummer aus nummeriereNamen).
+     * Mit otherId zählt nur eine Figur, die im Stand steht; fehlt sie (etwa vom Server wegen !privat
+     * ausgeblendet), entfällt die Beziehung, auch wenn ein Name dabeisteht (Mod #57). Ohne otherId: Name aus other.
+     */
+    function loeseBeziehungenAuf(lebende, verstorbene) {
+        var namen = {};
+        (verstorbene || []).concat(lebende || []).forEach(function (p) {
+            if (p.id !== null && p.id !== undefined) namen[p.id] = p.anzeigeName || p.name;
+        });
+        (verstorbene || []).concat(lebende || []).forEach(function (p) {
+            p.relations = p.relations.map(function (r) {
+                var name = r.otherId !== null ? (Object.prototype.hasOwnProperty.call(namen, r.otherId) && r.otherId !== p.id ? namen[r.otherId] : null) : r.other;
+                return name === null ? null : { label: r.label, otherId: r.otherId, otherName: name };
+            }).filter(function (r) { return r !== null; });
         });
     }
 
@@ -940,6 +960,7 @@
         roemisch: roemisch,
         rimworldTag: rimworldTag,
         nummeriereNamen: nummeriereNamen,
+        loeseBeziehungenAuf: loeseBeziehungenAuf,
         leidenschaft: leidenschaft,
         alterText: alterText,
         tageText: tageText,
