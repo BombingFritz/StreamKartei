@@ -490,7 +490,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
         K.nummeriereNamen([], tot2);
         pruefe(tot2[0].anzeigeName === 'Rübe I' && tot2[1].anzeigeName === 'rübe II', 'ohne lesbaren Todestag: Reihenfolge der Daten');
     }
-    pruefe(K.alterText(kiwi) === '31 Jahre (chronologisch 95)' && K.alterText({ ageBiological: 1, ageChronological: 1 }) === '1 Jahr', 'RimWorld: Alter');
+    pruefe(K.alterText(kiwi) === '31 Jahre' && K.alterText({ ageBiological: 1, ageChronological: 1 }) === '1 Jahr', 'RimWorld: nur biologisches Alter (Nutzer, 17.12.2026)');
     pruefe(K.leidenschaft('Leidenschaft') === 2 && K.leidenschaft('Interesse') === 1 && K.leidenschaft('keine') === 0 && K.leidenschaft(null) === 0, 'RimWorld: Leidenschaft');
     pruefe(K.tageText(37.24) === '37 Tage' && K.tageText(37.8) === '37 Tage' && K.tageText(1.9) === '1 Tag' && K.tageText(0.4) === '0 Tage' && K.tageText(null) === null, 'RimWorld: nur abgelaufene Tage');
     let rwFehler = false;

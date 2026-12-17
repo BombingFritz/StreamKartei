@@ -195,7 +195,7 @@
         if (voll) zeilen.push(['Name', voll]);
         if (p.genderLabel) zeilen.push(['Geschlecht', p.genderLabel]);
         var alter = K.alterText(p);
-        if (alter) zeilen.push(['Alter', alter]);
+        if (alter) zeilen.push(['Biologisches Alter', alter]);
         if (p.xenotype) zeilen.push(['Xenotyp', p.xenotype]);
         if (p.mood !== null) zeilen.push(['Stimmung', stimmungWert(p.mood)]);
         var tage = K.tageText(p.daysAsColonist);
@@ -264,7 +264,7 @@
         var zeile = [];
         if (p.title) zeile.push(p.title);
         var alter = K.alterText(p);
-        if (alter) zeile.push(alter);
+        if (alter) zeile.push('biologisches Alter ' + alter);
         var tage = K.tageText(p.daysAsColonist);
         var merkmale = p.traits.slice();
         var abschuesse = abschuesseText(p);

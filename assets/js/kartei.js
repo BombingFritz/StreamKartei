@@ -590,12 +590,10 @@
         return 0;
     }
 
-    /** Alter: „31 Jahre“ bzw. „31 Jahre (geboren vor 95 Jahren)“, wenn chronologisch abweicht. */
+    /** Biologisches Alter: „31 Jahre“. Das chronologische Alter zeigt die Seite nicht (Nutzer, 17.12.2026). */
     function alterText(p) {
         if (p.ageBiological === null) return null;
-        var t = p.ageBiological + (p.ageBiological === 1 ? ' Jahr' : ' Jahre');
-        if (p.ageChronological !== null && p.ageChronological !== p.ageBiological) t += ' (chronologisch ' + p.ageChronological + ')';
-        return t;
+        return p.ageBiological + (p.ageBiological === 1 ? ' Jahr' : ' Jahre');
     }
 
     /** Nur abgelaufene Tage, ohne Nachkommastelle: 37,8 → „37 Tage“ (Nutzer, 2.12.2026). */
