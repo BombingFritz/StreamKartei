@@ -313,12 +313,17 @@
     }
 
     /**
-     * Totenkopfliste (Nutzer, 17.12.2026): je Figur ein Totenkopf je Getötetem,
-     * Menschen und Tiere getrennt. Quelle sind die Zähler des Spiels
-     * (killsHumanlike, killsAnimals); eine Liste der Getöteten führt das Spiel nicht.
+     * Totenkopfliste (Nutzer, 17.12.2026): Rangliste der Kolonisten und
+     * Verstorbenen nach Kills, umschaltbar zwischen Menschen und Tieren; je
+     * Zeile nur der passende Totenkopf und die Zahl. Quelle sind die Zähler des
+     * Spiels (killsHumanlike, killsAnimals).
      */
     var TOTENKOPF = '\u2620\uFE0E';
-    var HOECHSTENS_SCHAEDEL = 40;
+    var KILL_ARTEN = {
+        mensch: { feld: 'menschen', ohne: 'Noch niemand hat einen Menschen getötet.' },
+        tier: { feld: 'tiere', ohne: 'Noch niemand hat ein Tier getötet.' }
+    };
+    var totenkopfEintraege = [];
 
     function getoetetText(menschen, tiere) {
         var teile = [];
@@ -327,38 +332,51 @@
         return teile.join(' und ');
     }
 
-    function schaedelReihe(anzahl, art) {
-        if (!anzahl) return null;
-        var reihe = el('span', { className: 'schaedel-reihe', 'aria-hidden': 'true' });
-        var gezeigt = Math.min(anzahl, HOECHSTENS_SCHAEDEL);
-        reihe.appendChild(el('span', { className: 'schaedel schaedel-' + art, text: new Array(gezeigt + 1).join(TOTENKOPF) }));
-        if (anzahl > gezeigt) reihe.appendChild(el('span', { className: 'schaedel-mehr', text: ' + ' + (anzahl - gezeigt) }));
-        return reihe;
+    function zeigeRangliste(art) {
+        var ziel = document.getElementById('totenkopf-liste');
+        var feld = KILL_ARTEN[art].feld;
+        ziel.textContent = '';
+        Array.prototype.forEach.call(document.querySelectorAll('.totenkopf-wahl button'), function (k) {
+            k.setAttribute('aria-pressed', String(k.getAttribute('data-art') === art));
+        });
+        var liste = totenkopfEintraege.filter(function (e) { return e[feld] > 0; })
+            .sort(function (a, b) { return b[feld] - a[feld] || a.i - b.i; });
+        if (!liste.length) {
+            ziel.appendChild(el('li', { className: 'totenkopf-leer', text: KILL_ARTEN[art].ohne }));
+            return;
+        }
+        var rang = 0;
+        liste.forEach(function (e, i) {
+            if (i === 0 || liste[i - 1][feld] !== e[feld]) rang = i + 1; // Gleichstand: gleicher Rang
+            ziel.appendChild(el('li', { className: 'totenkopf-eintrag' + (rang === 1 ? ' totenkopf-erster' : '') },
+                el('span', { className: 'totenkopf-rang', text: rang + '.' }),
+                el('span', { className: 'totenkopf-name', text: (e.p.anzeigeName || e.p.name) + (e.tot ? ' †' : '') }),
+                el('span', { className: 'totenkopf-wert' },
+                    el('span', { className: 'schaedel schaedel-' + art, 'aria-hidden': 'true', text: TOTENKOPF }),
+                    el('span', { className: 'totenkopf-zahl', text: String(e[feld]) }))));
+        });
     }
 
     function zeigeTotenkopfliste(kolonisten, verstorbene) {
         var abschnitt = document.getElementById('totenkopf');
-        var ziel = document.getElementById('totenkopf-liste');
-        ziel.textContent = '';
         var zahl = function (w) { return typeof w === 'number' && w > 0 ? Math.floor(w) : 0; };
-        var eintraege = kolonisten.map(function (p) { return { p: p, tot: false }; })
+        totenkopfEintraege = kolonisten.map(function (p) { return { p: p, tot: false }; })
             .concat(verstorbene.map(function (p) { return { p: p, tot: true }; }))
             .map(function (e, i) { e.menschen = zahl(e.p.killsHumanlike); e.tiere = zahl(e.p.killsAnimals); e.i = i; return e; })
-            .filter(function (e) { return e.menschen + e.tiere > 0; })
-            .sort(function (a, b) { return b.menschen - a.menschen || b.tiere - a.tiere || a.i - b.i; });
-        abschnitt.hidden = eintraege.length === 0;
-        document.getElementById('sprung-totenkopf').hidden = eintraege.length === 0;
-        if (!eintraege.length) return;
-        var summe = eintraege.reduce(function (s, e) { s[0] += e.menschen; s[1] += e.tiere; return s; }, [0, 0]);
+            .filter(function (e) { return e.menschen + e.tiere > 0; });
+        var leer = totenkopfEintraege.length === 0;
+        abschnitt.hidden = leer;
+        document.getElementById('sprung-totenkopf').hidden = leer;
+        if (leer) return;
+        var summe = totenkopfEintraege.reduce(function (s, e) { s[0] += e.menschen; s[1] += e.tiere; return s; }, [0, 0]);
         document.getElementById('totenkopf-satz').textContent = 'Die Kolonie hat ' + getoetetText(summe[0], summe[1]) +
             ' getötet. Gezählt sind die Kolonisten und Verstorbenen dieser Seite.';
-        eintraege.forEach(function (e) {
-            ziel.appendChild(el('li', { className: 'totenkopf-eintrag' },
-                el('span', { className: 'totenkopf-name', text: (e.p.anzeigeName || e.p.name) + (e.tot ? ' †' : '') }),
-                el('span', { className: 'totenkopf-zahl', text: getoetetText(e.menschen, e.tiere) }),
-                el('span', { className: 'totenkopf-schaedel' }, schaedelReihe(e.menschen, 'mensch'), schaedelReihe(e.tiere, 'tier'))));
-        });
+        zeigeRangliste('mensch');
     }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.totenkopf-wahl button'), function (k) {
+        k.addEventListener('click', function () { zeigeRangliste(k.getAttribute('data-art')); });
+    });
 
     // ------------------------------------------------------- Laden
 

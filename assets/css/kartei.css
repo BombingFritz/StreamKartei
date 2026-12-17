@@ -973,29 +973,41 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 #totenkopf { margin-top: 2rem; }
 .totenkopf-blatt { padding: 1rem 1.2rem 1.1rem; }
 .totenkopf-satz { margin: 0 0 .8rem; font-size: .9rem; font-style: italic; color: var(--tinte-2); }
+.totenkopf-wahl { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 .8rem; }
+.totenkopf-wahl button {
+    font: inherit;
+    font-size: .85rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .35rem .8rem;
+    color: var(--tinte-2);
+    background: transparent;
+    border: 1px solid var(--form-linie);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.totenkopf-wahl button:hover { color: var(--form); border-color: var(--form); }
+.totenkopf-wahl button[aria-pressed="true"] { color: var(--tinte); background: var(--papier-2); border-color: var(--form); font-weight: 700; }
 .totenkopf-liste { margin: 0; padding: 0; list-style: none; }
 .totenkopf-eintrag {
     display: grid;
-    grid-template-columns: minmax(8rem, 12rem) minmax(7rem, 11rem) 1fr;
-    gap: .25rem 1rem;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: .25rem .8rem;
     align-items: baseline;
     padding: .45rem 0;
     border-bottom: 1px dashed var(--form-linie);
 }
 .totenkopf-eintrag:last-child { border-bottom: 0; }
+.totenkopf-rang { font-family: var(--schrift-maschine); color: var(--tinte-2); text-align: right; }
 .totenkopf-name { font-family: var(--schrift-maschine); font-weight: 700; color: var(--tinte); overflow-wrap: anywhere; }
-.totenkopf-zahl { font-size: .85rem; color: var(--tinte-2); }
-.totenkopf-schaedel { line-height: 1.5; overflow-wrap: anywhere; }
-.schaedel-reihe { margin-right: .5rem; }
-.schaedel { font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols", sans-serif; letter-spacing: .08em; }
+.totenkopf-erster .totenkopf-name { color: var(--stempel-rot); }
+.totenkopf-wert { white-space: nowrap; }
+.totenkopf-zahl { font-family: var(--schrift-maschine); font-weight: 700; font-size: 1.05rem; color: var(--tinte); margin-left: .35rem; }
+.totenkopf-leer { padding: .45rem 0; font-style: italic; color: var(--tinte-2); }
+.schaedel { font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols", sans-serif; }
 .schaedel-mensch { color: var(--tinte); font-size: 1.15rem; }
-.schaedel-tier { color: var(--form); font-size: .9rem; opacity: .85; }
-.schaedel-mehr { font-size: .85rem; font-weight: 700; color: var(--tinte-2); }
-.totenkopf-legende { margin: .8rem 0 0; font-size: .8rem; color: var(--tinte-2); }
-@media (max-width: 560px) {
-    .totenkopf-eintrag { grid-template-columns: 1fr auto; }
-    .totenkopf-schaedel { grid-column: 1 / -1; }
-}
+.schaedel-tier { color: var(--form); font-size: 1.15rem; }
+
 .mods-satz { margin: 0 0 .8rem; font-size: .85rem; font-style: italic; color: var(--tinte-2); }
 .mods-gruppe { margin: 0 0 .9rem; }
 .mods-gruppe:last-child { margin-bottom: 0; }
