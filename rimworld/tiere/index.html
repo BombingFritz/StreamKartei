@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Die Tiere unserer RimWorld-Kolonie, mit Bindungen und Stammbäumen">
+    <title>Tiere der Kolonie – RimWorld</title>
+    <!-- Vorschau beim Verlinken (Discord, Messenger usw.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://bombingfritz.github.io/StreamKartei/rimworld/tiere/">
+    <meta property="og:title" content="Tiere der Kolonie – RimWorld">
+    <meta property="og:description" content="Die Tiere unserer RimWorld-Kolonie, mit Bindungen und Stammbäumen">
+    <meta property="og:image" content="https://bombingfritz.github.io/StreamKartei/assets/img/vorschau.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aktenordner mit der Aufschrift Streamkartei und dem bF-Logo von BombingFritz">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="stylesheet" href="../../assets/css/kartei.css">
+</head>
+<body class="seite-rimworld seite-tiere">
+    <header class="kopf">
+        <div class="kopf-innen">
+            <p class="kopf-marke"><a href="../" id="zur-akten">← Personalakten</a></p>
+            <h1>RimWorld <span class="kopf-unter">Tiere der Kolonie</span></h1>
+            <dl class="kopf-stand" id="stand" aria-live="polite">
+                <div><dt>Letzte Meldung vom</dt><dd id="stand-gespeichert">…</dd></div>
+                <div><dt>veröffentlicht</dt><dd id="stand-veroeffentlicht">…</dd></div>
+                <div id="stand-version-zeile" hidden><dt>Spielversion</dt><dd id="stand-version"></dd></div>
+            </dl>
+        </div>
+    </header>
+
+    <main class="inhalt" id="inhalt">
+        <nav class="sprung sprung-kolonie" aria-label="Auf dieser Seite">
+            <a href="../" id="zur-akten-sprung" class="sprung-unterseite">← Personalakten der Kolonie</a>
+            <a href="#tiere" id="sprung-tiere" hidden>Tiere</a>
+            <a href="#stammbaeume" id="sprung-stammbaeume" hidden>Stammbäume</a>
+            <a href="../kolonie/" id="zur-kolonie-sprung" class="sprung-unterseite">Statistik der Kolonie →</a>
+        </nav>
+
+        <div id="hinweise"></div>
+
+        <div id="seite" hidden>
+            <section id="tiere" aria-labelledby="tiere-titel" hidden>
+                <h2 id="tiere-titel" class="abschnitt-titel">Tiere <span class="anzahl" id="tiere-anzahl"></span></h2>
+                <div class="tier-arten" id="tiere-liste"></div>
+            </section>
+
+            <section id="stammbaeume" aria-labelledby="stammbaeume-titel" hidden>
+                <h2 id="stammbaeume-titel" class="abschnitt-titel">Stammbäume</h2>
+                <p class="geflecht-satz">Älteste Generation oben. Das Spiel kennt die Eltern nur bei Tieren, die in der Kolonie geboren oder geschlüpft sind.</p>
+                <div id="stammbaeume-liste"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="fuss">
+        <p><a href="../" id="zur-akten-fuss">← Personalakten der Kolonie</a> · <a href="../kolonie/" id="zur-kolonie-fuss">Statistik der Kolonie</a> · <a href="../../" id="zur-start-fuss">Spielauswahl</a></p>
+        <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Alle Tiere der Kolonie, auch in Karawanen.</p>
+        <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
+    </footer>
+
+    <script src="../../assets/js/kartei.js"></script>
+    <script src="../../assets/js/tiere.js"></script>
+</body>
+</html>

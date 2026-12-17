@@ -9,7 +9,7 @@
     var seite = document.getElementById('seite');
 
     // Links behalten den Beispielmodus.
-    [['zur-akten', '../'], ['zur-akten-sprung', '../'], ['zur-akten-fuss', '../'], ['zur-start-fuss', '../../'], ['zum-geflecht', '../geflecht/'], ['zu-vorraeten', '../vorraete/']].forEach(function (l) {
+    [['zur-akten', '../'], ['zur-akten-sprung', '../'], ['zur-akten-fuss', '../'], ['zur-start-fuss', '../../'], ['zum-geflecht', '../geflecht/'], ['zu-vorraeten', '../vorraete/'], ['zu-tieren', '../tiere/']].forEach(function (l) {
         var a = document.getElementById(l[0]);
         if (a) a.setAttribute('href', K.mitModus(l[1]));
     });

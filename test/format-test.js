@@ -479,6 +479,23 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(vk.supplies.groups[0].label === 'Nahrung' && vk.supplies.groups[0].value === null, 'Vorräte: Name als Ersatz, kaputter Wert null');
     pruefe(K.nahrungTage(100, 4) === 15 && K.nahrungTage(null, 4) === null && K.nahrungTage(100, 0) === null, 'Vorräte: Nahrung in Tagen');
     pruefe(K.normalisiereKolonie({ schemaVersion: 1 }).supplies === null, 'Vorräte: ältere Stände ohne supplies');
+    // Tiere (Mod-Spec kartei.md, „Tiere“)
+    const tk = K.normalisiereKolonie({ schemaVersion: 1, colonyAnimals: [
+        { id: 'a1', name: 'Flocke', species: 'Husky', motherId: 'a0', fatherId: 'a9' }, { id: 'a2', species: 'Husky', motherId: 'a1' },
+        { id: 'a3', species: 'Huhn' }, { name: 'ohne Kennung' }, null], colonyAnimalsDeceased: [{ id: 'a0', name: 'Luna', species: 'Husky' }] });
+    pruefe(tk.colonyAnimals.length === 3 && tk.colonyAnimals[1].name === null, 'Tiere: ohne Kennung entfällt, unbenannte bleiben');
+    const tb = K.tierStammbaeume(tk.colonyAnimals, tk.colonyAnimalsDeceased);
+    pruefe(tb.length === 1 && tb[0].stufen.length === 3, 'Tiere: ein Stammbaum über drei Generationen');
+    pruefe(tb[0].stufen[0].some(n => n.name === 'Luna' && n.tot) && tb[0].stufen[0].some(n => n.fehlt), 'Tiere: verstorbene und unbekannte Eltern oben');
+    pruefe(K.tiereNachArt(tk.colonyAnimals).map(a => a.species + a.benannt.length + a.unbenannt.length).join(',') === 'Husky11,Huhn01', 'Tiere: je Art benannt und unbenannt');
+    pruefe(K.normalisiereKolonie({ schemaVersion: 1 }).colonyAnimals === null, 'Tiere: ältere Stände ohne colonyAnimals');
+    // Wiki-Links (Mod-Spec kartei.md, „Wiki-Links“)
+    const wk = K.normalisiereRimworld({ schemaVersion: 1, colonists: [], wiki: { 'Revolver (gut)': 'Revolver', 'Leer': '', 'Zahl': 5, 'Lang': 'x'.repeat(81), 'Fleißig': 'Industrious' } }).wiki;
+    pruefe(Object.keys(wk).join(',') === 'Revolver (gut),Fleißig', 'Wiki: nur Texte, unsinnige Einträge entfallen');
+    pruefe(K.wikiLink('Revolver (gut)', wk) === 'https://rimworldwiki.com/index.php?title=Special:Search&go=Go&search=Revolver', 'Wiki: Link mit Direktsprung');
+    pruefe(K.wikiLink('Fleißig', { 'Fleißig': 'Night owl & co' }).endsWith('search=Night%20owl%20%26%20co'), 'Wiki: englischer Name kodiert');
+    pruefe(K.wikiLink('Kittel', wk) === null && K.wikiLink('constructor', wk) === null && K.wikiLink('x', null) === null, 'Wiki: unbekannter Begriff ohne Link');
+    pruefe(Object.keys(K.normalisiereKolonie({ schemaVersion: 1 }).wiki).length === 0, 'Wiki: ältere Stände ohne wiki');
     pruefe(K.vollerName(kiwi) === 'Karla „Kiwi“ Weber' && K.vollerName({ name: 'A', nameFirst: 'A' }) === null, 'RimWorld: voller Name');
 
     // Farbcodes aus dem Spiel entfernen (Nutzer, 7.12.2026)
@@ -533,7 +550,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 (function seiten() {
     const vorher = fehler;
     const dateien = ['index.html', 'uboat/index.html', 'rimworld/index.html', 'rimworld/kolonie/index.html',
-        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js', 'rimworld/vorraete/index.html', 'assets/js/vorraete.js'];
+        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js', 'rimworld/vorraete/index.html', 'assets/js/vorraete.js', 'rimworld/tiere/index.html', 'assets/js/tiere.js'];
     dateien.forEach(d => {
         const inhalt = fs.readFileSync(path.join(WURZEL, d), 'utf8');
         pruefe(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(inhalt), d + ': kein HTML aus Daten');

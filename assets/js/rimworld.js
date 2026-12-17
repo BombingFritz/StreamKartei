@@ -9,9 +9,11 @@
     var seite = document.getElementById('seite');
     var kolonistenZiel = document.getElementById('kolonisten-liste');
     var verstorbeneZiel = document.getElementById('verstorbene');
+    // Wiki-Wörterbücher (Mod-Spec kartei.md, „Wiki-Links“): Begriffe der Akten bzw. der Kolonie.
+    var wikiAkten = null, wikiKolonie = null;
 
     // Links behalten den Beispielmodus.
-    [['zur-start', '../'], ['zur-start-fuss', '../'], ['zur-kolonie', 'kolonie/'], ['zur-kolonie-fuss', 'kolonie/'], ['zum-geflecht', 'geflecht/'], ['zum-geflecht-fuss', 'geflecht/'], ['zu-vorraeten', 'vorraete/'], ['zu-vorraeten-fuss', 'vorraete/']].forEach(function (l) {
+    [['zur-start', '../'], ['zur-start-fuss', '../'], ['zur-kolonie', 'kolonie/'], ['zur-kolonie-fuss', 'kolonie/'], ['zum-geflecht', 'geflecht/'], ['zum-geflecht-fuss', 'geflecht/'], ['zu-vorraeten', 'vorraete/'], ['zu-vorraeten-fuss', 'vorraete/'], ['zu-tieren', 'tiere/'], ['zu-tieren-fuss', 'tiere/']].forEach(function (l) {
         var a = document.getElementById(l[0]);
         if (a) a.setAttribute('href', K.mitModus(l[1]));
     });
@@ -58,11 +60,15 @@
         }
         karte.appendChild(kopf);
 
-        var welt = [];
-        if (k.storyteller) welt.push('Erzähler ' + k.storyteller);
-        if (k.difficulty) welt.push(k.difficulty);
-        if (k.biome) welt.push(k.biome);
-        if (welt.length) karte.appendChild(el('p', { className: 'kolonie-welt', text: welt.join(' · ') }));
+        var welt = el('p', { className: 'kolonie-welt' });
+        var weltTeile = 0;
+        [[k.storyteller, 'Erzähler '], [k.difficulty, ''], [k.biome, '']].forEach(function (t) {
+            if (!t[0]) return;
+            if (weltTeile++) welt.appendChild(document.createTextNode(' · '));
+            welt.appendChild(document.createTextNode(t[1]));
+            welt.appendChild(K.begriff(t[0], wikiKolonie));
+        });
+        if (weltTeile) karte.appendChild(welt);
 
         var zahlen = el('dl', { className: 'kennzahlen kolonie-zahlen' });
         var dazu = function (beschriftung, wert, zusatz) {
@@ -117,9 +123,13 @@
 
     function gesundheitText(p) {
         if (!p.health.length) return null;
-        return K.fasseGesundheitZusammen(p.health).map(function (h) {
-            return (h.part ? h.label + ' (' + h.part + ')' : h.label) + (h.anzahl > 1 ? ' ×' + h.anzahl : '');
-        }).join(', ');
+        var span = el('span');
+        K.fasseGesundheitZusammen(p.health).forEach(function (h, i) {
+            if (i) span.appendChild(document.createTextNode(', '));
+            span.appendChild(K.begriff(h.label, wikiAkten));
+            span.appendChild(document.createTextNode((h.part ? ' (' + h.part + ')' : '') + (h.anzahl > 1 ? ' ×' + h.anzahl : '')));
+        });
+        return span;
     }
 
     function beziehungenText(p) {
@@ -135,7 +145,7 @@
             var stufe = K.leidenschaft(s.passion);
             var level = s.level === null ? 0 : Math.max(0, Math.min(20, s.level));
             var zeile = el('li', { className: 'fertigkeit' + (s.disabled ? ' fertigkeit-gesperrt' : '') + (stufe ? ' fertigkeit-leidenschaft-' + stufe : '') },
-                el('span', { className: 'fertigkeit-name', text: s.name }),
+                el('span', { className: 'fertigkeit-name' }, K.begriff(s.name, wikiAkten)),
                 el('span', { className: 'fertigkeit-balken', 'aria-hidden': 'true' },
                     el('span', { className: 'fertigkeit-fuellung', 'data-wert': String(level) })),
                 el('span', { className: 'fertigkeit-wert', text: s.disabled ? 'gesperrt' : (s.level === null ? '–' : String(s.level)) }),
@@ -196,15 +206,15 @@
         if (p.genderLabel) zeilen.push(['Geschlecht', p.genderLabel]);
         var alter = K.alterText(p);
         if (alter) zeilen.push(['Biologisches Alter', alter]);
-        if (p.xenotype) zeilen.push(['Xenotyp', p.xenotype]);
+        if (p.xenotype) zeilen.push(['Xenotyp', K.begriff(p.xenotype, wikiAkten)]);
         if (p.mood !== null) zeilen.push(['Stimmung', stimmungWert(p.mood)]);
         var tage = K.tageText(p.daysAsColonist);
         if (tage) zeilen.push(['In der Kolonie', tage]);
-        if (p.traits.length) zeilen.push(['Eigenschaften', p.traits.join(', ')]);
+        if (p.traits.length) zeilen.push(['Eigenschaften', K.begriffe(p.traits, wikiAkten)]);
         var gesundheit = gesundheitText(p);
         if (gesundheit) zeilen.push(['Gesundheit', gesundheit]);
-        if (p.weapon) zeilen.push(['Waffe', p.weapon]);
-        if (p.apparel.length) zeilen.push(['Kleidung', p.apparel.join(', ')]);
+        if (p.weapon) zeilen.push(['Waffe', K.begriff(p.weapon, wikiAkten)]);
+        if (p.apparel.length) zeilen.push(['Kleidung', K.begriffe(p.apparel, wikiAkten)]);
         var beziehungen = beziehungenText(p);
         if (beziehungen) zeilen.push(['Beziehungen', beziehungen]);
         var abschuesse = abschuesseText(p);
@@ -277,7 +287,7 @@
             K.vollerName(p) ? el('p', { className: 'tafel-dienst', text: K.vollerName(p) }) : null,
             zeile.length ? el('p', { className: 'tafel-dienst', text: zeile.join(' · ') }) : null,
             tage ? el('p', { className: 'tafel-feindfahrten', text: tage + ' in der Kolonie' }) : null,
-            merkmale.length ? el('p', { className: 'tafel-merkmale', text: merkmale.join(', ') }) : null,
+            merkmale.length ? el('p', { className: 'tafel-merkmale' }, K.begriffe(merkmale, wikiAkten)) : null,
             abschuesse ? el('p', { className: 'tafel-merkmale', text: 'Getötet: ' + abschuesse }) : null,
             akte(p, 'akte-tafel'));
     }
@@ -383,6 +393,7 @@
     function zeige(ergebnisse) {
         var ergebnis = ergebnisse[0];
         var daten = K.normalisiereRimworld(ergebnis.json);
+        wikiAkten = daten.wiki;
         var kolonie = null;
         // Keine Beispiel-Kolonie über echten Kolonisten (und umgekehrt).
         if (ergebnisse[1] && !!ergebnisse[1].beispiel === !!ergebnis.beispiel) {
@@ -401,6 +412,7 @@
         K.nummeriereNamen(daten.colonists, daten.deceased);
         K.loeseBeziehungenAuf(daten.colonists, daten.deceased);
         zeigeKopf(daten, kolonie);
+        wikiKolonie = kolonie ? kolonie.wiki : null;
         zeigeKolonie(kolonie);
         zeigeKolonisten(daten.colonists);
         zeigeVerstorbene(daten.deceased);

@@ -969,6 +969,24 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .mods { margin: 2rem 0 0; }
 .mods-blatt { padding: 1rem 1.2rem 1.1rem; }
 
+/* Wiki-Links (RimWorld): dezent, wie Tinte, gepunktet unterstrichen */
+a.wiki { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--form-linie); text-underline-offset: .18em; }
+a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: var(--form); text-decoration-style: solid; }
+
+/* Tiere (RimWorld-Unterseite): je Art ein Blatt, benannte Tiere einzeln, unbenannte gezählt */
+.seite-tiere section { margin-bottom: 2rem; }
+.tier-art-titel { margin: 0 0 .6rem; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--form); }
+.tier-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .8rem; }
+.tier { padding: .6rem .8rem; background: var(--papier-2); border: 1px solid var(--form-linie); border-radius: 2px; }
+.tier-name { display: block; font-family: var(--schrift-maschine); font-weight: 700; font-size: 1.05rem; color: var(--tinte); margin-bottom: .3rem; overflow-wrap: anywhere; }
+.tier-angaben { margin: 0; font-size: .85rem; }
+.tier-angaben div { margin: .15rem 0; }
+.tier-angaben dt { display: inline; color: var(--form); }
+.tier-angaben dt::after { content: ": "; }
+.tier-angaben dd { display: inline; margin: 0; color: var(--tinte); }
+.tier-unbenannt { margin: .6rem 0 0; font-style: italic; color: var(--tinte-2); }
+#stammbaeume > .geflecht-satz { color: var(--auf-tisch-2); }
+
 /* Soziales Geflecht (RimWorld-Unterseite): Paare, Stammbaum nach Generationen, Freunde und Rivalen */
 .seite-geflecht section { margin-bottom: 2rem; }
 .geflecht-blatt { padding: 1rem 1.2rem 1.1rem; margin: 0 0 1rem; }
