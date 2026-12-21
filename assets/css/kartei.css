@@ -654,6 +654,23 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 }
 .wert-plus { font-weight: 400; color: var(--gruen-bord); }
 
+/* Orden: eigene Piktogramme in Tintenfarbe (keine Nachbildung echter Orden, Nutzer 21.12.2026) */
+.orden-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .7rem; }
+.orden { display: inline-flex; align-items: center; gap: .3rem; }
+.orden-bild {
+    flex: none;
+    width: 1.9em;
+    height: 1.9em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.orden-bild .flaeche { fill: currentColor; fill-opacity: .12; }
+.orden-bild .voll { fill: currentColor; stroke: none; }
+.orden-gesamt { display: block; margin-top: .15rem; font-weight: 400; }
+
 /* Stempel */
 .stempel-reihe { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem .4rem; }
 .stempel {
@@ -1182,7 +1199,7 @@ a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: 
 .tafel-dienst { margin-top: .2rem !important; color: var(--tafel-schrift-2); font-size: .9rem; }
 .tafel-tod { margin-top: .5rem !important; font-style: italic; }
 .tafel-tod time { font-style: normal; color: var(--messing-hell); }
-.tafel-orden { margin-top: .4rem !important; color: var(--messing-hell); font-size: .85rem; }
+.tafel-orden { margin-top: .4rem !important; color: var(--messing-hell); font-size: .85rem; justify-content: center; }
 .tafel-merkmale { margin-top: .5rem !important; color: var(--tafel-schrift-2); font-size: .8rem; }
 .tafel-ohne { font-style: italic; color: var(--tafel-schrift-2); margin: 0; }
 

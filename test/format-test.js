@@ -431,6 +431,20 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(mg[0].mods[0].name === 'Typ IX' && mg[1].mods[0].link && !mg[1].mods[1].link, 'Mods: DLC-Name, Link nur mit gültiger Nummer');
     pruefe(K.gruppiereMods(null).length === 0, 'Mods null: keine Gruppen');
 
+    // Ordensbilder: eigene Piktogramme, Zuordnung über den Namen (Nutzer, 21.12.2026)
+    const art = n => K.ordenArt(n).art;
+    pruefe(art('Eisernes Kreuz 2. Klasse') === 'stufe2' && art('Eisernes Kreuz 1. Klasse') === 'stufe1', 'Orden: Stufen');
+    pruefe(art('Deutsches Kreuz in Gold') === 'stern' && art('U-Boot-Kriegsabzeichen') === 'boot', 'Orden: Stern und Boot');
+    pruefe(art('U-Boot-Frontspange') === 'spange' && art('Verwundetenabzeichen in Schwarz') === 'herz', 'Orden: Spange und Herz');
+    const rk = K.ordenArt('Ritterkreuz mit Eichenlaub, Schwertern und Brillanten');
+    pruefe(rk.art === 'hals' && rk.zusaetze.join() === 'blaetter,klingen,stein', 'Orden: Ritterkreuz mit Zusätzen');
+    pruefe(art('') === 'medaille' && art(null) === 'medaille' && art('Unbekannt') === 'medaille', 'Orden: Unbekanntes als Medaille');
+    const formen = ['Eisernes Kreuz 2. Klasse', 'Eisernes Kreuz 1. Klasse', 'Deutsches Kreuz in Gold', 'U-Boot-Kriegsabzeichen',
+        'Ritterkreuz mit Eichenlaub, Schwertern und Brillanten', 'U-Boot-Frontspange', 'Verwundetenabzeichen', 'Unbekannt'].map(K.ordenFormen);
+    const ERLAUBT = ['polygon', 'line', 'circle', 'ellipse', 'path', 'rect'];
+    pruefe(formen.every(f => f.length > 0 && f.every(x => ERLAUBT.includes(x[0]) && Object.keys(x[1]).every(k => !/^on/i.test(k) && !/href/i.test(k)))),
+        'Orden: nur einfache Formen, keine Ereignisse oder Verweise');
+
     // RimWorld: Aufbereitung verträgt fehlende und kaputte Felder
     const rw = K.normalisiereRimworld({ schemaVersion: 1, colonists: [
         { name: 'Kiwi', nameFirst: 'Karla', nameNick: 'Kiwi', nameLast: 'Weber', ageBiological: 31, ageChronological: 95, mood: 64,

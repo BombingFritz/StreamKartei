@@ -8,10 +8,10 @@
 - **UBOAT** (`/uboat/`):
   - oben das Boot als Seekarte: Bootsnummer, Kommandant (als „KptLn.“, das Spiel kennt keine Dienstgrade), Nummer der laufenden bzw. letzten Feindfahrt, Typ, Stärke der Besatzung und Kennzahlen; daneben die Bilanz dieser Feindfahrt (versenkte Schiffe, Tonnage, letzte Versenkung, berechnet aus den Versenkungen),
   - „Leistungen unter Kommandant …“ (die Karriere: Kommandoübernahme, Treffer, Tiefe, Stunden auf See …),
-  - die ganze Besatzung in den Gruppen Kommandant, Offiziere, Matrosen; die Gruppen sind beim Laden zugeklappt. In jeder Gruppe steht die Reserve am Ende. Filter nach Aufenthalt und Suche nach Namen; je Person die Zahl der eigenen Feindfahrten (gut sichtbar unter dem Namen), Orden und eine aufklappbare Akte mit Lebenslauf und Leistungen (nach Art gruppiert),
+  - die ganze Besatzung in den Gruppen Kommandant, Offiziere, Matrosen; die Gruppen sind beim Laden zugeklappt. In jeder Gruppe steht die Reserve am Ende. Filter nach Aufenthalt und Suche nach Namen; je Person die Zahl der eigenen Feindfahrten (gut sichtbar unter dem Namen), Orden (mit eigenem kleinem Piktogramm je Art: Medaille am Band, Steckabzeichen, Stern, Boot, Halsorden, Spange, Herz; frei erfunden, keine Nachbildung echter Orden, keine Hoheitszeichen) und eine aufklappbare Akte mit Lebenslauf und Leistungen (nach Art gruppiert),
   - darunter die Liste der Versenkungen (am Handy als Karten),
   - die Ehrentafel der Gefallenen,
-  - ganz unten die aktiven Mods des Spielstands (DLC, Steam Workshop mit Link, Sonstige; ohne das Spiel selbst). Im Beispielmodus ohne Links, weil die Workshop-Nummern dort erfunden sind.
+  - ganz unten die aktiven Mods des Spielstands (DLC, Steam Workshop mit Link, Sonstige; ohne das Spiel selbst). Im Beispielmodus ohne Links, weil die Workshop-Nummern dort erfunden sind. Liefert der Server keine Liste (`mods: null`, im Spielstand nicht sicher lesbar), steht dort ein Hinweis.
   - Nicht angezeigt: die zurückgelegte Strecke (`distanceTravelled`, Einheit ungeklärt) und die Gedenktafeln (`plaques`, Wunsch des Nutzers).
 - **RimWorld** (`/rimworld/`, Daten aus der RimWorld-Mod über den Server):
   - im Kopf ohne Stempel „Streng geheim“ (passt nicht zu RimWorld); „Letzte Meldung vom“ mit dem Datum im Spiel (aus `colony.json`, sonst die echte Speicherzeit),
@@ -58,7 +58,7 @@ Weitere Hinweise auf der Seite:
 | `index.html` | Startseite |
 | `uboat/index.html` | UBOAT-Seite |
 | `rimworld/index.html`, `rimworld/kolonie/index.html` | RimWorld: Personalakten und Unterseite Statistik der Kolonie |
-| `assets/css/kartei.css` | Gestaltung im Stil der Marine der 1940er: Unterlage aus Aktenkarton, Akten, Soldbuch-Formular, Seekarte, Stempel; nur CSS, ohne Bilder und ohne Hoheitszeichen (hell und dunkel nach Systemeinstellung, Handy und PC) |
+| `assets/css/kartei.css` | Gestaltung im Stil der Marine der 1940er: Unterlage aus Aktenkarton, Akten, Soldbuch-Formular, Seekarte, Stempel; nur CSS, ohne Bilder und ohne Hoheitszeichen; einzige Zeichnungen sind die eigenen Ordens-Piktogramme als SVG aus `kartei.js` (hell und dunkel nach Systemeinstellung, Handy und PC) |
 | `assets/img/vorschau.jpg` | Vorschaubild für Links (1200 × 630): Aktenordner mit dem Logo von BombingFritz (Logo vom Nutzer bereitgestellt) |
 | `assets/img/favicon.svg` | Seitensymbol: Karteikasten in den Farben der Seite (eigene Zeichnung, ohne Hoheitszeichen) |
 | `assets/fonts/` | Frakturschrift UnifrakturMaguntia für Vordrucke und Titel (SIL Open Font License 1.1, Lizenz daneben); liegt hier, damit kein fremder Server abgerufen wird |

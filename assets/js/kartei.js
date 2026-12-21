@@ -1100,6 +1100,116 @@
         return n === 1 ? '1 Auszeichnung' : n + ' Auszeichnungen';
     }
 
+    // ------------------------------------------------------- Ordensbilder
+
+    /*
+     * Kleine Piktogramme zu den Orden (Wunsch Nutzer, 21.12.2026). Eigene,
+     * frei erfundene Zeichnungen in Tintenfarbe: keine Nachbildung echter
+     * Orden, keine Hoheitszeichen, keine Adler, keine Hakenkreuze, kein Rotes
+     * Kreuz, keine Farben historischer Orden. Zuordnung nur über den Namen
+     * aus den Daten; Unbekanntes bekommt die allgemeine Medaille.
+     * Formen: [Tag, Attribute] im Raster 32 × 32.
+     */
+    function stern(spitzen, aussen, innen, cx, cy) {
+        var punkte = [];
+        for (var i = 0; i < spitzen * 2; i++) {
+            var r = i % 2 ? innen : aussen;
+            var w = Math.PI * i / spitzen - Math.PI / 2;
+            punkte.push((cx + r * Math.cos(w)).toFixed(1) + ',' + (cy + r * Math.sin(w)).toFixed(1));
+        }
+        return ['polygon', { points: punkte.join(' ') }];
+    }
+    var BAND = [['polygon', { points: '11,2 21,2 19,11 13,11', 'class': 'flaeche' }], ['line', { x1: 16, y1: 2, x2: 16, y2: 11 }]];
+    var ORDEN_FORMEN = {
+        // Medaille am Band, zwei Striche: zweite Stufe
+        stufe2: BAND.concat([['circle', { cx: 16, cy: 20, r: 8, 'class': 'flaeche' }],
+            ['line', { x1: 14, y1: 16.5, x2: 14, y2: 23.5 }], ['line', { x1: 18, y1: 16.5, x2: 18, y2: 23.5 }]]),
+        // Steckabzeichen mit Doppelrand, ein Strich: erste Stufe
+        stufe1: [['circle', { cx: 16, cy: 16, r: 11, 'class': 'flaeche' }], ['circle', { cx: 16, cy: 16, r: 7.5 }],
+            ['line', { x1: 16, y1: 11.5, x2: 16, y2: 20.5 }]],
+        // Strahlenstern mit Mittelpunkt
+        stern: [['polygon', { points: stern(8, 14, 7.5, 16, 16)[1].points, 'class': 'flaeche' }], ['circle', { cx: 16, cy: 16, r: 3.5 }]],
+        // Boot über einer Welle im Oval
+        boot: [['ellipse', { cx: 16, cy: 16, rx: 14, ry: 11, 'class': 'flaeche' }],
+            ['path', { d: 'M6 17.5 Q16 21.5 26 17.5 L24.5 15.5 H7.5 Z', 'class': 'voll' }],
+            ['rect', { x: 13, y: 11.5, width: 5, height: 4, 'class': 'voll' }],
+            ['path', { d: 'M5 22 q2.75 -2 5.5 0 t5.5 0 t5.5 0 t5.5 0' }]],
+        // Halsband und große Medaille mit Stern
+        hals: [['polygon', { points: '8,2 12,2 16,7.5 20,2 24,2 17.5,10.6 14.5,10.6', 'class': 'flaeche' }],
+            ['circle', { cx: 16, cy: 20, r: 9.5, 'class': 'flaeche' }],
+            stern(5, 5, 2.2, 16, 20)],
+        // Spange
+        spange: [['rect', { x: 3, y: 11, width: 26, height: 10, rx: 2, 'class': 'flaeche' }],
+            ['circle', { cx: 10, cy: 16, r: 1.6, 'class': 'voll' }], ['circle', { cx: 16, cy: 16, r: 1.6, 'class': 'voll' }],
+            ['circle', { cx: 22, cy: 16, r: 1.6, 'class': 'voll' }]],
+        // Herz mit Naht
+        herz: [['path', { d: 'M16 27 C6 20 3.5 14 6.5 9.5 C9.5 5.5 14 7.5 16 11 C18 7.5 22.5 5.5 25.5 9.5 C28.5 14 26 20 16 27 Z', 'class': 'flaeche' }],
+            ['path', { d: 'M11 15 L21 15 M13 13 L13 17 M16 13 L16 17 M19 13 L19 17' }]],
+        // Allgemeine Medaille am Band
+        medaille: BAND.concat([['circle', { cx: 16, cy: 20, r: 8, 'class': 'flaeche' }], ['circle', { cx: 16, cy: 20, r: 2, 'class': 'voll' }]])
+    };
+    // Zusätze für höhere Stufen: Blätter, gekreuzte Klingen, Stein
+    var ORDEN_ZUSAETZE = {
+        blaetter: [['ellipse', { cx: 7.5, cy: 13, rx: 3.2, ry: 1.5, transform: 'rotate(35 7.5 13)', 'class': 'voll' }],
+            ['ellipse', { cx: 24.5, cy: 13, rx: 3.2, ry: 1.5, transform: 'rotate(-35 24.5 13)', 'class': 'voll' }]],
+        // Klingen nur außerhalb der Medaille, als lägen sie gekreuzt dahinter
+        klingen: [['path', { d: 'M9.3 26.7 L4 32 M22.7 26.7 L28 32 M8.2 24.6 L11.4 27.8 M23.8 24.6 L20.6 27.8' }]],
+        stein: [['polygon', { points: '16,0.5 18,3 16,5.5 14,3', 'class': 'voll' }]]
+    };
+
+    /**
+     * Name eines Ordens → { art, zusaetze }. Bekannte Namen aus dem Spiel
+     * (deutsch), sonst die allgemeine Medaille.
+     */
+    function ordenArt(name) {
+        var n = String(name || '');
+        if (/ritterkreuz/i.test(n)) {
+            var zusaetze = [];
+            if (/eichenlaub/i.test(n)) zusaetze.push('blaetter');
+            if (/schwert/i.test(n)) zusaetze.push('klingen');
+            if (/brillant/i.test(n)) zusaetze.push('stein');
+            return { art: 'hals', zusaetze: zusaetze };
+        }
+        if (/kreuz/i.test(n) && /\b1\.|erste/i.test(n)) return { art: 'stufe1', zusaetze: [] };
+        if (/kreuz/i.test(n) && /\b2\.|zweite/i.test(n)) return { art: 'stufe2', zusaetze: [] };
+        if (/deutsches kreuz/i.test(n)) return { art: 'stern', zusaetze: [] };
+        if (/u-?boot/i.test(n) && /abzeichen/i.test(n)) return { art: 'boot', zusaetze: [] };
+        if (/spange/i.test(n)) return { art: 'spange', zusaetze: [] };
+        if (/verwund/i.test(n)) return { art: 'herz', zusaetze: [] };
+        return { art: 'medaille', zusaetze: [] };
+    }
+
+    /** Formen eines Ordensbilds (Liste aus [Tag, Attribute]). */
+    function ordenFormen(name) {
+        var a = ordenArt(name);
+        var formen = ORDEN_FORMEN[a.art].slice();
+        a.zusaetze.forEach(function (z) { formen = formen.concat(ORDEN_ZUSAETZE[z]); });
+        return formen;
+    }
+
+    /** Ordensbild als SVG-Element (nur im Browser), dekorativ: der Name steht daneben. */
+    function ordenBild(name) {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 32 32');
+        svg.setAttribute('class', 'orden-bild orden-' + ordenArt(name).art);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        ordenFormen(name).forEach(function (f) {
+            var knoten = document.createElementNS(ns, f[0]);
+            Object.keys(f[1]).forEach(function (k) { knoten.setAttribute(k, String(f[1][k])); });
+            svg.appendChild(knoten);
+        });
+        return svg;
+    }
+
+    /** Orden als Liste: je Orden Bild und Name. */
+    function ordenListe(namen, klasse) {
+        return el.apply(null, ['ul', { className: 'orden-liste' + (klasse ? ' ' + klasse : '') }].concat(namen.map(function (n) {
+            return el('li', { className: 'orden' }, ordenBild(n), el('span', { className: 'orden-name', text: n }));
+        })));
+    }
+
     // -------------------------------------------------------------- Laden
 
     /**
@@ -1276,6 +1386,10 @@
         zeigtStufe: zeigtStufe,
         sortiereGefallene: sortiereGefallene,
         auszeichnungenText: auszeichnungenText,
+        ordenArt: ordenArt,
+        ordenFormen: ordenFormen,
+        ordenBild: ordenBild,
+        ordenListe: ordenListe,
         absaetze: absaetze,
         feindfahrtenText: feindfahrtenText,
         dlcName: dlcName,
