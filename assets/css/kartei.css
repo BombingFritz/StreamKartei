@@ -654,7 +654,7 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 }
 .wert-plus { font-weight: 400; color: var(--gruen-bord); }
 
-/* Orden: eigene Piktogramme in Tintenfarbe (keine Nachbildung echter Orden, Nutzer 21.12.2026) */
+/* Orden: eigene Piktogramme in Tintenfarbe, Umriss wie die echten Orden, ohne Hoheitszeichen (Nutzer 21.12.2026) */
 .orden-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .7rem; }
 .orden { display: inline-flex; align-items: center; gap: .3rem; }
 .orden-bild {
@@ -669,6 +669,9 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 }
 .orden-bild .flaeche { fill: currentColor; fill-opacity: .12; }
 .orden-bild .voll { fill: currentColor; stroke: none; }
+.orden-bild .duenn { stroke-width: 1; }
+.orden-bild .grund { fill: currentColor; fill-opacity: .1; stroke: none; }
+.orden-bild .funkeln { fill: var(--papier); stroke: currentColor; stroke-width: .6; }
 .orden-gesamt { display: block; margin-top: .15rem; font-weight: 400; }
 
 /* Stempel */

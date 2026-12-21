@@ -433,11 +433,11 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 
     // Ordensbilder: eigene Piktogramme, Zuordnung über den Namen (Nutzer, 21.12.2026)
     const art = n => K.ordenArt(n).art;
-    pruefe(art('Eisernes Kreuz 2. Klasse') === 'stufe2' && art('Eisernes Kreuz 1. Klasse') === 'stufe1', 'Orden: Stufen');
-    pruefe(art('Deutsches Kreuz in Gold') === 'stern' && art('U-Boot-Kriegsabzeichen') === 'boot', 'Orden: Stern und Boot');
-    pruefe(art('U-Boot-Frontspange') === 'spange' && art('Verwundetenabzeichen in Schwarz') === 'herz', 'Orden: Spange und Herz');
+    pruefe(art('Eisernes Kreuz 2. Klasse') === 'ek2' && art('Eisernes Kreuz 1. Klasse') === 'ek1', 'Orden: Stufen');
+    pruefe(art('Deutsches Kreuz in Gold') === 'dk' && art('U-Boot-Kriegsabzeichen') === 'uka', 'Orden: Stern und Boot');
+    pruefe(art('U-Boot-Frontspange') === 'frontspange' && art('Verwundetenabzeichen in Schwarz') === 'verwundet', 'Orden: Spange und Herz');
     const rk = K.ordenArt('Ritterkreuz mit Eichenlaub, Schwertern und Brillanten');
-    pruefe(rk.art === 'hals' && rk.zusaetze.join() === 'blaetter,klingen,stein', 'Orden: Ritterkreuz mit Zusätzen');
+    pruefe(rk.art === 'ritterkreuz' && rk.zusaetze.join() === 'schwerter,eichenlaub,brillanten', 'Orden: Ritterkreuz mit Zusätzen');
     pruefe(art('') === 'medaille' && art(null) === 'medaille' && art('Unbekannt') === 'medaille', 'Orden: Unbekanntes als Medaille');
     const formen = ['Eisernes Kreuz 2. Klasse', 'Eisernes Kreuz 1. Klasse', 'Deutsches Kreuz in Gold', 'U-Boot-Kriegsabzeichen',
         'Ritterkreuz mit Eichenlaub, Schwertern und Brillanten', 'U-Boot-Frontspange', 'Verwundetenabzeichen', 'Unbekannt'].map(K.ordenFormen);
