@@ -999,7 +999,7 @@
      * Ladung ab (m³ je Tonne). Schwere Ladung begrenzt die Tragfähigkeit.
      *
      * Abgeglichen (21.12.2026) an versenkten Schiffen mit Tonnage und
-     * Ladung in Tonnen laut uboat.net:
+     * Ladung in Tonnen:
      *   Weizen/Zucker: Athenic 5.351 → 8.400 t, Balmoralwood 5.834 → 8.730 t,
      *     Sedgepool 5.556 → 8.720 t, Empire Conveyor 5.911 → 7.966 t,
      *     Tennessee 2.342 → 3.438 t, Neptunian 5.155 → 8.500 t, Kafiristan 5.193 → 8.870 t
@@ -1014,7 +1014,7 @@
      *
      * Beladungsgrad (Hinweis Nutzer, 21.12.2026: zu Beginn des Kriegs fuhren
      * die Schiffe so voll wie möglich, später auch deutlich leichter beladene).
-     * Weitere Beispiele vom Nutzer (uboat.net): Arthur F. Corwin 1941
+     * Weitere Beispiele vom Nutzer: Arthur F. Corwin 1941
      * 10.516 → 14.500 t Benzin, Brandanger 1940 4.624 → 8.000 t Stückgut,
      * Helen Forsey 1942 167 → 180 t Melasse und Rum, Peterton 1942 5.221 →
      * 5.758 t Kohle, Baron Ogilvy 1942 3.391 → 5.150 t Eisenerz, Alipore
