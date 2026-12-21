@@ -68,12 +68,14 @@
         return el.apply(null, ['span', null].concat(kinder));
     }
 
-    /** Orden mit Namen; ohne Namen nur die Anzahl. */
+    /** Orden mit Bild und Namen; ohne Namen nur die Anzahl. */
     function ordenWert(p) {
         if (p.decorationNames.length) {
-            var t = p.decorationNames.join(', ');
-            if (p.decorations !== null && p.decorations > p.decorationNames.length) t += ' (insgesamt ' + K.auszeichnungenText(p.decorations) + ')';
-            return t;
+            var liste = K.ordenListe(p.decorationNames);
+            if (p.decorations !== null && p.decorations > p.decorationNames.length) {
+                return el('span', null, liste, el('span', { className: 'orden-gesamt', text: '(insgesamt ' + K.auszeichnungenText(p.decorations) + ')' }));
+            }
+            return liste;
         }
         return K.auszeichnungenText(p.decorations);
     }
@@ -176,7 +178,7 @@
             el('p', { className: 'tafel-tod' }, 'gefallen am ',
                 el('time', { datetime: p.died ? [p.died.jahr, ('0' + p.died.monat).slice(-2), ('0' + p.died.tag).slice(-2)].join('-') : null,
                     text: K.formatKalenderdatum(p.died) })),
-            p.decorationNames.length ? el('p', { className: 'tafel-orden', text: p.decorationNames.join(' · ') }) : null,
+            p.decorationNames.length ? K.ordenListe(p.decorationNames, 'tafel-orden') : null,
             merkmale.length ? el('p', { className: 'tafel-merkmale', text: merkmale.join(', ') }) : null,
             tafelAkte);
     }
@@ -407,9 +409,18 @@
         ziel.textContent = '';
         var gruppen = K.gruppiereMods(mods);
         var anzahl = gruppen.reduce(function (n, g) { return n + g.mods.length; }, 0);
-        abschnitt.hidden = anzahl === 0;
-        document.getElementById('sprung-mods').hidden = anzahl === 0;
-        if (!anzahl) return;
+        // Ohne Liste (`mods` null: im Spielstand nicht sicher lesbar) bleibt der
+        // Abschnitt mit einem Hinweis stehen, statt still zu fehlen (Nutzer, 21.12.2026).
+        abschnitt.hidden = false;
+        document.getElementById('sprung-mods').hidden = false;
+        if (!anzahl) {
+            document.getElementById('mods-anzahl').textContent = '';
+            ziel.appendChild(el('p', { className: 'mods-satz mods-fehlt',
+                text: mods === null
+                    ? 'Für diesen Spielstand liegt keine Liste der Mods vor: Der Server konnte sie aus dem Spielstand nicht sicher lesen.'
+                    : 'Außer dem Spiel selbst war beim Speichern nichts aktiv.' }));
+            return;
+        }
         document.getElementById('mods-anzahl').textContent = '(' + anzahl + ')';
         ziel.appendChild(el('p', { className: 'mods-satz', text: 'Beim Speichern im Spielstand aktiv, Reihenfolge wie im Spielstand.' }));
         gruppen.forEach(function (g) {

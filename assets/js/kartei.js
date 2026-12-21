@@ -1100,6 +1100,155 @@
         return n === 1 ? '1 Auszeichnung' : n + ' Auszeichnungen';
     }
 
+    // ------------------------------------------------------- Ordensbilder
+
+    /*
+     * Kleine Piktogramme zu den Orden (Wunsch Nutzer, 21.12.2026). Eigene
+     * Zeichnungen in Tintenfarbe, im groben Umriss an die echten Orden
+     * angelehnt, aber ohne Hakenkreuz, Adler und andere Hoheitszeichen: wo
+     * das Original eines trägt, bleibt die Stelle leer oder fällt weg. Keine
+     * Farben historischer Orden. Zuordnung nur über den Namen aus den Daten;
+     * Unbekanntes bekommt eine allgemeine Medaille.
+     * Formen: [Tag, Attribute] im Raster 32 × 32.
+     */
+    function svgPunkte(liste) {
+        return liste.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    }
+    function stern(spitzen, aussen, innen, cx, cy) {
+        var p = [];
+        for (var i = 0; i < spitzen * 2; i++) {
+            var r = i % 2 ? innen : aussen;
+            var w = Math.PI * i / spitzen - Math.PI / 2;
+            p.push([cx + r * Math.cos(w), cy + r * Math.sin(w)]);
+        }
+        return svgPunkte(p);
+    }
+    /** Kreuz mit geraden, nach außen breiter werdenden Armen: halbe Länge L, halbe Breite außen e, in der Mitte c. */
+    function kreuzEcken(cx, cy, L, e, c) {
+        return [[cx - e, cy - L], [cx + e, cy - L], [cx + c, cy - c], [cx + L, cy - e], [cx + L, cy + e], [cx + c, cy + c],
+            [cx + e, cy + L], [cx - e, cy + L], [cx - c, cy + c], [cx - L, cy + e], [cx - L, cy - e], [cx - c, cy - c]];
+    }
+    /** Kreuz mit schmalem Rand wie beim Original, Mitte leer; Maßstab s (1 = 28 breit). */
+    function kreuzMitRand(cx, cy, s) {
+        return [['polygon', { points: svgPunkte(kreuzEcken(cx, cy, 14 * s, 6.5 * s, 2.9 * s)), 'class': 'flaeche' }],
+            ['polygon', { points: svgPunkte(kreuzEcken(cx, cy, 12.2 * s, 4.7 * s, 1.6 * s)), 'class': 'duenn' }]];
+    }
+    /** Kranz: Blätter entlang eines Ovals, tangential gedreht. */
+    function kranz(cx, cy, rx, ry, anzahl, auslassen) {
+        var formen = [];
+        for (var i = 0; i < anzahl; i++) {
+            var w = 2 * Math.PI * i / anzahl;
+            var grad = w * 180 / Math.PI;
+            if (auslassen && auslassen(grad)) continue;
+            var x = cx + rx * Math.sin(w), y = cy - ry * Math.cos(w);
+            var tangente = Math.atan2(ry * Math.sin(w), rx * Math.cos(w)) * 180 / Math.PI;
+            formen.push(['ellipse', { cx: x.toFixed(2), cy: y.toFixed(2), rx: 2.1, ry: 1.05, transform: 'rotate(' + (tangente + (i % 2 ? 28 : -28)).toFixed(1) + ' ' + x.toFixed(2) + ' ' + y.toFixed(2) + ')', 'class': 'voll' }]);
+        }
+        return formen;
+    }
+    /** Boot von der Seite: Rumpf und Turm. */
+    function bootForm(x1, x2, y, h) {
+        var m = (x1 + x2) / 2;
+        return [['path', { d: 'M' + x1 + ' ' + y + ' L' + (x2 - 1) + ' ' + (y - 0.4) + ' L' + x2 + ' ' + (y - h) + ' L' + (x1 + 2) + ' ' + (y - h) + ' Z', 'class': 'voll' }],
+            ['path', { d: 'M' + (m - 2.2) + ' ' + (y - h) + ' L' + (m - 1.6) + ' ' + (y - h - 3.2) + ' L' + (m + 2.6) + ' ' + (y - h - 3.2) + ' L' + (m + 3) + ' ' + (y - h) + ' Z', 'class': 'voll' }]];
+    }
+    var BAND = [['polygon', { points: '12,0.5 20,0.5 20,6.5 12,6.5', 'class': 'flaeche' }], ['line', { x1: 14.5, y1: 0.5, x2: 14.5, y2: 6.5, 'class': 'duenn' }],
+        ['line', { x1: 17.5, y1: 0.5, x2: 17.5, y2: 6.5, 'class': 'duenn' }]];
+    var ORDEN_FORMEN = {
+        // Kreuz am Band (Eisernes Kreuz 2. Klasse)
+        ek2: BAND.concat(kreuzMitRand(16, 19, 0.88)),
+        // Kreuz zum Anstecken, ohne Band (Eisernes Kreuz 1. Klasse)
+        ek1: kreuzMitRand(16, 16, 1.06),
+        // Strahlenstern mit Kranz, Mitte leer (Deutsches Kreuz)
+        dk: [['polygon', { points: stern(8, 15.5, 8.5, 16, 16), 'class': 'flaeche' }],
+            ['polygon', { points: stern(8, 11.5, 8.5, 16, 16), transform: 'rotate(22.5 16 16)', 'class': 'duenn' }],
+            ['circle', { cx: 16, cy: 16, r: 7.2, 'class': 'grund' }]]
+            .concat(kranz(16, 16, 5.6, 5.6, 12)).concat([['circle', { cx: 16, cy: 16, r: 3.2, 'class': 'duenn' }]]),
+        // Ovaler Kranz, Boot quer hindurch; ohne den Adler oben (U-Boot-Kriegsabzeichen)
+        uka: [['ellipse', { cx: 16, cy: 16.5, rx: 10.5, ry: 13, 'class': 'grund' }]]
+            .concat(kranz(16, 16.5, 9.5, 12.5, 22, function (g) { return g > 62 && g < 118 || g > 242 && g < 298; }))
+            .concat(bootForm(1, 31, 20, 3.6)),
+        // Kreuz am Halsband (Ritterkreuz); Zusätze oben am Band
+        ritterkreuz: [['polygon', { points: '7,0.5 11,0.5 16,6.5 21,0.5 25,0.5 17.5,9 14.5,9', 'class': 'flaeche' }]]
+            .concat(kreuzMitRand(16, 20.5, 0.8)),
+        // Spange: Eichenlaub links und rechts, in der Mitte ein Kranz mit Boot; ohne den Adler (Frontspange)
+        frontspange: [['ellipse', { cx: 16, cy: 16, rx: 6.5, ry: 5.5, 'class': 'grund' }]]
+            .concat(kranz(16, 16, 5.6, 4.8, 14)).concat(bootForm(10.5, 21.5, 17.6, 2.2))
+            .concat([1.8, 4.6, 7.4].map(function (x, i) {
+                return ['ellipse', { cx: x, cy: 16 + (i % 2 ? 1.2 : -1.2), rx: 2.4, ry: 1.25, transform: 'rotate(' + (i % 2 ? 25 : -25) + ' ' + x + ' ' + (16 + (i % 2 ? 1.2 : -1.2)) + ')', 'class': 'voll' }];
+            })).concat([24.6, 27.4, 30.2].map(function (x, i) {
+                return ['ellipse', { cx: x, cy: 16 + (i % 2 ? -1.2 : 1.2), rx: 2.4, ry: 1.25, transform: 'rotate(' + (i % 2 ? 25 : -25) + ' ' + x + ' ' + (16 + (i % 2 ? -1.2 : 1.2)) + ')', 'class': 'voll' }];
+            })),
+        // Ovaler Kranz, Helm über gekreuzten Schwertern, Helm ohne Abzeichen (Verwundetenabzeichen)
+        verwundet: [['ellipse', { cx: 16, cy: 16, rx: 11, ry: 14, 'class': 'grund' }]].concat(kranz(16, 16, 10, 13, 24))
+            .concat([['path', { d: 'M9.5 24 L22.5 9.5 M22.5 24 L9.5 9.5' }],
+                ['path', { d: 'M9 19.5 C9 13 11.5 10.5 16 10.5 C20.5 10.5 23 13 23 17.5 L25 20.5 L9 20.5 Z', 'class': 'voll' }]]),
+        // Allgemeine Medaille am Band
+        medaille: BAND.concat([['circle', { cx: 16, cy: 18.5, r: 9, 'class': 'flaeche' }], ['circle', { cx: 16, cy: 18.5, r: 6.3, 'class': 'duenn' }]])
+    };
+    // Zusätze zum Ritterkreuz, oben auf dem Band: Eichenlaub, gekreuzte Schwerter, Brillanten
+    var ORDEN_ZUSAETZE = {
+        schwerter: [['path', { d: 'M9.5 11 L22.5 3 M22.5 11 L9.5 3' }]],
+        eichenlaub: [['ellipse', { cx: 13.2, cy: 6.4, rx: 1.4, ry: 2.8, transform: 'rotate(-40 13.2 6.4)', 'class': 'voll' }],
+            ['ellipse', { cx: 18.8, cy: 6.4, rx: 1.4, ry: 2.8, transform: 'rotate(40 18.8 6.4)', 'class': 'voll' }],
+            ['ellipse', { cx: 16, cy: 5.2, rx: 1.5, ry: 3.2, 'class': 'voll' }]],
+        brillanten: [['circle', { cx: 13.2, cy: 6.4, r: 0.8, 'class': 'funkeln' }], ['circle', { cx: 18.8, cy: 6.4, r: 0.8, 'class': 'funkeln' }],
+            ['circle', { cx: 16, cy: 4.4, r: 0.8, 'class': 'funkeln' }]]
+    };
+
+    /**
+     * Name eines Ordens → { art, zusaetze }. Bekannte Namen aus dem Spiel
+     * (deutsch), sonst die allgemeine Medaille.
+     */
+    function ordenArt(name) {
+        var n = String(name || '');
+        if (/ritterkreuz/i.test(n)) {
+            var zusaetze = [];
+            if (/schwert/i.test(n)) zusaetze.push('schwerter');
+            if (/eichenlaub/i.test(n)) zusaetze.push('eichenlaub');
+            if (/brillant/i.test(n)) zusaetze.push('brillanten');
+            return { art: 'ritterkreuz', zusaetze: zusaetze };
+        }
+        if (/kreuz/i.test(n) && /\b1\.|erste/i.test(n)) return { art: 'ek1', zusaetze: [] };
+        if (/kreuz/i.test(n) && /\b2\.|zweite/i.test(n)) return { art: 'ek2', zusaetze: [] };
+        if (/deutsches kreuz/i.test(n)) return { art: 'dk', zusaetze: [] };
+        if (/spange/i.test(n)) return { art: 'frontspange', zusaetze: [] };
+        if (/u-?boot/i.test(n) && /abzeichen/i.test(n)) return { art: 'uka', zusaetze: [] };
+        if (/verwund/i.test(n)) return { art: 'verwundet', zusaetze: [] };
+        return { art: 'medaille', zusaetze: [] };
+    }
+
+    /** Formen eines Ordensbilds (Liste aus [Tag, Attribute]). */
+    function ordenFormen(name) {
+        var a = ordenArt(name);
+        var formen = ORDEN_FORMEN[a.art].slice();
+        a.zusaetze.forEach(function (z) { formen = formen.concat(ORDEN_ZUSAETZE[z]); });
+        return formen;
+    }
+
+    /** Ordensbild als SVG-Element (nur im Browser), dekorativ: der Name steht daneben. */
+    function ordenBild(name) {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 32 32');
+        svg.setAttribute('class', 'orden-bild orden-' + ordenArt(name).art);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        ordenFormen(name).forEach(function (f) {
+            var knoten = document.createElementNS(ns, f[0]);
+            Object.keys(f[1]).forEach(function (k) { knoten.setAttribute(k, String(f[1][k])); });
+            svg.appendChild(knoten);
+        });
+        return svg;
+    }
+
+    /** Orden als Liste: je Orden Bild und Name. */
+    function ordenListe(namen, klasse) {
+        return el.apply(null, ['ul', { className: 'orden-liste' + (klasse ? ' ' + klasse : '') }].concat(namen.map(function (n) {
+            return el('li', { className: 'orden' }, ordenBild(n), el('span', { className: 'orden-name', text: n }));
+        })));
+    }
+
     // -------------------------------------------------------------- Laden
 
     /**
@@ -1276,6 +1425,10 @@
         zeigtStufe: zeigtStufe,
         sortiereGefallene: sortiereGefallene,
         auszeichnungenText: auszeichnungenText,
+        ordenArt: ordenArt,
+        ordenFormen: ordenFormen,
+        ordenBild: ordenBild,
+        ordenListe: ordenListe,
         absaetze: absaetze,
         feindfahrtenText: feindfahrtenText,
         dlcName: dlcName,
