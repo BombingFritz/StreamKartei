@@ -989,6 +989,115 @@
         });
     }
 
+    // ------------------------------------------- Versenkte Ladung (Schätzung)
+
+    /*
+     * Geschätzte Ladung in Tonnen je Ladungsart (Wunsch Nutzer, 21.12.2026).
+     * BRT ist ein Raummaß des ganzen umbauten Schiffs (1 Registertonne =
+     * 100 Kubikfuß ≈ 2,83 m³), kein Gewicht. Die Laderäume fassen nur einen
+     * Teil davon; wie viel Gewicht hineinpasst, hängt vom Staufaktor der
+     * Ladung ab (m³ je Tonne). Schwere Ladung begrenzt die Tragfähigkeit.
+     *
+     * Abgeglichen (21.12.2026) an versenkten Schiffen mit Tonnage und
+     * Ladung in Tonnen laut uboat.net:
+     *   Weizen/Zucker: Athenic 5.351 → 8.400 t, Balmoralwood 5.834 → 8.730 t,
+     *     Sedgepool 5.556 → 8.720 t, Empire Conveyor 5.911 → 7.966 t,
+     *     Tennessee 2.342 → 3.438 t, Neptunian 5.155 → 8.500 t, Kafiristan 5.193 → 8.870 t
+     *   Heizöl (Tanker): Duffield 8.516 → 11.700 t, Capulet 8.190 → 11.200 t,
+     *     Ferm 6.593 → 8.935 t, W.C. Teagle 9.552 → 15.000 t
+     *   Stückgut: Wade Hampton 7.176 → 8.000 t, Tillie Lykes 2.572 → 2.705 t,
+     *     Benmohr 5.920 → 8.539 t, D'Entrecasteaux 7.291 → 6.214 t
+     * Daraus: etwa 2 m³ Laderaum je BRT, höchstens 1,6 t je BRT (Frachter)
+     * bzw. 1,4 t je BRT (Tanker). Für Tee, Gummi, Sanitätsgut, Munition und
+     * Holz fehlen Vergleichsschiffe: dort nur übliche Staufaktoren. Rohstoffe:
+     * Peterton, Baron Ogilvy, Alipore (unten).
+     *
+     * Beladungsgrad (Hinweis Nutzer, 21.12.2026: zu Beginn des Kriegs fuhren
+     * die Schiffe so voll wie möglich, später auch deutlich leichter beladene).
+     * Weitere Beispiele vom Nutzer (uboat.net): Arthur F. Corwin 1941
+     * 10.516 → 14.500 t Benzin, Brandanger 1940 4.624 → 8.000 t Stückgut,
+     * Helen Forsey 1942 167 → 180 t Melasse und Rum, Peterton 1942 5.221 →
+     * 5.758 t Kohle, Baron Ogilvy 1942 3.391 → 5.150 t Eisenerz, Alipore
+     * 1942 5.273 → 1.900 t Chromerz und Olivenöl.
+     * Bis 1941 (12 Schiffe) trifft die volle Beladung (Median −3 %); ab 1942
+     * (9 Schiffe) trug ein Schiff im Mittel etwa 87 % der Schätzung, mit
+     * großer Streuung (Teilladungen). Daher ab 1942: 85 %.
+     */
+    var LADUNG = {
+        laderaumM3JeBrt: 2.0,
+        hoechstensJeBrt: 1.6,
+        // Beladungsgrad nach Jahr der Versenkung; ohne Datum volle Beladung
+        teilbeladenAb: 1942,
+        beladungSpaeter: 0.85,
+        runden: 100,
+        // Staufaktor in m³ je Tonne; deckel: eigene Höchstgrenze in t je BRT
+        arten: {
+            'Öl': { staufaktor: 1.2, deckel: 1.4, abgeglichen: true },
+            'Lebensmittel': { staufaktor: 1.35, abgeglichen: true },
+            'Werkzeuge': { staufaktor: 1.8, abgeglichen: true },
+            'Rohstoffe': { staufaktor: 1.4, abgeglichen: true },
+            'Munition': { staufaktor: 1.6 },
+            'Gummi': { staufaktor: 2.0 },
+            'Wertsachen': { staufaktor: 2.0 },
+            'Holz': { staufaktor: 2.5 },
+            'Tee': { staufaktor: 2.8 },
+            'medizinische Versorgungsgüter': { staufaktor: 3.0 }
+        },
+        // Ohne eigenen Wert: gemischtes Stückgut
+        stueckgut: { staufaktor: 1.8, abgeglichen: true }
+    };
+
+    function ladungsArt(ladung) {
+        return Object.prototype.hasOwnProperty.call(LADUNG.arten, ladung) ? LADUNG.arten[ladung] : LADUNG.stueckgut;
+    }
+
+    /** Beladungsgrad im Jahr der Versenkung (1 = voll). */
+    function beladungsgrad(jahr) {
+        return jahr && jahr >= LADUNG.teilbeladenAb ? LADUNG.beladungSpaeter : 1;
+    }
+
+    /** Geschätzte Ladung eines Schiffs in Tonnen (ungerundet); null ohne BRT oder Ladungsart. */
+    function ladungTonnen(brt, ladung, jahr) {
+        if (!brt || brt <= 0 || !ladung) return null;
+        var art = ladungsArt(ladung);
+        var nachRaum = brt * LADUNG.laderaumM3JeBrt / art.staufaktor;
+        return Math.min(nachRaum, brt * (art.deckel || LADUNG.hoechstensJeBrt)) * beladungsgrad(jahr);
+    }
+
+    function rundeTonnen(t) {
+        return Math.round(t / LADUNG.runden) * LADUNG.runden;
+    }
+
+    /**
+     * Versenkte Ladung je Art: nur versenkte Schiffe (nicht beschädigte).
+     * → { zeilen: [{ladung, schiffe, brt, tonnen, staufaktor, eigenerWert}], unbekannt: {schiffe, brt}, tonnen }
+     * Zeilen nach geschätzten Tonnen absteigend; Tonnen gerundet. Unbekannte
+     * Ladung zählt nicht mit, ebenso Schiffe ohne BRT.
+     */
+    function ladungsBilanz(liste) {
+        var nachArt = {}, unbekannt = { schiffe: 0, brt: 0 }, gesamt = 0;
+        (liste || []).forEach(function (s) {
+            if (s.damagedOnly) return;
+            if (!s.cargoLabel) {
+                unbekannt.schiffe++;
+                unbekannt.brt += s.grt || 0;
+                return;
+            }
+            var z = nachArt[s.cargoLabel] || (nachArt[s.cargoLabel] = { ladung: s.cargoLabel, schiffe: 0, brt: 0, roh: 0 });
+            z.schiffe++;
+            z.brt += s.grt || 0;
+            z.roh += ladungTonnen(s.grt, s.cargoLabel, s.date ? s.date.jahr : null) || 0;
+        });
+        var zeilen = Object.keys(nachArt).map(function (k) {
+            var z = nachArt[k];
+            gesamt += z.roh;
+            var art = ladungsArt(z.ladung);
+            return { ladung: z.ladung, schiffe: z.schiffe, brt: z.brt, tonnen: rundeTonnen(z.roh),
+                staufaktor: art.staufaktor, eigenerWert: art !== LADUNG.stueckgut, abgeglichen: art.abgeglichen === true };
+        }).sort(function (a, b) { return (b.tonnen - a.tonnen) || a.ladung.localeCompare(b.ladung, 'de'); });
+        return { zeilen: zeilen, unbekannt: unbekannt, tonnen: rundeTonnen(gesamt) };
+    }
+
     function schiffsname(s) {
         return s.name || 'unbekanntes Schiff';
     }
@@ -1425,6 +1534,9 @@
         zeigtStufe: zeigtStufe,
         sortiereGefallene: sortiereGefallene,
         auszeichnungenText: auszeichnungenText,
+        LADUNG: LADUNG,
+        ladungTonnen: ladungTonnen,
+        ladungsBilanz: ladungsBilanz,
         ordenArt: ordenArt,
         ordenFormen: ordenFormen,
         ordenBild: ordenBild,

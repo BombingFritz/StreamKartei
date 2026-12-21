@@ -213,6 +213,25 @@
      * Stärke der Besatzung, dann die Kennzahlen. Gedenktafeln (plaques) zeigt
      * die Seite nicht (Wunsch des Nutzers, 22.11.2026).
      */
+    /**
+     * Turmembleme je Boot (Bootsname aus den Daten → Bild). Nur für Boote,
+     * deren Emblem der Nutzer bereitgestellt hat; eine neue Kampagne mit
+     * anderem Boot zeigt keins. U-68: vom Nutzer generiert und frei
+     * verwendbar (21.12.2026).
+     */
+    var TURMEMBLEME = {
+        'U-68': { bild: 'u-68.webp', breite: 360, hoehe: 291,
+            alt: 'Turmemblem von U-68: schwarzer, lachender Fisch mit Hörnern und einer Spargelstange als Nase' }
+    };
+
+    function turmEmblem(name) {
+        var e = name && Object.prototype.hasOwnProperty.call(TURMEMBLEME, name) ? TURMEMBLEME[name] : null;
+        if (!e) return null;
+        var img = el('img', { className: 'boot-emblem', alt: e.alt, width: e.breite, height: e.hoehe, decoding: 'async' });
+        img.src = new URL('assets/img/turm/' + e.bild, wurzel).href;
+        return img;
+    }
+
     function zeigeBoot(daten) {
         var b = daten.boat;
         var feindfahrt = daten.career ? daten.career.currentPatrol : null;
@@ -235,6 +254,13 @@
                 ' ', el('span', { className: 'boot-feindfahrt-wort', text: 'Feindfahrt' })));
         }
         bootKarte.appendChild(kopf);
+        var emblem = b ? turmEmblem(b.name) : null;
+        if (emblem) {
+            bootKarte.classList.add('boot-karte-emblem');
+            bootKarte.insertBefore(emblem, kopf);
+        } else {
+            bootKarte.classList.remove('boot-karte-emblem');
+        }
 
         var zeile = el('div', { className: 'boot-zeile' });
         var teile = [];
@@ -379,6 +405,8 @@
         if (brt) satz += ', zusammen ' + K.formatZahl(brt) + ' BRT mit bekannter Größe';
         document.getElementById('versenkungen-satz').textContent = satz + '. Reihenfolge wie im Spielstand.';
 
+        zeigeLadung(liste);
+
         liste.forEach(function (s, i) {
             var schiff = el('span', { className: s.name ? 'schiff-name' : 'schiff-name schiff-unbekannt', text: K.schiffsname(s) });
             var schiffZelle = el('span', null, schiff,
@@ -395,6 +423,48 @@
                 zelle('Feindfahrt', s.patrol !== null ? K.formatZahl(s.patrol) : null, 'zahl'));
             ziel.appendChild(zeile);
         });
+    }
+
+    /** Komma statt Punkt für Faktoren, z. B. 1,2. */
+    function dezimal(x) {
+        return String(x).replace('.', ',');
+    }
+
+    /** Tabelle über der Versenkungsliste: geschätzte Ladung je Art (Nutzer, 21.12.2026). */
+    function zeigeLadung(liste) {
+        var blatt = document.getElementById('ladung');
+        var ziel = document.getElementById('ladung-liste');
+        var summe = document.getElementById('ladung-summe');
+        var unbekanntZeile = document.getElementById('ladung-unbekannt');
+        ziel.textContent = '';
+        summe.textContent = '';
+        var bilanz = K.ladungsBilanz(liste);
+        blatt.hidden = bilanz.zeilen.length === 0;
+        if (!bilanz.zeilen.length) return;
+        bilanz.zeilen.forEach(function (z) {
+            ziel.appendChild(el('tr', null,
+                el('th', { scope: 'row', text: z.ladung }),
+                el('td', { className: 'zahl', text: K.formatZahl(z.schiffe) }),
+                el('td', { className: 'zahl', text: z.brt ? K.formatZahl(z.brt) : '–' }),
+                el('td', { className: 'zahl ladung-tonnen', text: z.tonnen ? K.formatZahl(z.tonnen) : '–' })));
+        });
+        var schiffe = bilanz.zeilen.reduce(function (n, z) { return n + z.schiffe; }, 0);
+        var brt = bilanz.zeilen.reduce(function (n, z) { return n + z.brt; }, 0);
+        summe.appendChild(el('tr', null,
+            el('th', { scope: 'row', text: 'Zusammen' }),
+            el('td', { className: 'zahl', text: K.formatZahl(schiffe) }),
+            el('td', { className: 'zahl', text: K.formatZahl(brt) }),
+            el('td', { className: 'zahl ladung-tonnen', text: K.formatZahl(bilanz.tonnen) })));
+        var u = bilanz.unbekannt;
+        unbekanntZeile.hidden = u.schiffe === 0;
+        unbekanntZeile.textContent = u.schiffe
+            ? (u.schiffe === 1 ? '1 versenktes Schiff' : u.schiffe + ' versenkte Schiffe') + ' ohne bekannte Ladung'
+                + (u.brt ? ' (' + K.formatZahl(u.brt) + ' BRT)' : '') + ' zählen hier nicht mit.'
+            : '';
+        // Verwendete Staufaktoren, nur für die Ladungen in der Tabelle
+        document.getElementById('ladung-faktoren').textContent = 'Staufaktoren: ' + bilanz.zeilen.map(function (z) {
+            return z.ladung + ' ' + dezimal(z.staufaktor) + (z.eigenerWert ? '' : ' (Stückgut)') + (z.abgeglichen ? '*' : '');
+        }).join(' · ') + ' m³/t. * abgeglichen an versenkten Schiffen.';
     }
 
     // ------------------------------------------------------ Aktive Mods

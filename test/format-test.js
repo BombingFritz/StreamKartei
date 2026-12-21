@@ -431,6 +431,50 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(mg[0].mods[0].name === 'Typ IX' && mg[1].mods[0].link && !mg[1].mods[1].link, 'Mods: DLC-Name, Link nur mit gültiger Nummer');
     pruefe(K.gruppiereMods(null).length === 0, 'Mods null: keine Gruppen');
 
+    // Versenkte Ladung: Schätzung über Laderaum und Staufaktor, gedeckelt (Nutzer, 21.12.2026)
+    const nah = (a, b) => Math.abs(a - b) < 0.5;
+    pruefe(nah(K.ladungTonnen(7000, 'Tee'), 7000 * 2.0 / 2.8), 'Ladung: Tee über Raum');
+    pruefe(nah(K.ladungTonnen(10000, 'Öl'), 14000), 'Ladung: Öl durch Tragfähigkeit des Tankers begrenzt');
+    pruefe(nah(K.ladungTonnen(5000, 'Unbekannte Ware'), 5000 * 2.0 / 1.8), 'Ladung: unbekannte Art als Stückgut');
+    pruefe(K.ladungTonnen(null, 'Tee') === null && K.ladungTonnen(5000, null) === null, 'Ladung: ohne BRT oder Art keine Schätzung');
+    pruefe(nah(K.ladungTonnen(7000, 'Tee', 1941), 7000 * 2.0 / 2.8) && nah(K.ladungTonnen(7000, 'Tee', 1942), 7000 * 2.0 / 2.8 * 0.85),
+        'Ladung: ab 1942 geringerer Beladungsgrad');
+    // Abgleich mit versenkten Schiffen (Jahr, Art, Tonnage, Ladung in Tonnen laut uboat.net)
+    const vergleich = [
+        [1941, 'Lebensmittel', 5351, 8400], [1940, 'Lebensmittel', 5834, 8730], [1940, 'Lebensmittel', 5556, 8720],
+        [1940, 'Lebensmittel', 5911, 7966], [1940, 'Lebensmittel', 5155, 8500], [1939, 'Lebensmittel', 5193, 8870],
+        [1941, 'Öl', 8516, 11700], [1941, 'Öl', 8190, 11200], [1941, 'Öl', 6593, 8935], [1941, 'Öl', 9552, 15000], [1941, 'Öl', 10516, 14500],
+        [1940, 'Werkzeuge', 4624, 8000],
+        [1942, 'Lebensmittel', 2342, 3438], [1942, 'Werkzeuge', 5920, 8539], [1942, 'Werkzeuge', 7291, 6214], [1942, 'Werkzeuge', 2572, 2705],
+        [1943, 'Werkzeuge', 7176, 8000], [1942, 'Lebensmittel', 167, 180], [1942, 'Rohstoffe', 5221, 5758], [1942, 'Rohstoffe', 3391, 5150],
+        [1942, 'Rohstoffe', 5273, 1900]
+    ];
+    const summe = (liste, f) => liste.reduce((a, x) => a + f(x), 0);
+    for (const [name, teil] of [['bis 1941', vergleich.filter(v => v[0] <= 1941)], ['ab 1942', vergleich.filter(v => v[0] >= 1942)], ['alle', vergleich]]) {
+        const geschaetzt = summe(teil, v => K.ladungTonnen(v[2], v[1], v[0])), echt = summe(teil, v => v[3]);
+        pruefe(Math.abs(geschaetzt / echt - 1) <= 0.1, 'Ladung: Summe der Vergleichsschiffe ' + name + ' höchstens 10 % daneben');
+    }
+    const lb = K.ladungsBilanz([
+        { cargoLabel: 'Tee', grt: 7000, damagedOnly: false },
+        { cargoLabel: 'Tee', grt: 3000, damagedOnly: false },
+        { cargoLabel: 'Öl', grt: 10000, damagedOnly: false },
+        { cargoLabel: 'Öl', grt: 9000, damagedOnly: true },
+        { cargoLabel: null, grt: 900, damagedOnly: false },
+        { cargoLabel: 'Holz', grt: null, damagedOnly: false }
+    ]);
+    pruefe(lb.zeilen.map(z => z.ladung).join() === 'Öl,Tee,Holz', 'Ladung: nach Tonnen sortiert, Beschädigte ohne Zählung');
+    pruefe(lb.zeilen[0].tonnen === 14000 && lb.zeilen[1].tonnen === 7100 && lb.zeilen[1].schiffe === 2 && lb.zeilen[2].tonnen === 0, 'Ladung: Summen gerundet');
+    pruefe(lb.unbekannt.schiffe === 1 && lb.unbekannt.brt === 900 && lb.tonnen === 21100, 'Ladung: unbekannte Ladung getrennt, Gesamtsumme');
+    pruefe(K.ladungsBilanz(null).zeilen.length === 0 && K.ladungsBilanz([]).tonnen === 0, 'Ladung: leere Liste');
+
+    // Turmembleme: jede Datei aus TURMEMBLEME in uboat.js liegt vor und ist klein
+    const uboatJs = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'uboat.js'), 'utf8');
+    const embleme = [...uboatJs.matchAll(/bild: '([^']+)'/g)].map(m => m[1]);
+    pruefe(embleme.length > 0 && embleme.every(b => {
+        const datei = path.join(__dirname, '..', 'assets', 'img', 'turm', b);
+        return fs.existsSync(datei) && fs.statSync(datei).size < 60000;
+    }), 'Turmembleme vorhanden und unter 60 KB');
+
     // Ordensbilder: eigene Piktogramme, Zuordnung über den Namen (Nutzer, 21.12.2026)
     const art = n => K.ordenArt(n).art;
     pruefe(art('Eisernes Kreuz 2. Klasse') === 'ek2' && art('Eisernes Kreuz 1. Klasse') === 'ek1', 'Orden: Stufen');

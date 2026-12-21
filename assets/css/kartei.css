@@ -805,6 +805,24 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .fahrt-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fahrt-leer { margin: 0; font-family: var(--schrift-maschine); color: var(--tinte-2); }
 
+/* Turmemblem oben rechts auf der Seekarte (nur Boote mit bereitgestelltem Emblem) */
+.boot-karte .boot-emblem {
+    position: absolute;
+    top: .6rem;
+    right: .8rem;
+    width: 8.5rem;
+    height: auto;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3));
+    pointer-events: none;
+}
+.boot-karte-emblem .boot-kopf, .boot-karte-emblem .boot-zeile { padding-right: 8.5rem; }
+@media (max-width: 40rem) {
+    .boot-karte .boot-emblem { width: 5.5rem; top: .4rem; right: .4rem; }
+    .boot-karte-emblem .boot-kopf { padding-right: 5.5rem; }
+    .boot-karte-emblem .boot-zeile { padding-right: 0; }
+}
+
 /* Erste Zeile: Bootsnummer, Kommandant, Feindfahrt */
 .boot-kopf {
     display: flex;
@@ -950,6 +968,44 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .nur-beschaedigt td { font-weight: 400; }
 
 @media (max-width: 48rem) {
+}
+
+/* Versenkte Ladung (Schätzung) als Beiblatt über der Liste */
+.ladung-blatt {
+    max-width: 38rem;
+    margin: 0 0 1.2rem;
+    padding: .9rem 1.1rem 1rem;
+    color: var(--tinte);
+    background-color: var(--papier);
+    border: 1px solid var(--papier-rand);
+    box-shadow: var(--papier-alter), var(--papier-schatten);
+}
+.ladung-titel { margin: 0 0 .6rem; font-family: var(--schrift); font-weight: 400; font-size: 1.15rem; color: var(--form); }
+.ladung-unter { font-size: .8rem; color: var(--tinte-2); }
+.ladung-rahmen { overflow-x: auto; }
+.tabelle-ladung { width: 100%; border-collapse: collapse; font-size: .88rem; border: 1px solid var(--form-linie); }
+.tabelle-ladung th, .tabelle-ladung td { padding: .3rem .55rem; text-align: left; border: 1px solid var(--form-linie); }
+.tabelle-ladung thead th {
+    font-family: var(--schrift);
+    font-weight: 400;
+    font-size: .76rem;
+    color: var(--form);
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--form);
+}
+.tabelle-ladung tbody th, .tabelle-ladung td { font-family: var(--schrift-maschine); font-weight: 700; color: var(--blau); }
+.tabelle-ladung tbody th { font-weight: 700; }
+.tabelle-ladung .zahl { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabelle-ladung tfoot th, .tabelle-ladung tfoot td { border-top: 2px solid var(--form); font-family: var(--schrift-maschine); color: var(--tinte); }
+.tabelle-ladung tfoot th { font-weight: 400; }
+.ladung-methode { margin: .7rem 0 0; font-size: .82rem; color: var(--tinte-2); }
+.ladung-methode summary { cursor: pointer; color: var(--form); font-family: var(--schrift); }
+.ladung-methode p { margin: .45rem 0 0; line-height: 1.4; }
+@media (max-width: 40rem) {
+    .ladung-blatt { padding: .7rem .7rem .8rem; }
+    .tabelle-ladung { font-size: .8rem; }
+    .tabelle-ladung th, .tabelle-ladung td { padding: .25rem .35rem; }
+    .tabelle-ladung tbody th { overflow-wrap: anywhere; hyphens: auto; }
 }
 
 /* Versenkungen am Handy: jede Zeile als kleiner Karteizettel */
