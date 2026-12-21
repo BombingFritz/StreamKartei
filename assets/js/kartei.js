@@ -1009,7 +1009,8 @@
      *     Benmohr 5.920 → 8.539 t, D'Entrecasteaux 7.291 → 6.214 t
      * Daraus: etwa 2 m³ Laderaum je BRT, höchstens 1,6 t je BRT (Frachter)
      * bzw. 1,4 t je BRT (Tanker). Für Tee, Gummi, Sanitätsgut, Munition und
-     * Holz fehlen Vergleichsschiffe: dort nur übliche Staufaktoren.
+     * Holz fehlen Vergleichsschiffe: dort nur übliche Staufaktoren. Rohstoffe:
+     * Peterton, Baron Ogilvy, Alipore (unten).
      *
      * Beladungsgrad (Hinweis Nutzer, 21.12.2026: zu Beginn des Kriegs fuhren
      * die Schiffe so voll wie möglich, später auch deutlich leichter beladene).
@@ -1034,7 +1035,7 @@
             'Öl': { staufaktor: 1.2, deckel: 1.4, abgeglichen: true },
             'Lebensmittel': { staufaktor: 1.35, abgeglichen: true },
             'Werkzeuge': { staufaktor: 1.8, abgeglichen: true },
-            'Rohstoffe': { staufaktor: 1.4 },
+            'Rohstoffe': { staufaktor: 1.4, abgeglichen: true },
             'Munition': { staufaktor: 1.6 },
             'Gummi': { staufaktor: 2.0 },
             'Wertsachen': { staufaktor: 2.0 },
