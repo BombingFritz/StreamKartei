@@ -431,6 +431,25 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(mg[0].mods[0].name === 'Typ IX' && mg[1].mods[0].link && !mg[1].mods[1].link, 'Mods: DLC-Name, Link nur mit gültiger Nummer');
     pruefe(K.gruppiereMods(null).length === 0, 'Mods null: keine Gruppen');
 
+    // Versenkte Ladung: Schätzung über NRT und Staufaktor, gedeckelt (Nutzer, 21.12.2026)
+    const nah = (a, b) => Math.abs(a - b) < 0.5;
+    pruefe(nah(K.ladungTonnen(7000, 'Tee'), 7000 * 0.6 * 2.832 / 3.0), 'Ladung: Tee über Raum');
+    pruefe(nah(K.ladungTonnen(10000, 'Öl'), 13000), 'Ladung: Öl durch Tragfähigkeit begrenzt');
+    pruefe(nah(K.ladungTonnen(5000, 'Unbekannte Ware'), 5000 * 0.6 * 2.832 / 2.0), 'Ladung: unbekannte Art als Stückgut');
+    pruefe(K.ladungTonnen(null, 'Tee') === null && K.ladungTonnen(5000, null) === null, 'Ladung: ohne BRT oder Art keine Schätzung');
+    const lb = K.ladungsBilanz([
+        { cargoLabel: 'Tee', grt: 7000, damagedOnly: false },
+        { cargoLabel: 'Tee', grt: 3000, damagedOnly: false },
+        { cargoLabel: 'Öl', grt: 10000, damagedOnly: false },
+        { cargoLabel: 'Öl', grt: 9000, damagedOnly: true },
+        { cargoLabel: null, grt: 900, damagedOnly: false },
+        { cargoLabel: 'Holz', grt: null, damagedOnly: false }
+    ]);
+    pruefe(lb.zeilen.map(z => z.ladung).join() === 'Öl,Tee,Holz', 'Ladung: nach Tonnen sortiert, Beschädigte ohne Zählung');
+    pruefe(lb.zeilen[0].tonnen === 13000 && lb.zeilen[1].tonnen === 5700 && lb.zeilen[1].schiffe === 2 && lb.zeilen[2].tonnen === 0, 'Ladung: Summen gerundet');
+    pruefe(lb.unbekannt.schiffe === 1 && lb.unbekannt.brt === 900 && lb.tonnen === 18700, 'Ladung: unbekannte Ladung getrennt, Gesamtsumme');
+    pruefe(K.ladungsBilanz(null).zeilen.length === 0 && K.ladungsBilanz([]).tonnen === 0, 'Ladung: leere Liste');
+
     // Ordensbilder: eigene Piktogramme, Zuordnung über den Namen (Nutzer, 21.12.2026)
     const art = n => K.ordenArt(n).art;
     pruefe(art('Eisernes Kreuz 2. Klasse') === 'ek2' && art('Eisernes Kreuz 1. Klasse') === 'ek1', 'Orden: Stufen');

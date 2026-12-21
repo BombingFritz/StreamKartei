@@ -989,6 +989,83 @@
         });
     }
 
+    // ------------------------------------------- Versenkte Ladung (Schätzung)
+
+    /*
+     * Geschätzte Ladung in Tonnen je Ladungsart (Wunsch Nutzer, 21.12.2026).
+     * BRT ist ein Raummaß des ganzen umbauten Schiffs (1 Registertonne =
+     * 100 Kubikfuß ≈ 2,83 m³), kein Gewicht. Für die Ladung zählt der
+     * Laderaum (NRT, bei Frachtern und Tankern der Zeit etwa 60 % der BRT).
+     * Wie viel Gewicht hineinpasst, hängt vom Staufaktor der Ladung ab
+     * (m³ je Tonne). Schwere Ladung begrenzt die Tragfähigkeit.
+     * Richtwerte, gerundet; keine Angaben aus dem Spiel.
+     */
+    var LADUNG = {
+        m3JeRegistertonne: 2.832,
+        nrtAnteil: 0.6,
+        hoechstensJeBrt: 1.3,
+        runden: 100,
+        // Staufaktor in m³ je Tonne, übliche Richtwerte für verpackte bzw. lose Ladung
+        staufaktor: {
+            'Öl': 1.2,
+            'Munition': 1.1,
+            'Rohstoffe': 1.3,
+            'Werkzeuge': 1.6,
+            'Lebensmittel': 1.6,
+            'Gummi': 2.0,
+            'Wertsachen': 2.0,
+            'Holz': 2.2,
+            'Tee': 3.0,
+            'medizinische Versorgungsgüter': 3.0
+        },
+        // Ohne eigenen Wert: gemischtes Stückgut
+        stueckgut: 2.0
+    };
+
+    function staufaktor(ladung) {
+        return Object.prototype.hasOwnProperty.call(LADUNG.staufaktor, ladung) ? LADUNG.staufaktor[ladung] : LADUNG.stueckgut;
+    }
+
+    /** Geschätzte Ladung eines Schiffs in Tonnen (ungerundet); null ohne BRT oder Ladungsart. */
+    function ladungTonnen(brt, ladung) {
+        if (!brt || brt <= 0 || !ladung) return null;
+        var nachRaum = brt * LADUNG.nrtAnteil * LADUNG.m3JeRegistertonne / staufaktor(ladung);
+        return Math.min(nachRaum, brt * LADUNG.hoechstensJeBrt);
+    }
+
+    function rundeTonnen(t) {
+        return Math.round(t / LADUNG.runden) * LADUNG.runden;
+    }
+
+    /**
+     * Versenkte Ladung je Art: nur versenkte Schiffe (nicht beschädigte).
+     * → { zeilen: [{ladung, schiffe, brt, tonnen, staufaktor, eigenerWert}], unbekannt: {schiffe, brt}, tonnen }
+     * Zeilen nach geschätzten Tonnen absteigend; Tonnen gerundet. Unbekannte
+     * Ladung zählt nicht mit, ebenso Schiffe ohne BRT.
+     */
+    function ladungsBilanz(liste) {
+        var nachArt = {}, unbekannt = { schiffe: 0, brt: 0 }, gesamt = 0;
+        (liste || []).forEach(function (s) {
+            if (s.damagedOnly) return;
+            if (!s.cargoLabel) {
+                unbekannt.schiffe++;
+                unbekannt.brt += s.grt || 0;
+                return;
+            }
+            var z = nachArt[s.cargoLabel] || (nachArt[s.cargoLabel] = { ladung: s.cargoLabel, schiffe: 0, brt: 0, roh: 0 });
+            z.schiffe++;
+            z.brt += s.grt || 0;
+            z.roh += ladungTonnen(s.grt, s.cargoLabel) || 0;
+        });
+        var zeilen = Object.keys(nachArt).map(function (k) {
+            var z = nachArt[k];
+            gesamt += z.roh;
+            return { ladung: z.ladung, schiffe: z.schiffe, brt: z.brt, tonnen: rundeTonnen(z.roh),
+                staufaktor: staufaktor(z.ladung), eigenerWert: Object.prototype.hasOwnProperty.call(LADUNG.staufaktor, z.ladung) };
+        }).sort(function (a, b) { return (b.tonnen - a.tonnen) || a.ladung.localeCompare(b.ladung, 'de'); });
+        return { zeilen: zeilen, unbekannt: unbekannt, tonnen: rundeTonnen(gesamt) };
+    }
+
     function schiffsname(s) {
         return s.name || 'unbekanntes Schiff';
     }
@@ -1425,6 +1502,9 @@
         zeigtStufe: zeigtStufe,
         sortiereGefallene: sortiereGefallene,
         auszeichnungenText: auszeichnungenText,
+        LADUNG: LADUNG,
+        ladungTonnen: ladungTonnen,
+        ladungsBilanz: ladungsBilanz,
         ordenArt: ordenArt,
         ordenFormen: ordenFormen,
         ordenBild: ordenBild,
