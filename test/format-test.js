@@ -439,7 +439,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(K.ladungTonnen(null, 'Tee') === null && K.ladungTonnen(5000, null) === null, 'Ladung: ohne BRT oder Art keine Schätzung');
     pruefe(nah(K.ladungTonnen(7000, 'Tee', 1941), 7000 * 2.0 / 2.8) && nah(K.ladungTonnen(7000, 'Tee', 1942), 7000 * 2.0 / 2.8 * 0.85),
         'Ladung: ab 1942 geringerer Beladungsgrad');
-    // Abgleich mit versenkten Schiffen (Jahr, Art, Tonnage, Ladung in Tonnen laut uboat.net)
+    // Abgleich mit versenkten Schiffen (Jahr, Art, Tonnage, Ladung in Tonnen)
     const vergleich = [
         [1941, 'Lebensmittel', 5351, 8400], [1940, 'Lebensmittel', 5834, 8730], [1940, 'Lebensmittel', 5556, 8720],
         [1940, 'Lebensmittel', 5911, 7966], [1940, 'Lebensmittel', 5155, 8500], [1939, 'Lebensmittel', 5193, 8870],
