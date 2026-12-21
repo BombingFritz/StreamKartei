@@ -437,8 +437,8 @@
             : '';
         // Verwendete Staufaktoren, nur für die Ladungen in der Tabelle
         document.getElementById('ladung-faktoren').textContent = 'Staufaktoren: ' + bilanz.zeilen.map(function (z) {
-            return z.ladung + ' ' + dezimal(z.staufaktor) + (z.eigenerWert ? '' : ' (Stückgut)');
-        }).join(' · ') + ' m³/t.';
+            return z.ladung + ' ' + dezimal(z.staufaktor) + (z.eigenerWert ? '' : ' (Stückgut)') + (z.abgeglichen ? '*' : '');
+        }).join(' · ') + ' m³/t. * abgeglichen an versenkten Schiffen.';
     }
 
     // ------------------------------------------------------ Aktive Mods

@@ -431,12 +431,21 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(mg[0].mods[0].name === 'Typ IX' && mg[1].mods[0].link && !mg[1].mods[1].link, 'Mods: DLC-Name, Link nur mit gültiger Nummer');
     pruefe(K.gruppiereMods(null).length === 0, 'Mods null: keine Gruppen');
 
-    // Versenkte Ladung: Schätzung über NRT und Staufaktor, gedeckelt (Nutzer, 21.12.2026)
+    // Versenkte Ladung: Schätzung über Laderaum und Staufaktor, gedeckelt (Nutzer, 21.12.2026)
     const nah = (a, b) => Math.abs(a - b) < 0.5;
-    pruefe(nah(K.ladungTonnen(7000, 'Tee'), 7000 * 0.6 * 2.832 / 3.0), 'Ladung: Tee über Raum');
-    pruefe(nah(K.ladungTonnen(10000, 'Öl'), 13000), 'Ladung: Öl durch Tragfähigkeit begrenzt');
-    pruefe(nah(K.ladungTonnen(5000, 'Unbekannte Ware'), 5000 * 0.6 * 2.832 / 2.0), 'Ladung: unbekannte Art als Stückgut');
+    pruefe(nah(K.ladungTonnen(7000, 'Tee'), 7000 * 2.0 / 2.8), 'Ladung: Tee über Raum');
+    pruefe(nah(K.ladungTonnen(10000, 'Öl'), 14000), 'Ladung: Öl durch Tragfähigkeit des Tankers begrenzt');
+    pruefe(nah(K.ladungTonnen(5000, 'Unbekannte Ware'), 5000 * 2.0 / 1.8), 'Ladung: unbekannte Art als Stückgut');
     pruefe(K.ladungTonnen(null, 'Tee') === null && K.ladungTonnen(5000, null) === null, 'Ladung: ohne BRT oder Art keine Schätzung');
+    // Abgleich mit versenkten Schiffen (Tonnage und Ladung laut uboat.net): je höchstens 35 % daneben, im Mittel höchstens 10 %
+    const vergleich = [
+        ['Lebensmittel', 5351, 8400], ['Lebensmittel', 5834, 8730], ['Lebensmittel', 5556, 8720], ['Lebensmittel', 5911, 7966],
+        ['Lebensmittel', 2342, 3438], ['Lebensmittel', 5155, 8500], ['Lebensmittel', 5193, 8870],
+        ['Öl', 8516, 11700], ['Öl', 8190, 11200], ['Öl', 6593, 8935], ['Öl', 9552, 15000],
+        ['Werkzeuge', 7176, 8000], ['Werkzeuge', 2572, 2705], ['Werkzeuge', 5920, 8539], ['Werkzeuge', 7291, 6214]
+    ].map(([art, brt, t]) => K.ladungTonnen(brt, art) / t - 1);
+    pruefe(vergleich.every(d => Math.abs(d) <= 0.35), 'Ladung: jedes Vergleichsschiff höchstens 35 % daneben');
+    pruefe(Math.abs(vergleich.reduce((a, d) => a + d, 0) / vergleich.length) <= 0.1, 'Ladung: im Mittel höchstens 10 % daneben');
     const lb = K.ladungsBilanz([
         { cargoLabel: 'Tee', grt: 7000, damagedOnly: false },
         { cargoLabel: 'Tee', grt: 3000, damagedOnly: false },
@@ -446,8 +455,8 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
         { cargoLabel: 'Holz', grt: null, damagedOnly: false }
     ]);
     pruefe(lb.zeilen.map(z => z.ladung).join() === 'Öl,Tee,Holz', 'Ladung: nach Tonnen sortiert, Beschädigte ohne Zählung');
-    pruefe(lb.zeilen[0].tonnen === 13000 && lb.zeilen[1].tonnen === 5700 && lb.zeilen[1].schiffe === 2 && lb.zeilen[2].tonnen === 0, 'Ladung: Summen gerundet');
-    pruefe(lb.unbekannt.schiffe === 1 && lb.unbekannt.brt === 900 && lb.tonnen === 18700, 'Ladung: unbekannte Ladung getrennt, Gesamtsumme');
+    pruefe(lb.zeilen[0].tonnen === 14000 && lb.zeilen[1].tonnen === 7100 && lb.zeilen[1].schiffe === 2 && lb.zeilen[2].tonnen === 0, 'Ladung: Summen gerundet');
+    pruefe(lb.unbekannt.schiffe === 1 && lb.unbekannt.brt === 900 && lb.tonnen === 21100, 'Ladung: unbekannte Ladung getrennt, Gesamtsumme');
     pruefe(K.ladungsBilanz(null).zeilen.length === 0 && K.ladungsBilanz([]).tonnen === 0, 'Ladung: leere Liste');
 
     // Ordensbilder: eigene Piktogramme, Zuordnung über den Namen (Nutzer, 21.12.2026)

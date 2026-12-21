@@ -994,43 +994,54 @@
     /*
      * Geschätzte Ladung in Tonnen je Ladungsart (Wunsch Nutzer, 21.12.2026).
      * BRT ist ein Raummaß des ganzen umbauten Schiffs (1 Registertonne =
-     * 100 Kubikfuß ≈ 2,83 m³), kein Gewicht. Für die Ladung zählt der
-     * Laderaum (NRT, bei Frachtern und Tankern der Zeit etwa 60 % der BRT).
-     * Wie viel Gewicht hineinpasst, hängt vom Staufaktor der Ladung ab
-     * (m³ je Tonne). Schwere Ladung begrenzt die Tragfähigkeit.
-     * Richtwerte, gerundet; keine Angaben aus dem Spiel.
+     * 100 Kubikfuß ≈ 2,83 m³), kein Gewicht. Die Laderäume fassen nur einen
+     * Teil davon; wie viel Gewicht hineinpasst, hängt vom Staufaktor der
+     * Ladung ab (m³ je Tonne). Schwere Ladung begrenzt die Tragfähigkeit.
+     *
+     * Abgeglichen (21.12.2026) an versenkten Schiffen mit Tonnage und
+     * Ladung in Tonnen laut uboat.net:
+     *   Weizen/Zucker: Athenic 5.351 → 8.400 t, Balmoralwood 5.834 → 8.730 t,
+     *     Sedgepool 5.556 → 8.720 t, Empire Conveyor 5.911 → 7.966 t,
+     *     Tennessee 2.342 → 3.438 t, Neptunian 5.155 → 8.500 t, Kafiristan 5.193 → 8.870 t
+     *   Heizöl (Tanker): Duffield 8.516 → 11.700 t, Capulet 8.190 → 11.200 t,
+     *     Ferm 6.593 → 8.935 t, W.C. Teagle 9.552 → 15.000 t
+     *   Stückgut: Wade Hampton 7.176 → 8.000 t, Tillie Lykes 2.572 → 2.705 t,
+     *     Benmohr 5.920 → 8.539 t, D'Entrecasteaux 7.291 → 6.214 t
+     * Daraus: etwa 2 m³ Laderaum je BRT, höchstens 1,6 t je BRT (Frachter)
+     * bzw. 1,4 t je BRT (Tanker). Für Tee, Gummi, Sanitätsgut, Munition und
+     * Holz fehlen Vergleichsschiffe: dort nur übliche Staufaktoren.
      */
     var LADUNG = {
-        m3JeRegistertonne: 2.832,
-        nrtAnteil: 0.6,
-        hoechstensJeBrt: 1.3,
+        laderaumM3JeBrt: 2.0,
+        hoechstensJeBrt: 1.6,
         runden: 100,
-        // Staufaktor in m³ je Tonne, übliche Richtwerte für verpackte bzw. lose Ladung
-        staufaktor: {
-            'Öl': 1.2,
-            'Munition': 1.1,
-            'Rohstoffe': 1.3,
-            'Werkzeuge': 1.6,
-            'Lebensmittel': 1.6,
-            'Gummi': 2.0,
-            'Wertsachen': 2.0,
-            'Holz': 2.2,
-            'Tee': 3.0,
-            'medizinische Versorgungsgüter': 3.0
+        // Staufaktor in m³ je Tonne; deckel: eigene Höchstgrenze in t je BRT
+        arten: {
+            'Öl': { staufaktor: 1.2, deckel: 1.4, abgeglichen: true },
+            'Lebensmittel': { staufaktor: 1.35, abgeglichen: true },
+            'Werkzeuge': { staufaktor: 1.8, abgeglichen: true },
+            'Rohstoffe': { staufaktor: 1.4 },
+            'Munition': { staufaktor: 1.6 },
+            'Gummi': { staufaktor: 2.0 },
+            'Wertsachen': { staufaktor: 2.0 },
+            'Holz': { staufaktor: 2.5 },
+            'Tee': { staufaktor: 2.8 },
+            'medizinische Versorgungsgüter': { staufaktor: 3.0 }
         },
         // Ohne eigenen Wert: gemischtes Stückgut
-        stueckgut: 2.0
+        stueckgut: { staufaktor: 1.8, abgeglichen: true }
     };
 
-    function staufaktor(ladung) {
-        return Object.prototype.hasOwnProperty.call(LADUNG.staufaktor, ladung) ? LADUNG.staufaktor[ladung] : LADUNG.stueckgut;
+    function ladungsArt(ladung) {
+        return Object.prototype.hasOwnProperty.call(LADUNG.arten, ladung) ? LADUNG.arten[ladung] : LADUNG.stueckgut;
     }
 
     /** Geschätzte Ladung eines Schiffs in Tonnen (ungerundet); null ohne BRT oder Ladungsart. */
     function ladungTonnen(brt, ladung) {
         if (!brt || brt <= 0 || !ladung) return null;
-        var nachRaum = brt * LADUNG.nrtAnteil * LADUNG.m3JeRegistertonne / staufaktor(ladung);
-        return Math.min(nachRaum, brt * LADUNG.hoechstensJeBrt);
+        var art = ladungsArt(ladung);
+        var nachRaum = brt * LADUNG.laderaumM3JeBrt / art.staufaktor;
+        return Math.min(nachRaum, brt * (art.deckel || LADUNG.hoechstensJeBrt));
     }
 
     function rundeTonnen(t) {
@@ -1060,8 +1071,9 @@
         var zeilen = Object.keys(nachArt).map(function (k) {
             var z = nachArt[k];
             gesamt += z.roh;
+            var art = ladungsArt(z.ladung);
             return { ladung: z.ladung, schiffe: z.schiffe, brt: z.brt, tonnen: rundeTonnen(z.roh),
-                staufaktor: staufaktor(z.ladung), eigenerWert: Object.prototype.hasOwnProperty.call(LADUNG.staufaktor, z.ladung) };
+                staufaktor: art.staufaktor, eigenerWert: art !== LADUNG.stueckgut, abgeglichen: art.abgeglichen === true };
         }).sort(function (a, b) { return (b.tonnen - a.tonnen) || a.ladung.localeCompare(b.ladung, 'de'); });
         return { zeilen: zeilen, unbekannt: unbekannt, tonnen: rundeTonnen(gesamt) };
     }
