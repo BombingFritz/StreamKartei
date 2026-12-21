@@ -437,15 +437,23 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(nah(K.ladungTonnen(10000, 'Öl'), 14000), 'Ladung: Öl durch Tragfähigkeit des Tankers begrenzt');
     pruefe(nah(K.ladungTonnen(5000, 'Unbekannte Ware'), 5000 * 2.0 / 1.8), 'Ladung: unbekannte Art als Stückgut');
     pruefe(K.ladungTonnen(null, 'Tee') === null && K.ladungTonnen(5000, null) === null, 'Ladung: ohne BRT oder Art keine Schätzung');
-    // Abgleich mit versenkten Schiffen (Tonnage und Ladung laut uboat.net): je höchstens 35 % daneben, im Mittel höchstens 10 %
+    pruefe(nah(K.ladungTonnen(7000, 'Tee', 1941), 7000 * 2.0 / 2.8) && nah(K.ladungTonnen(7000, 'Tee', 1942), 7000 * 2.0 / 2.8 * 0.85),
+        'Ladung: ab 1942 geringerer Beladungsgrad');
+    // Abgleich mit versenkten Schiffen (Jahr, Art, Tonnage, Ladung in Tonnen laut uboat.net)
     const vergleich = [
-        ['Lebensmittel', 5351, 8400], ['Lebensmittel', 5834, 8730], ['Lebensmittel', 5556, 8720], ['Lebensmittel', 5911, 7966],
-        ['Lebensmittel', 2342, 3438], ['Lebensmittel', 5155, 8500], ['Lebensmittel', 5193, 8870],
-        ['Öl', 8516, 11700], ['Öl', 8190, 11200], ['Öl', 6593, 8935], ['Öl', 9552, 15000],
-        ['Werkzeuge', 7176, 8000], ['Werkzeuge', 2572, 2705], ['Werkzeuge', 5920, 8539], ['Werkzeuge', 7291, 6214]
-    ].map(([art, brt, t]) => K.ladungTonnen(brt, art) / t - 1);
-    pruefe(vergleich.every(d => Math.abs(d) <= 0.35), 'Ladung: jedes Vergleichsschiff höchstens 35 % daneben');
-    pruefe(Math.abs(vergleich.reduce((a, d) => a + d, 0) / vergleich.length) <= 0.1, 'Ladung: im Mittel höchstens 10 % daneben');
+        [1941, 'Lebensmittel', 5351, 8400], [1940, 'Lebensmittel', 5834, 8730], [1940, 'Lebensmittel', 5556, 8720],
+        [1940, 'Lebensmittel', 5911, 7966], [1940, 'Lebensmittel', 5155, 8500], [1939, 'Lebensmittel', 5193, 8870],
+        [1941, 'Öl', 8516, 11700], [1941, 'Öl', 8190, 11200], [1941, 'Öl', 6593, 8935], [1941, 'Öl', 9552, 15000], [1941, 'Öl', 10516, 14500],
+        [1940, 'Werkzeuge', 4624, 8000],
+        [1942, 'Lebensmittel', 2342, 3438], [1942, 'Werkzeuge', 5920, 8539], [1942, 'Werkzeuge', 7291, 6214], [1942, 'Werkzeuge', 2572, 2705],
+        [1943, 'Werkzeuge', 7176, 8000], [1942, 'Lebensmittel', 167, 180], [1942, 'Rohstoffe', 5221, 5758], [1942, 'Rohstoffe', 3391, 5150],
+        [1942, 'Rohstoffe', 5273, 1900]
+    ];
+    const summe = (liste, f) => liste.reduce((a, x) => a + f(x), 0);
+    for (const [name, teil] of [['bis 1941', vergleich.filter(v => v[0] <= 1941)], ['ab 1942', vergleich.filter(v => v[0] >= 1942)], ['alle', vergleich]]) {
+        const geschaetzt = summe(teil, v => K.ladungTonnen(v[2], v[1], v[0])), echt = summe(teil, v => v[3]);
+        pruefe(Math.abs(geschaetzt / echt - 1) <= 0.1, 'Ladung: Summe der Vergleichsschiffe ' + name + ' höchstens 10 % daneben');
+    }
     const lb = K.ladungsBilanz([
         { cargoLabel: 'Tee', grt: 7000, damagedOnly: false },
         { cargoLabel: 'Tee', grt: 3000, damagedOnly: false },

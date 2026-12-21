@@ -1010,10 +1010,24 @@
      * Daraus: etwa 2 m³ Laderaum je BRT, höchstens 1,6 t je BRT (Frachter)
      * bzw. 1,4 t je BRT (Tanker). Für Tee, Gummi, Sanitätsgut, Munition und
      * Holz fehlen Vergleichsschiffe: dort nur übliche Staufaktoren.
+     *
+     * Beladungsgrad (Hinweis Nutzer, 21.12.2026: zu Beginn des Kriegs fuhren
+     * die Schiffe so voll wie möglich, später auch deutlich leichter beladene).
+     * Weitere Beispiele vom Nutzer (uboat.net): Arthur F. Corwin 1941
+     * 10.516 → 14.500 t Benzin, Brandanger 1940 4.624 → 8.000 t Stückgut,
+     * Helen Forsey 1942 167 → 180 t Melasse und Rum, Peterton 1942 5.221 →
+     * 5.758 t Kohle, Baron Ogilvy 1942 3.391 → 5.150 t Eisenerz, Alipore
+     * 1942 5.273 → 1.900 t Chromerz und Olivenöl.
+     * Bis 1941 (12 Schiffe) trifft die volle Beladung (Median −3 %); ab 1942
+     * (9 Schiffe) trug ein Schiff im Mittel etwa 87 % der Schätzung, mit
+     * großer Streuung (Teilladungen). Daher ab 1942: 85 %.
      */
     var LADUNG = {
         laderaumM3JeBrt: 2.0,
         hoechstensJeBrt: 1.6,
+        // Beladungsgrad nach Jahr der Versenkung; ohne Datum volle Beladung
+        teilbeladenAb: 1942,
+        beladungSpaeter: 0.85,
         runden: 100,
         // Staufaktor in m³ je Tonne; deckel: eigene Höchstgrenze in t je BRT
         arten: {
@@ -1036,12 +1050,17 @@
         return Object.prototype.hasOwnProperty.call(LADUNG.arten, ladung) ? LADUNG.arten[ladung] : LADUNG.stueckgut;
     }
 
+    /** Beladungsgrad im Jahr der Versenkung (1 = voll). */
+    function beladungsgrad(jahr) {
+        return jahr && jahr >= LADUNG.teilbeladenAb ? LADUNG.beladungSpaeter : 1;
+    }
+
     /** Geschätzte Ladung eines Schiffs in Tonnen (ungerundet); null ohne BRT oder Ladungsart. */
-    function ladungTonnen(brt, ladung) {
+    function ladungTonnen(brt, ladung, jahr) {
         if (!brt || brt <= 0 || !ladung) return null;
         var art = ladungsArt(ladung);
         var nachRaum = brt * LADUNG.laderaumM3JeBrt / art.staufaktor;
-        return Math.min(nachRaum, brt * (art.deckel || LADUNG.hoechstensJeBrt));
+        return Math.min(nachRaum, brt * (art.deckel || LADUNG.hoechstensJeBrt)) * beladungsgrad(jahr);
     }
 
     function rundeTonnen(t) {
@@ -1066,7 +1085,7 @@
             var z = nachArt[s.cargoLabel] || (nachArt[s.cargoLabel] = { ladung: s.cargoLabel, schiffe: 0, brt: 0, roh: 0 });
             z.schiffe++;
             z.brt += s.grt || 0;
-            z.roh += ladungTonnen(s.grt, s.cargoLabel) || 0;
+            z.roh += ladungTonnen(s.grt, s.cargoLabel, s.date ? s.date.jahr : null) || 0;
         });
         var zeilen = Object.keys(nachArt).map(function (k) {
             var z = nachArt[k];
