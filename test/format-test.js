@@ -467,6 +467,14 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(lb.unbekannt.schiffe === 1 && lb.unbekannt.brt === 900 && lb.tonnen === 21100, 'Ladung: unbekannte Ladung getrennt, Gesamtsumme');
     pruefe(K.ladungsBilanz(null).zeilen.length === 0 && K.ladungsBilanz([]).tonnen === 0, 'Ladung: leere Liste');
 
+    // Turmembleme: jede Datei aus TURMEMBLEME in uboat.js liegt vor und ist klein
+    const uboatJs = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'uboat.js'), 'utf8');
+    const embleme = [...uboatJs.matchAll(/bild: '([^']+)'/g)].map(m => m[1]);
+    pruefe(embleme.length > 0 && embleme.every(b => {
+        const datei = path.join(__dirname, '..', 'assets', 'img', 'turm', b);
+        return fs.existsSync(datei) && fs.statSync(datei).size < 60000;
+    }), 'Turmembleme vorhanden und unter 60 KB');
+
     // Ordensbilder: eigene Piktogramme, Zuordnung über den Namen (Nutzer, 21.12.2026)
     const art = n => K.ordenArt(n).art;
     pruefe(art('Eisernes Kreuz 2. Klasse') === 'ek2' && art('Eisernes Kreuz 1. Klasse') === 'ek1', 'Orden: Stufen');

@@ -6,7 +6,7 @@
 
 - **Startseite** (`/`): Auswahl des Spiels, je Spiel „Spielstand vom …“.
 - **UBOAT** (`/uboat/`):
-  - oben das Boot als Seekarte: Bootsnummer, Kommandant (als „KptLn.“, das Spiel kennt keine Dienstgrade), Nummer der laufenden bzw. letzten Feindfahrt, Typ, Stärke der Besatzung und Kennzahlen; daneben die Bilanz dieser Feindfahrt (versenkte Schiffe, Tonnage, letzte Versenkung, berechnet aus den Versenkungen),
+  - oben das Boot als Seekarte mit dem Turmemblem des Bootes (derzeit nur U-68): Bootsnummer, Kommandant (als „KptLn.“, das Spiel kennt keine Dienstgrade), Nummer der laufenden bzw. letzten Feindfahrt, Typ, Stärke der Besatzung und Kennzahlen; daneben die Bilanz dieser Feindfahrt (versenkte Schiffe, Tonnage, letzte Versenkung, berechnet aus den Versenkungen),
   - „Leistungen unter Kommandant …“ (die Karriere: Kommandoübernahme, Treffer, Tiefe, Stunden auf See …),
   - die ganze Besatzung in den Gruppen Kommandant, Offiziere, Matrosen; die Gruppen sind beim Laden zugeklappt. In jeder Gruppe steht die Reserve am Ende. Filter nach Aufenthalt und Suche nach Namen; je Person die Zahl der eigenen Feindfahrten (gut sichtbar unter dem Namen), Orden (mit kleinem Piktogramm in Tintenfarbe, im Umriss an den echten Orden angelehnt: Kreuz am Band, Steckkreuz, Strahlenstern, Kranz mit Boot, Halskreuz mit Eichenlaub/Schwertern/Brillanten, Spange, Helm über Schwertern; ohne Hakenkreuz, Adler und Hoheitszeichen, die Stellen bleiben leer) und eine aufklappbare Akte mit Lebenslauf und Leistungen (nach Art gruppiert),
   - darunter die Liste der Versenkungen (am Handy als Karten), darüber die geschätzte versenkte Ladung je Art in Tonnen (nicht die BRT: etwa 2 m³ Laderaum je BRT geteilt durch einen Staufaktor je Ladungsart, höchstens 1,6 t je BRT, bei Öl 1,4 t, ab 1942 85 % davon wegen leichter beladener Schiffe; abgeglichen an 21 versenkten Schiffen mit bekannter Ladung laut uboat.net, Test in `format-test.js`; die Methode steht aufklappbar auf der Seite, die Werte in `LADUNG` in `kartei.js`),
@@ -60,6 +60,7 @@ Weitere Hinweise auf der Seite:
 | `rimworld/index.html`, `rimworld/kolonie/index.html` | RimWorld: Personalakten und Unterseite Statistik der Kolonie |
 | `assets/css/kartei.css` | Gestaltung im Stil der Marine der 1940er: Unterlage aus Aktenkarton, Akten, Soldbuch-Formular, Seekarte, Stempel; nur CSS, ohne Bilder und ohne Hoheitszeichen; einzige Zeichnungen sind die eigenen Ordens-Piktogramme als SVG aus `kartei.js` (hell und dunkel nach Systemeinstellung, Handy und PC) |
 | `assets/img/vorschau.jpg` | Vorschaubild für Links (1200 × 630): Aktenordner mit dem Logo von BombingFritz (Logo vom Nutzer bereitgestellt) |
+| `assets/img/turm/u-68.webp` | Turmemblem von U-68 (vom Nutzer generiert und frei verwendbar, 21.12.2026; freigestellt, 360 × 291). Erscheint oben rechts auf der Seekarte, nur wenn das Boot in den Daten so heißt (`TURMEMBLEME` in `uboat.js`) |
 | `assets/img/favicon.svg` | Seitensymbol: Karteikasten in den Farben der Seite (eigene Zeichnung, ohne Hoheitszeichen) |
 | `assets/fonts/` | Frakturschrift UnifrakturMaguntia für Vordrucke und Titel (SIL Open Font License 1.1, Lizenz daneben); liegt hier, damit kein fremder Server abgerufen wird |
 | `assets/js/kartei.js` | Gemeinsame Hilfen: Laden mit Beispiel-Rückfall, Aufbereiten, Datum, Sortierung; läuft auch in Node für die Tests |

@@ -213,6 +213,25 @@
      * Stärke der Besatzung, dann die Kennzahlen. Gedenktafeln (plaques) zeigt
      * die Seite nicht (Wunsch des Nutzers, 22.11.2026).
      */
+    /**
+     * Turmembleme je Boot (Bootsname aus den Daten → Bild). Nur für Boote,
+     * deren Emblem der Nutzer bereitgestellt hat; eine neue Kampagne mit
+     * anderem Boot zeigt keins. U-68: vom Nutzer generiert und frei
+     * verwendbar (21.12.2026).
+     */
+    var TURMEMBLEME = {
+        'U-68': { bild: 'u-68.webp', breite: 360, hoehe: 291,
+            alt: 'Turmemblem von U-68: schwarzer, lachender Fisch mit Hörnern und einer Spargelstange als Nase' }
+    };
+
+    function turmEmblem(name) {
+        var e = name && Object.prototype.hasOwnProperty.call(TURMEMBLEME, name) ? TURMEMBLEME[name] : null;
+        if (!e) return null;
+        var img = el('img', { className: 'boot-emblem', alt: e.alt, width: e.breite, height: e.hoehe, decoding: 'async' });
+        img.src = new URL('assets/img/turm/' + e.bild, wurzel).href;
+        return img;
+    }
+
     function zeigeBoot(daten) {
         var b = daten.boat;
         var feindfahrt = daten.career ? daten.career.currentPatrol : null;
@@ -235,6 +254,13 @@
                 ' ', el('span', { className: 'boot-feindfahrt-wort', text: 'Feindfahrt' })));
         }
         bootKarte.appendChild(kopf);
+        var emblem = b ? turmEmblem(b.name) : null;
+        if (emblem) {
+            bootKarte.classList.add('boot-karte-emblem');
+            bootKarte.insertBefore(emblem, kopf);
+        } else {
+            bootKarte.classList.remove('boot-karte-emblem');
+        }
 
         var zeile = el('div', { className: 'boot-zeile' });
         var teile = [];

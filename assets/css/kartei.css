@@ -805,6 +805,24 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 .fahrt-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fahrt-leer { margin: 0; font-family: var(--schrift-maschine); color: var(--tinte-2); }
 
+/* Turmemblem oben rechts auf der Seekarte (nur Boote mit bereitgestelltem Emblem) */
+.boot-karte .boot-emblem {
+    position: absolute;
+    top: .6rem;
+    right: .8rem;
+    width: 8.5rem;
+    height: auto;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3));
+    pointer-events: none;
+}
+.boot-karte-emblem .boot-kopf, .boot-karte-emblem .boot-zeile { padding-right: 8.5rem; }
+@media (max-width: 40rem) {
+    .boot-karte .boot-emblem { width: 5.5rem; top: .4rem; right: .4rem; }
+    .boot-karte-emblem .boot-kopf { padding-right: 5.5rem; }
+    .boot-karte-emblem .boot-zeile { padding-right: 0; }
+}
+
 /* Erste Zeile: Bootsnummer, Kommandant, Feindfahrt */
 .boot-kopf {
     display: flex;
