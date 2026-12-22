@@ -1,5 +1,5 @@
 /*
- * RimWorld-Unterseite: Statistik der Kolonie aus rimworld/colony.json, Bindungen der Tiere
+ * RimWorld-Unterseite: Reichtum & Tierzucht aus rimworld/colony.json, Bindungen der Tiere
  * über rimworld/pawns.json. Vorräte und Tiere stehen seit dem 22.12.2026 mit hier (Wunsch des Nutzers).
  */
 (function () {
@@ -52,6 +52,36 @@
         document.getElementById('sprung-wohlstand').hidden = false;
     }
 
+    // Beim Laden offen (Nutzer, 22.12.2026); die übrigen Sorten klappt ein Klick auf.
+    var OFFENE_SORTEN = ['food', 'meals', 'medicine'];
+
+    /** Ein Einzelposten: Name, Stückzahl (bei Pemmikan mit Portionen), Wert. */
+    function posten(p, mahlzeit) {
+        var je = mahlzeit ? K.stueckJePortion(p) : 1;
+        var portionen = Math.floor(p.count / je);
+        return el('li', null,
+            el('span', { className: 'vorrat-posten-name', text: p.label }),
+            el('span', { className: 'vorrat-anzahl', text: K.formatZahl(p.count) + ' Stück' +
+                (je > 1 ? ' = ' + K.formatZahl(portionen) + (portionen === 1 ? ' Portion' : ' Portionen') + ' zu je ' + je : '') }),
+            el('span', { className: 'vorrat-posten-wert', text: p.value !== null ? K.formatZahl(Math.round(p.value)) + ' Silber' : '' }));
+    }
+
+    /** Wie lange das Essen reicht: nur Mahlzeiten und mit roher Nahrung; ohne Einzelposten nur insgesamt. */
+    function zeigeNahrung(ziel, v, kolonisten) {
+        function dauer(naehrwert) {
+            var tage = K.nahrungTage(naehrwert, kolonisten);
+            return 'Nährwert ' + K.formatZahl(Math.round(naehrwert)) + (tage === null ? '' : ', etwa ' + K.formatZahl(tage) + (tage === 1 ? ' Tag' : ' Tage'));
+        }
+        var n = K.vorratNaehrwert(v);
+        if (!n && v.nutrition === null) return;
+        var zeilen = n ? [['Mahlzeiten', n.mahlzeiten], ['Mahlzeiten und rohe Nahrung', n.gesamt]] : [['Mahlzeiten und rohe Nahrung', v.nutrition]];
+        ziel.appendChild(el('div', { className: 'vorrat-nahrung' },
+            el('p', { text: 'So lange reicht das Essen' + (kolonisten ? ' für ' + kolonisten + ' Kolonisten' : '') + ':' }),
+            el.apply(null, ['dl', null].concat(zeilen.map(function (z) {
+                return el('div', null, el('dt', { text: z[0] }), el('dd', { text: dauer(z[1]) }));
+            })))));
+    }
+
     /** Gesamtwert groß, Nahrung in Tagen, darunter je Sorte Stückzahl, Wert und Anteil am Wert als Balken. */
     function zeigeVorraete(v, kolonisten) {
         var ziel = document.getElementById('vorraete-inhalt');
@@ -62,11 +92,7 @@
         ziel.appendChild(el('p', { className: 'wohlstand-gesamt' },
             el('span', { className: 'kennzahl-wert', text: K.formatZahl(Math.round(summe)) }),
             el('span', { className: 'kennzahl-zusatz', text: ' Silber Wert im Lager' })));
-        var tage = K.nahrungTage(v.nutrition, kolonisten);
-        if (v.nutrition !== null) {
-            ziel.appendChild(el('p', { className: 'vorrat-nahrung', text: 'Nährwert ' + K.formatZahl(Math.round(v.nutrition)) +
-                (tage !== null ? ': reicht für ' + kolonisten + ' Kolonisten' + ' etwa ' + K.formatZahl(tage) + (tage === 1 ? ' Tag.' : ' Tage.') : '.') }));
-        }
+        zeigeNahrung(ziel, v, kolonisten);
         if (!v.groups.length) {
             ziel.appendChild(el('p', { className: 'vorrat-leer', text: 'Das Lager ist leer.' }));
             return;
@@ -76,11 +102,22 @@
             var anteil = summe > 0 && g.value !== null ? Math.max(0, Math.min(100, g.value / summe * 100)) : 0;
             var fuellung = el('span', { className: 'wohlstand-fuellung' });
             fuellung.style.width = anteil.toFixed(1) + '%';
-            liste.appendChild(el('li', { className: 'vorrat-' + g.key },
+            var portionen = g.key === 'meals' ? K.vorratPortionen(g) : null;
+            var zeile = [
                 el('span', { className: 'wohlstand-name', text: g.label }),
-                el('span', { className: 'vorrat-anzahl', text: g.key === 'silver' ? '' : K.formatZahl(g.count) + ' Stück' }),
+                el('span', { className: 'vorrat-anzahl', text: g.key === 'silver' ? '' : portionen !== null
+                    ? K.formatZahl(portionen) + (portionen === 1 ? ' Portion' : ' Portionen') : K.formatZahl(g.count) + ' Stück' }),
                 el('span', { className: 'wohlstand-balken', 'aria-hidden': 'true' }, fuellung),
-                el('span', { className: 'wohlstand-wert', text: g.value !== null ? K.formatZahl(Math.round(g.value)) + ' Silber' : '' })));
+                el('span', { className: 'wohlstand-wert', text: g.value !== null ? K.formatZahl(Math.round(g.value)) + ' Silber' : '' })];
+            if (!g.items.length || g.key === 'silver') {
+                liste.appendChild(el('li', { className: 'vorrat-' + g.key }, el.apply(null, ['div', { className: 'vorrat-zeile' }].concat(zeile)),
+                    g.key === 'meals' ? el('p', { className: 'vorrat-hinweis', text: 'Pemmikan zählt hier noch stückweise; ein Kolonist isst davon 16 Stück auf einmal.' }) : null));
+                return;
+            }
+            liste.appendChild(el('li', { className: 'vorrat-' + g.key },
+                el('details', { open: OFFENE_SORTEN.indexOf(g.key) >= 0 },
+                    el.apply(null, ['summary', { className: 'vorrat-zeile' }].concat(zeile)),
+                    el.apply(null, ['ul', { className: 'vorrat-posten' }].concat(g.items.map(function (p) { return posten(p, g.key === 'meals'); }))))));
         });
         ziel.appendChild(liste);
     }
@@ -213,7 +250,7 @@
 
     function lade() {
         hinweise.textContent = '';
-        hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Statistik der Kolonie …' }));
+        hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade Reichtum und Tierzucht …' }));
         // pawns.json ist freiwillig: fehlt sie, entfallen nur die Bindungen der Tiere.
         var akten = K.ladeDaten('rimworld/pawns.json', wurzel).catch(function () { return null; });
         Promise.all([K.ladeDaten('rimworld/colony.json', wurzel), akten]).then(zeige, function (fehler) {

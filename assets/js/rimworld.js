@@ -41,7 +41,7 @@
      * Kolonie oben als Karte, wie die Bootskarte bei UBOAT (Nutzer, 2.12.2026):
      * Name, Fraktion und Tag seit der Landung, darunter Erzähler,
      * Schwierigkeit und Biom, dann die Bewohner. Wohlstand und Mods stehen
-     * auf der Unterseite „Statistik der Kolonie“.
+     * auf der Unterseite „Reichtum & Tierzucht“.
      */
     function zeigeKolonie(k) {
         var abschnitt = document.getElementById('kolonie');
@@ -85,12 +85,12 @@
             dazu('Karma der Kolonie', k.colonyKarma.value !== null ? K.formatZahl(k.colonyKarma.value) : k.colonyKarma.label,
                 k.colonyKarma.value !== null ? k.colonyKarma.label : null);
         }
-        // Silbergesamtwert auch hier; ein Klick führt zur Statistik der Kolonie
+        // Silbergesamtwert auch hier; ein Klick führt zu Reichtum & Tierzucht
         // mit den Anteilen (Nutzer, 2.12.2026).
         if (k.wealth && k.wealth.total !== null) {
             zahlen.appendChild(el('div', { className: 'kennzahl kennzahl-link' },
                 el('dt', null, 'Wohlstand ', el('span', { className: 'kennzahl-pfeil', 'aria-hidden': 'true', text: '→' })),
-                el('dd', null, el('a', { href: K.mitModus('kolonie/') + '#wohlstand', title: 'Zur Statistik der Kolonie' },
+                el('dd', null, el('a', { href: K.mitModus('kolonie/') + '#wohlstand', title: 'Zu Reichtum & Tierzucht' },
                     el('span', { className: 'kennzahl-wert', text: K.formatZahl(Math.round(k.wealth.total)) }),
                     el('span', { className: 'kennzahl-zusatz', text: ' Silber' })))));
         }

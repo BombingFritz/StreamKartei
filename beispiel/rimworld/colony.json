@@ -130,49 +130,180 @@
     "Narbe (Biss)": "Bite"
   },
   "supplies": {
-    "nutrition": 312.5,
+    "nutrition": 65.4,
     "groups": [
       {
         "key": "food",
         "label": "Nahrung",
         "count": 523,
-        "value": 1640
+        "value": 1640,
+        "items": [
+          {
+            "label": "Reis",
+            "count": 300,
+            "value": 600,
+            "nutrition": 15
+          },
+          {
+            "label": "Kartoffeln",
+            "count": 123,
+            "value": 250,
+            "nutrition": 6.2
+          },
+          {
+            "label": "Heidelbeeren",
+            "count": 60,
+            "value": 240,
+            "nutrition": 3
+          },
+          {
+            "label": "Rohes Fleisch",
+            "count": 40,
+            "value": 550,
+            "nutrition": 2
+          }
+        ]
       },
       {
         "key": "meals",
         "label": "Mahlzeiten",
-        "count": 41,
-        "value": 820
+        "count": 345,
+        "value": 820,
+        "items": [
+          {
+            "label": "Einfache Mahlzeit",
+            "count": 18,
+            "value": 270,
+            "nutrition": 16.2
+          },
+          {
+            "label": "Verschwenderische Mahlzeit",
+            "count": 7,
+            "value": 150,
+            "nutrition": 7
+          },
+          {
+            "label": "Pemmikan",
+            "count": 320,
+            "value": 400,
+            "nutrition": 16
+          }
+        ]
       },
       {
         "key": "medicine",
         "label": "Medizin",
         "count": 34,
-        "value": 1020
+        "value": 1020,
+        "items": [
+          {
+            "label": "Kräutermedizin",
+            "count": 22,
+            "value": 220
+          },
+          {
+            "label": "Medizin",
+            "count": 11,
+            "value": 300
+          },
+          {
+            "label": "Glitzerwelt-Medizin",
+            "count": 1,
+            "value": 500
+          }
+        ]
       },
       {
         "key": "drugs",
         "label": "Drogen",
         "count": 12,
-        "value": 300
+        "value": 300,
+        "items": [
+          {
+            "label": "Bier",
+            "count": 10,
+            "value": 120
+          },
+          {
+            "label": "Psychit-Tee",
+            "count": 2,
+            "value": 180
+          }
+        ]
       },
       {
         "key": "weapons",
         "label": "Waffen",
         "count": 9,
-        "value": 2100
+        "value": 2100,
+        "items": [
+          {
+            "label": "Sturmgewehr",
+            "count": 2,
+            "value": 900
+          },
+          {
+            "label": "Kurzbogen",
+            "count": 4,
+            "value": 300
+          },
+          {
+            "label": "Langschwert (Stahl)",
+            "count": 3,
+            "value": 900
+          }
+        ]
       },
       {
         "key": "apparel",
         "label": "Kleidung",
         "count": 27,
-        "value": 1450
+        "value": 1450,
+        "items": [
+          {
+            "label": "Parka (Stoff)",
+            "count": 7,
+            "value": 700
+          },
+          {
+            "label": "T-Shirt (Stoff)",
+            "count": 12,
+            "value": 350
+          },
+          {
+            "label": "Hose (Stoff)",
+            "count": 8,
+            "value": 400
+          }
+        ]
       },
       {
         "key": "resources",
         "label": "Rohstoffe",
         "count": 4120,
-        "value": 5300
+        "value": 5300,
+        "items": [
+          {
+            "label": "Holz",
+            "count": 2400,
+            "value": 2880
+          },
+          {
+            "label": "Stahl",
+            "count": 1200,
+            "value": 1700
+          },
+          {
+            "label": "Granitblöcke",
+            "count": 480,
+            "value": 430
+          },
+          {
+            "label": "Bauteile",
+            "count": 40,
+            "value": 290
+          }
+        ]
       },
       {
         "key": "silver",
