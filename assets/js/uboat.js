@@ -80,6 +80,75 @@
         return K.auszeichnungenText(p.decorations);
     }
 
+    // ------------------------------------------- Merkmale mit Erklärung
+
+    /*
+     * Fähigkeiten und Charakterzüge zeigen beim Überfahren mit der Maus, beim
+     * Antippen oder mit der Tastatur, was sie bewirken (Wunsch Nutzer,
+     * 21.12.2026). Texte aus dem Spiel über den Server (skillDescriptions,
+     * traitDescriptions); ohne Text bleibt der Begriff schlicht.
+     */
+    var erklaerungen = { faehigkeiten: K.beschreibungen(null), charakter: K.beschreibungen(null) };
+    var hilfeNr = 0;
+    var offeneHilfe = null;
+
+    function erklaerung(name) {
+        return erklaerungen.faehigkeiten[name] || erklaerungen.charakter[name] || null;
+    }
+
+    function schliesseHilfe() {
+        if (!offeneHilfe) return;
+        offeneHilfe.classList.remove('merkmal-offen');
+        offeneHilfe = null;
+    }
+
+    /** Erklärung aufklappen und so verschieben, dass sie im Fenster bleibt. */
+    function oeffneHilfe(merkmal) {
+        if (offeneHilfe && offeneHilfe !== merkmal) schliesseHilfe();
+        var hilfe = merkmal.querySelector('.merkmal-hilfe');
+        hilfe.style.left = '';
+        merkmal.classList.add('merkmal-offen');
+        offeneHilfe = merkmal;
+        var r = hilfe.getBoundingClientRect();
+        var rand = 8, breite = document.documentElement.clientWidth;
+        var verschiebung = 0;
+        if (r.right > breite - rand) verschiebung = breite - rand - r.right;
+        if (r.left + verschiebung < rand) verschiebung = rand - r.left;
+        if (verschiebung) hilfe.style.left = verschiebung + 'px';
+    }
+
+    function merkmal(name) {
+        var t = erklaerung(name);
+        if (!t) return el('span', { className: 'merkmal', text: name });
+        var id = 'merkmal-hilfe-' + (++hilfeNr);
+        var knoten = el('span', { className: 'merkmal merkmal-erklaert', tabIndex: 0, 'aria-describedby': id },
+            el('span', { className: 'merkmal-wort', text: name }),
+            el('span', { className: 'merkmal-hilfe', role: 'tooltip', id: id, text: t }));
+        knoten.addEventListener('mouseenter', function () { oeffneHilfe(knoten); });
+        knoten.addEventListener('mouseleave', function () { if (document.activeElement !== knoten) schliesseHilfe(); });
+        knoten.addEventListener('focus', function () { oeffneHilfe(knoten); });
+        knoten.addEventListener('blur', schliesseHilfe);
+        return knoten;
+    }
+
+    /** Begriffe mit Komma getrennt, jeder mit seiner Erklärung. */
+    function merkmalListe(namen) {
+        var liste = el('span', { className: 'merkmal-liste' });
+        namen.forEach(function (n, i) {
+            if (i) liste.appendChild(document.createTextNode(', '));
+            liste.appendChild(merkmal(n));
+        });
+        return liste;
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && offeneHilfe) {
+            var m = offeneHilfe;
+            schliesseHilfe();
+            m.blur();
+        }
+    });
+
     /** Eine nummerierte Zeile im Formular, wie im Soldbuch. */
     function formularZeile(nr, beschriftung, wert) {
         return el('div', { className: 'zeile' },
@@ -138,8 +207,8 @@
         var orden = ordenWert(p);
         if (orden) zeilen.push(['Orden', orden]);
         // Leere Listen (z. B. noch nicht aufgedeckte Charakterzüge) ohne Zeile.
-        if (p.traits.length) zeilen.push(['Charakter', p.traits.join(', ')]);
-        if (p.skills.length) zeilen.push(['Fähigkeiten', p.skills.join(', ')]);
+        if (p.traits.length) zeilen.push(['Charakter', merkmalListe(p.traits)]);
+        if (p.skills.length) zeilen.push(['Fähigkeiten', merkmalListe(p.skills)]);
         var formular = el('dl', { className: 'formular' });
         zeilen.forEach(function (z, i) { formular.appendChild(formularZeile(i + 1, z[0], z[1])); });
 
@@ -179,7 +248,7 @@
                 el('time', { datetime: p.died ? [p.died.jahr, ('0' + p.died.monat).slice(-2), ('0' + p.died.tag).slice(-2)].join('-') : null,
                     text: K.formatKalenderdatum(p.died) })),
             p.decorationNames.length ? K.ordenListe(p.decorationNames, 'tafel-orden') : null,
-            merkmale.length ? el('p', { className: 'tafel-merkmale', text: merkmale.join(', ') }) : null,
+            merkmale.length ? el('p', { className: 'tafel-merkmale' }, merkmalListe(merkmale)) : null,
             tafelAkte);
     }
 
@@ -473,7 +542,7 @@
      * Mods des Spielstands unten auf der Seite. Workshop-Mods verlinken auf
      * Steam; im Beispielmodus nicht, weil die Nummern dort erfunden sind.
      */
-    function zeigeMods(mods, beispiel) {
+    function zeigeMods(mods, beispiel, aelterAm) {
         var abschnitt = document.getElementById('mods');
         var ziel = document.getElementById('mods-inhalt');
         ziel.textContent = '';
@@ -492,7 +561,9 @@
             return;
         }
         document.getElementById('mods-anzahl').textContent = '(' + anzahl + ')';
-        ziel.appendChild(el('p', { className: 'mods-satz', text: 'Beim Speichern im Spielstand aktiv, Reihenfolge wie im Spielstand.' }));
+        ziel.appendChild(el('p', { className: 'mods-satz', text: aelterAm
+            ? 'Liste aus dem Spielstand vom ' + K.formatZeitpunkt(aelterAm) + ': Im neuesten Spielstand konnte der Server sie nicht sicher lesen. Reihenfolge wie im Spielstand.'
+            : 'Beim Speichern im Spielstand aktiv, Reihenfolge wie im Spielstand.' }));
         gruppen.forEach(function (g) {
             ziel.appendChild(el('div', { className: 'mods-gruppe mods-' + g.schluessel },
                 el('h3', { className: 'merkmale-titel' }, g.titel, ' ', el('span', { className: 'anzahl', text: '(' + g.mods.length + ')' })),
@@ -631,6 +702,7 @@
                     : 'Wann der Spielstand gespeichert wurde, ist nicht bekannt.'));
         }
 
+        erklaerungen = { faehigkeiten: daten.skillDescriptions, charakter: daten.traitDescriptions };
         zeigeKopf(daten);
         zeigeBoot(daten);
         zeigeFahrt(daten);
@@ -638,7 +710,7 @@
         zeigeCrew(daten.crew);
         zeigeVersenkungen(daten.sinkings);
         zeigeGefallene(daten.fallen);
-        zeigeMods(daten.mods, ergebnis.beispiel);
+        zeigeMods(daten.mods, ergebnis.beispiel, K.modsAusAelteremStand(daten));
         seite.hidden = false;
         filtere();
     }
