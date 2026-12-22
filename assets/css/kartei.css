@@ -1601,6 +1601,7 @@ summary.vorrat-zeile:hover .wohlstand-name { text-decoration: underline; }
 .vorrat-hinweis { margin: 0 0 .3rem 1rem; font-size: .8rem; font-style: italic; color: var(--tinte-2); }
 .vorrat-nahrung p { margin: 0 0 .2rem; }
 .vorrat-nahrung dl { margin: 0; }
+.vorrat-nahrung .vorrat-vorbehalt { margin: .1rem 0 0; font-family: var(--schrift); font-size: .8rem; font-style: italic; color: var(--tinte-2); }
 .vorrat-nahrung dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
 .vorrat-nahrung dt::after { content: ":"; }
 .vorrat-nahrung dd { margin: 0; font-weight: 700; }

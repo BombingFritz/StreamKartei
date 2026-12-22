@@ -74,12 +74,14 @@
         }
         var n = K.vorratNaehrwert(v);
         if (!n && v.nutrition === null) return;
-        var zeilen = n ? [['Mahlzeiten', n.mahlzeiten], ['Mahlzeiten und rohe Nahrung', n.gesamt]] : [['Mahlzeiten und rohe Nahrung', v.nutrition]];
+        var zeilen = n ? [['Mahlzeiten', n.mahlzeiten], ['Mahlzeiten und rohe Nahrung', n.gesamt]] : [['Essen im Lager laut Spiel', v.nutrition]];
         ziel.appendChild(el('div', { className: 'vorrat-nahrung' },
             el('p', { text: 'So lange reicht das Essen' + (kolonisten ? ' für ' + kolonisten + ' Kolonisten' : '') + ':' }),
             el.apply(null, ['dl', null].concat(zeilen.map(function (z) {
                 return el('div', null, el('dt', { text: z[0] }), el('dd', { text: dauer(z[1]) }));
-            })))));
+            }))),
+            // Was das Spiel hier mitzählt, ist noch nicht geprüft (Nutzer, 22.12.2026; Issue #39)
+            n ? null : el('p', { className: 'vorrat-vorbehalt', text: 'Grober Wert, noch nicht geprüft. Mahlzeiten und rohe Nahrung getrennt folgen später.' })));
     }
 
     /** Gesamtwert groß, Nahrung in Tagen, darunter je Sorte Stückzahl, Wert und Anteil am Wert als Balken. */
