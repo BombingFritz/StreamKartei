@@ -139,6 +139,13 @@ function pruefeCrewDatei(datei, alsBeispiel) {
     (j.crew || []).forEach((p, i) => pruefePerson(p, name + ' crew[' + i + '] ' + p.name, false));
     (j.fallen || []).forEach((p, i) => pruefePerson(p, name + ' fallen[' + i + '] ' + p.name, true));
     pruefeBootUndKarriere(j, name);
+    // Neuere Felder (rückwärtskompatibel): fehlen dürfen sie, sonst in der Form der Spec
+    pruefe(!('modsSavedAt' in j) || j.modsSavedAt === null || istIso(j.modsSavedAt), name + ': modsSavedAt ISO oder null');
+    for (const feld of ['skillDescriptions', 'traitDescriptions']) {
+        const w = j[feld];
+        pruefe(w === undefined || w === null || (typeof w === 'object' && !Array.isArray(w) && Object.values(w).every(t => typeof t === 'string' && t.trim() !== '' && !/<[a-z\/]/i.test(t))),
+            name + ': ' + feld + ' Texte ohne Auszeichnungen oder null');
+    }
 
     // Sortierung laut Spec: Kommandant, Offiziere, Matrosen; innerhalb nach Name.
     const crew = j.crew || [];
@@ -172,6 +179,12 @@ function pruefeCrewDatei(datei, alsBeispiel) {
         pruefe(fahrten.includes(0) && fahrten.includes(1) && fahrten.some(n => n > 1) && fahrten.includes(null), name + ': patrols mit 0, 1, mehreren und null');
         pruefe(crew.every(p => p.patrols === null || p.patrols <= j.career.currentPatrol), name + ': niemand hat mehr Feindfahrten als das Boot');
         pruefe((j.fallen || []).every(p => 'patrols' in p), name + ': auch Gefallene haben patrols');
+        // Beschreibungen (Server #225): mit und ohne Text, mit Absatz; Mods aus älterem Stand (Server #215)
+        const alleSkills = new Set(crew.concat(j.fallen || []).flatMap(p => p.skills));
+        pruefe([...alleSkills].some(n => j.skillDescriptions[n]) && [...alleSkills].some(n => !j.skillDescriptions[n]), name + ': Fähigkeiten mit und ohne Beschreibung');
+        pruefe(Object.values(j.skillDescriptions).some(t => t.includes('\n')), name + ': Beschreibung mit Absatz');
+        pruefe(Object.keys(j.traitDescriptions).length > 0, name + ': Beschreibungen der Charakterzüge');
+        pruefe(K.modsAusAelteremStand(K.normalisiereUboat(j)) !== null, name + ': Mod-Liste aus älterem Spielstand');
         // Aktive Mods: alle Arten vertreten
         const arten = (j.mods || []).map(m => m.kind);
         pruefe(['game', 'dlc', 'workshop', 'other'].every(a => arten.includes(a)), name + ': mods mit allen Arten');
@@ -466,6 +479,16 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(lb.zeilen[0].tonnen === 14000 && lb.zeilen[1].tonnen === 7100 && lb.zeilen[1].schiffe === 2 && lb.zeilen[2].tonnen === 0, 'Ladung: Summen gerundet');
     pruefe(lb.unbekannt.schiffe === 1 && lb.unbekannt.brt === 900 && lb.tonnen === 21100, 'Ladung: unbekannte Ladung getrennt, Gesamtsumme');
     pruefe(K.ladungsBilanz(null).zeilen.length === 0 && K.ladungsBilanz([]).tonnen === 0, 'Ladung: leere Liste');
+
+    // Beschreibungen: nur Texte, Schlüssel ohne Prototyp; Mods aus älterem Stand
+    const bt = K.beschreibungen({ 'Führung': ' Text ', leer: '', zahl: 3, liste: ['x'], constructor: 'Konstruktor' });
+    pruefe(bt['Führung'] === 'Text' && !('leer' in bt) && bt.zahl === '3' && !('toString' in bt) && bt.constructor === 'Konstruktor',
+        'Beschreibungen: Texte bereinigt, ohne Prototyp');
+    pruefe(Object.keys(K.beschreibungen(null)).length === 0 && Object.keys(K.beschreibungen([1])).length === 0, 'Beschreibungen: null und Liste leer');
+    const ms = (mods, saved, modsSaved) => K.modsAusAelteremStand(K.normalisiereUboat({ crew: [], fallen: [], mods, savedAt: saved, modsSavedAt: modsSaved }));
+    pruefe(ms([], '2026-12-21T22:00:00Z', '2026-12-20T10:00:00Z') !== null, 'Mods: älterer Stand erkannt');
+    pruefe(ms([], '2026-12-21T22:00:00Z', '2026-12-21T22:00:00Z') === null && ms([], '2026-12-21T22:00:00Z', null) === null && ms(null, '2026-12-21T22:00:00Z', '2026-12-20T10:00:00Z') === null,
+        'Mods: gleicher Stand, ohne Zeit oder ohne Liste nicht als älter');
 
     // Turmembleme: jede Datei aus TURMEMBLEME in uboat.js liegt vor und ist klein
     const uboatJs = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'uboat.js'), 'utf8');

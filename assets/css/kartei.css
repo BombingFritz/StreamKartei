@@ -654,6 +654,46 @@ a.kachel:hover .kachel-pfeil { text-decoration: underline; }
 }
 .wert-plus { font-weight: 400; color: var(--gruen-bord); }
 
+/* Fähigkeiten und Charakterzüge mit Erklärung: Zettel unter dem Begriff */
+.merkmal-erklaert {
+    position: relative;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    border-radius: 2px;
+}
+.merkmal-erklaert:focus-visible { outline: 2px solid var(--blau); outline-offset: 1px; }
+.merkmal-hilfe {
+    display: none;
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + .35rem);
+    left: 0;
+    width: max-content;
+    max-width: min(19rem, calc(100vw - 2rem));
+    padding: .5rem .65rem;
+    color: var(--tinte);
+    background: var(--papier);
+    border: 1px solid var(--papier-rand);
+    border-top: 3px solid var(--form);
+    box-shadow: var(--papier-alter), 0 6px 14px rgba(0, 0, 0, .35);
+    font-family: var(--schrift);
+    font-size: .85rem;
+    font-weight: 400;
+    font-style: normal;
+    font-variant: normal;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    text-transform: none;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    cursor: auto;
+}
+.merkmal-offen .merkmal-hilfe { display: block; }
+
 /* Orden: eigene Piktogramme in Tintenfarbe, Umriss wie die echten Orden, ohne Hoheitszeichen (Nutzer 21.12.2026) */
 .orden-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .7rem; }
 .orden { display: inline-flex; align-items: center; gap: .3rem; }

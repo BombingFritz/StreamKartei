@@ -258,8 +258,36 @@
             career: karriere(json.career),
             plaques: gedenktafeln(json.plaques),
             sinkings: versenkungen(json.sinkings),
-            mods: modListe(json.mods)
+            mods: modListe(json.mods),
+            // Speicherzeit des Spielstands, aus dem die Mod-Liste stammt (Issue #215 des Servers)
+            modsSavedAt: zeitpunkt(json.modsSavedAt),
+            // Beschreibungen aus den Spieltexten (Issue #225 des Servers)
+            skillDescriptions: beschreibungen(json.skillDescriptions),
+            traitDescriptions: beschreibungen(json.traitDescriptions)
         };
+    }
+
+    /**
+     * `{ "<Bezeichnung>": "<Text>" }` → Nachschlagetabelle ohne Prototyp
+     * (Schlüssel kommen aus dem Spiel). Nur Texte; sonst leer.
+     */
+    function beschreibungen(wert) {
+        var tabelle = Object.create(null);
+        if (!istObjekt(wert)) return tabelle;
+        Object.keys(wert).forEach(function (k) {
+            var t = text(wert[k]);
+            if (t !== null) tabelle[k] = t;
+        });
+        return tabelle;
+    }
+
+    /**
+     * Mod-Liste aus einem älteren Spielstand derselben Kampagne? Dann die
+     * Speicherzeit dieses Spielstands, sonst null.
+     */
+    function modsAusAelteremStand(daten) {
+        if (!daten.mods || !daten.modsSavedAt || !daten.savedAt) return null;
+        return daten.modsSavedAt.getTime() < daten.savedAt.getTime() ? daten.modsSavedAt : null;
     }
 
     // ------------------------------------------------------ Aktive Mods
@@ -1529,6 +1557,8 @@
         suchform: suchform,
         normalisiereIndex: normalisiereIndex,
         normalisiereUboat: normalisiereUboat,
+        beschreibungen: beschreibungen,
+        modsAusAelteremStand: modsAusAelteremStand,
         gruppiereCrew: gruppiereCrew,
         istReserve: istReserve,
         zeigtStufe: zeigtStufe,

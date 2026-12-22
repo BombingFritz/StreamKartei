@@ -61,5 +61,23 @@
     {"id":"steam:1000000004","name":"Ruhigere Kombüse","kind":"workshop","workshopId":"1000000004"},
     {"id":"steam:1000000005","name":"[2026.1] Deutsche Schiffsnamen","kind":"workshop","workshopId":"1000000005"},
     {"id":"Beispiel-Lokalmod","name":"Beispiel-Lokalmod","kind":"other","workshopId":null}
-  ]
+  ],
+  "modsSavedAt": "2026-11-18T19:30:05.000Z",
+  "skillDescriptions": {
+    "Englischsprachig": "Beispieltext: Spricht gut Englisch und hilft beim Verstehen abgefangener Funksprüche.",
+    "Erkennung von Schiffsschrauben": "Beispieltext: Erkennt am Horchgerät grob Art und Fahrt eines Schiffs.",
+    "Gutes Gehör": "Beispieltext: Hört leise Geräusche am Horchgerät früher als andere.\nDas Meeresrauschen stört ihn weniger.",
+    "Hart im Nehmen": "Beispieltext: Hält mehr aus als die meisten und erholt sich schneller.",
+    "Scharfe Augen": "Beispieltext: Sieht auf Wache Rauchfahnen und Masten auf größere Entfernung.",
+    "Schnelle Reparatur": "Beispieltext: Repariert Schäden schneller.",
+    "Spanischsprachig": "Beispieltext: Spricht fließend Spanisch, nützlich in neutralen Häfen."
+  },
+  "traitDescriptions": {
+    "Abergläubisch": "Beispieltext: Glaubt an Glücksbringer und schlechte Vorzeichen.",
+    "Gesundheitsprobleme": "Beispieltext: Wird leichter krank.",
+    "Neugierig": "Beispieltext: Will alles genau wissen.",
+    "Raucher": "Beispieltext: Wird unruhig, wenn er lange nicht rauchen darf.",
+    "Ruhig": "Beispieltext: Bleibt auch bei Wasserbomben gelassen.",
+    "Seewolf": "Beispieltext: Ein alter Seebär, den so leicht nichts erschüttert."
+  }
 }
