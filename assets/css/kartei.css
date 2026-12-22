@@ -60,6 +60,9 @@
     --messing: #9a7637;
     --messing-hell: #d2b26b;
     --gruen-bord: #2f5d45;
+    --regelwerk: #e2d5e2;
+    --regelwerk-rand: #ab96b3;
+    --regelwerk-tinte: #4b3560;
 
     /* Ehrentafel */
     --tafel-grund: #151a1f;
@@ -88,6 +91,8 @@
         --tisch-linie: rgba(40, 25, 8, .4);
         --papier: #d9ceb2;
         --papier-2: #cdbf9d;
+        --regelwerk: #cbbdcb;
+        --regelwerk-rand: #917c99;
         --papier-rand: #a9976f;
         --papier-alter: inset 0 0 45px rgba(90, 65, 25, .22);
         --papier-schatten: 0 1px 1px rgba(0, 0, 0, .5), 0 8px 18px rgba(0, 0, 0, .55);
@@ -1090,7 +1095,7 @@ a.wiki { color: inherit; text-decoration: underline dotted; text-decoration-colo
 a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: var(--form); text-decoration-style: solid; }
 
 /* Tiere (RimWorld-Unterseite): je Art ein Blatt, benannte Tiere einzeln, unbenannte gezählt */
-.seite-tiere section { margin-bottom: 2rem; }
+.seite-kolonie section { margin-bottom: 2rem; }
 .tier-art-titel { margin: 0 0 .6rem; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--form); }
 .tier-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .8rem; }
 .tier { padding: .6rem .8rem; background: var(--papier-2); border: 1px solid var(--form-linie); border-radius: 2px; }
@@ -1425,6 +1430,9 @@ a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: 
 
 .sprung a.sprung-unterseite { background: var(--papier); color: var(--tinte); border-color: var(--form-linie); font-weight: 700; }
 .sprung a.sprung-unterseite:hover { color: var(--form); }
+/* Regelwerk: leicht ins Violette, angelehnt an die Regelwerkseite (Nutzer, 22.12.2026) */
+.sprung a.sprung-regelwerk { background: var(--regelwerk); color: var(--regelwerk-tinte); border-color: var(--regelwerk-rand); }
+.sprung a.sprung-regelwerk:hover { color: var(--regelwerk-tinte); border-color: var(--regelwerk-tinte); }
 .sprung-kolonie { margin-bottom: 1rem; }
 
 .karten-rimworld { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
