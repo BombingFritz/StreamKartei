@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta name="description" content="Wer mit wem in unserer RimWorld-Kolonie: Paare, Familien, Freunde und Rivalen">
+    <meta name="description" content="Wer mit wem in unserer RimWorld-Kolonie: Paare, Familien und Organigramm der Kolonie">
     <title>Soziales Geflecht – RimWorld</title>
     <!-- Vorschau beim Verlinken (Discord, Messenger usw.) -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://bombingfritz.github.io/StreamKartei/rimworld/geflecht/">
     <meta property="og:title" content="Soziales Geflecht – RimWorld">
-    <meta property="og:description" content="Wer mit wem in unserer RimWorld-Kolonie: Paare, Familien, Freunde und Rivalen">
+    <meta property="og:description" content="Wer mit wem in unserer RimWorld-Kolonie: Paare, Familien und Organigramm der Kolonie">
     <meta property="og:image" content="https://bombingfritz.github.io/StreamKartei/assets/img/vorschau.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="Aktenordner mit der Aufschrift Streamkartei und dem bF-Logo von BombingFritz">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
-    <link rel="stylesheet" href="../../assets/css/kartei.css?v=fa9a334890">
+    <link rel="stylesheet" href="../../assets/css/kartei.css?v=096c149517">
 </head>
 <body class="seite-rimworld seite-geflecht">
     <header class="kopf">
@@ -39,7 +39,7 @@
             <a href="../" id="zur-akten-sprung" class="sprung-unterseite">← Personalakten der Kolonie</a>
             <a href="#paare" id="sprung-paare" hidden>Paare</a>
             <a href="#familien" id="sprung-familien" hidden>Familien</a>
-            <a href="#freunde" id="sprung-freunde" hidden>Freunde und Rivalen</a>
+            <a href="#organigramm" id="sprung-organigramm" hidden>Organigramm</a>
             <a href="../kolonie/" id="zur-kolonie-sprung" class="sprung-unterseite">Statistik der Kolonie →</a>
             <a href="../vorraete/" id="zu-vorraeten-sprung" class="sprung-unterseite">Vorräte →</a>
         </nav>
@@ -58,11 +58,12 @@
                 <div id="familien-liste"></div>
             </section>
 
-            <section id="freunde" aria-labelledby="freunde-titel" hidden>
-                <h2 id="freunde-titel" class="abschnitt-titel">Freunde und Rivalen</h2>
+            <section id="organigramm" aria-labelledby="organigramm-titel" hidden>
+                <h2 id="organigramm-titel" class="abschnitt-titel">Organigramm der Kolonie</h2>
                 <div class="geflecht-blatt">
-                    <p class="geflecht-satz" id="freunde-satz"></p>
-                    <ul class="freunde-liste" id="freunde-liste"></ul>
+                    <ul class="orga-legende" id="orga-legende"></ul>
+                    <div class="orga-bild" id="orga-bild"></div>
+                    <div class="orga-auswahl" id="orga-person" aria-live="polite"></div>
                 </div>
             </section>
         </div>
@@ -74,8 +75,8 @@
         <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
     </footer>
 
-    <script src="../../assets/js/notfall.js?v=fa9a334890"></script>
-    <script src="../../assets/js/kartei.js?v=fa9a334890"></script>
-    <script src="../../assets/js/geflecht.js?v=fa9a334890"></script>
+    <script src="../../assets/js/notfall.js?v=096c149517"></script>
+    <script src="../../assets/js/kartei.js?v=096c149517"></script>
+    <script src="../../assets/js/geflecht.js?v=096c149517"></script>
 </body>
 </html>

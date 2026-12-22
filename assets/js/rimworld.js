@@ -11,6 +11,7 @@
     var verstorbeneZiel = document.getElementById('verstorbene');
     // Wiki-Wörterbücher (Mod-Spec kartei.md, „Wiki-Links“): Begriffe der Akten bzw. der Kolonie.
     var wikiAkten = null, wikiKolonie = null;
+    var geflecht = null;       // Auswertung von K.rimworldGeflecht für die Beziehungen in den Akten
 
     // Links behalten den Beispielmodus.
     [['zur-start', '../'], ['zur-start-fuss', '../'], ['zur-kolonie', 'kolonie/'], ['zur-kolonie-fuss', 'kolonie/'], ['zum-geflecht', 'geflecht/'], ['zum-geflecht-fuss', 'geflecht/'], ['zu-vorraeten', 'vorraete/'], ['zu-vorraeten-fuss', 'vorraete/'], ['zu-tieren', 'tiere/'], ['zu-tieren-fuss', 'tiere/']].forEach(function (l) {
@@ -137,6 +138,27 @@
         return p.relations.map(function (r) { return r.label + ': ' + r.otherName; }).join(', ');
     }
 
+    /**
+     * Beziehungen als gegliederte, aufklappbare Liste: Partnerschaft, Familie, Freunde, Feinde
+     * (Nutzer, 22.12.2026). Ältere Stände ohne Geflecht zeigen die Zeile „Beziehungen“ in den Angaben.
+     */
+    function bande(p) {
+        if (!geflecht || !p.hatGeflecht) return null;
+        var gruppen = K.rimworldBande(geflecht, p.id);
+        if (!gruppen.length) return null;
+        var kurz = gruppen.map(function (g) {
+            var n = g.eintraege.length;
+            if (g.art === 'partner') return g.eintraege.map(function (e) { return e.label + ' ' + e.name; }).join(', ');
+            if (g.art === 'familie') return n + (n === 1 ? ' Verwandter' : ' Verwandte');
+            if (g.art === 'freunde') return n + (n === 1 ? ' Freund' : ' Freunde');
+            if (g.art === 'feinde') return n + (n === 1 ? ' Feind' : ' Feinde');
+            return n + ' zwiespältig';
+        }).join(' · ');
+        return el('details', { className: 'akte bande-block' },
+            el('summary', null, el('span', { className: 'akte-wort', text: 'Beziehungen' }), ' ', el('span', { className: 'akte-inhalt', text: kurz })),
+            K.bandeListe(gruppen));
+    }
+
     /** Fertigkeiten als Liste mit Balken (Stufe 0–20) und Leidenschaft. */
     function fertigkeiten(p) {
         if (!p.skills.length) return null;
@@ -215,7 +237,8 @@
         if (gesundheit) zeilen.push(['Gesundheit', gesundheit]);
         if (p.weapon) zeilen.push(['Waffe', K.begriff(p.weapon, wikiAkten)]);
         if (p.apparel.length) zeilen.push(['Kleidung', K.begriffe(p.apparel, wikiAkten)]);
-        var beziehungen = beziehungenText(p);
+        var bandeTeil = bande(p);
+        var beziehungen = bandeTeil ? null : beziehungenText(p);
         if (beziehungen) zeilen.push(['Beziehungen', beziehungen]);
         var abschuesse = abschuesseText(p);
         if (abschuesse) zeilen.push(['Getötet', abschuesse]);
@@ -244,6 +267,7 @@
             el('h3', { className: 'karte-name' }, name),
             p.title ? el('p', { className: 'karte-titel-rolle', text: p.title }) : null,
             angaben,
+            bandeTeil,
             fertigkeiten(p),
             akte(p));
         var teile = artikel.querySelectorAll('details');
@@ -411,6 +435,7 @@
         }
         K.nummeriereNamen(daten.colonists, daten.deceased);
         K.loeseBeziehungenAuf(daten.colonists, daten.deceased);
+        geflecht = K.rimworldGeflecht(daten);
         zeigeKopf(daten, kolonie);
         wikiKolonie = kolonie ? kolonie.wiki : null;
         zeigeKolonie(kolonie);
