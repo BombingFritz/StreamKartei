@@ -1106,7 +1106,7 @@ a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: 
 .tier-angaben dt::after { content: ": "; }
 .tier-angaben dd { display: inline; margin: 0; color: var(--tinte); }
 .tier-unbenannt { margin: .6rem 0 0; font-style: italic; color: var(--tinte-2); }
-#stammbaeume > .geflecht-satz { color: var(--auf-tisch-2); }
+#zuchtlinien > .geflecht-satz { color: var(--auf-tisch-2); }
 
 /* Soziales Geflecht (RimWorld-Unterseite): Paare, Stammbaum nach Generationen, Organigramm */
 .seite-geflecht section { margin-bottom: 2rem; }
@@ -1586,10 +1586,32 @@ a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: 
 /* Vorräte (RimWorld-Unterseite): je Sorte Stückzahl, Anteil am Wert als Balken, Wert */
 .vorrat-nahrung { margin: .2rem 0 1rem; font-family: var(--schrift-maschine); color: var(--tinte); }
 .vorrat-leer { margin: 0; font-style: italic; color: var(--tinte-2); }
-.vorrat-liste li { grid-template-columns: 7rem 6.5rem minmax(0, 1fr) 8rem; }
+/* Zeile je Sorte, mit Einzelposten zum Aufklappen (Nutzer, 22.12.2026) */
+.wohlstand-teile.vorrat-liste > li { display: block; }
+.vorrat-zeile { position: relative; display: grid; grid-template-columns: 7rem 8rem minmax(0, 1fr) 8rem; align-items: center; gap: .6rem; padding: .1rem 0 .1rem 1rem; }
+summary.vorrat-zeile { cursor: pointer; list-style: none; }
+summary.vorrat-zeile::-webkit-details-marker { display: none; }
+summary.vorrat-zeile::before { content: "▸"; position: absolute; left: 0; color: var(--form); transition: transform .15s; }
+details[open] > summary.vorrat-zeile::before { transform: rotate(90deg); }
+summary.vorrat-zeile:hover .wohlstand-name { text-decoration: underline; }
+.vorrat-posten { list-style: none; margin: .2rem 0 .7rem 1rem; padding: .1rem 0 .1rem .8rem; border-left: 2px solid var(--form-linie); font-size: .85rem; }
+.vorrat-liste .vorrat-posten li { display: grid; grid-template-columns: minmax(0, 1fr) auto 7rem; gap: .2rem .8rem; padding: .12rem 0; }
+.vorrat-posten-name { color: var(--tinte); overflow-wrap: anywhere; }
+.vorrat-posten-wert { font-family: var(--schrift-maschine); color: var(--tinte-2); text-align: right; white-space: nowrap; }
+.vorrat-hinweis { margin: 0 0 .3rem 1rem; font-size: .8rem; font-style: italic; color: var(--tinte-2); }
+.vorrat-nahrung p { margin: 0 0 .2rem; }
+.vorrat-nahrung dl { margin: 0; }
+.vorrat-nahrung dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
+.vorrat-nahrung dt::after { content: ":"; }
+.vorrat-nahrung dd { margin: 0; font-weight: 700; }
 .vorrat-anzahl { font-family: var(--schrift-maschine); color: var(--tinte); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 560px) {
-    .vorrat-liste li { grid-template-columns: 1fr auto; gap: .2rem .6rem; padding-bottom: .4rem; border-bottom: 1px dashed var(--form-linie); }
+    .vorrat-liste > li { padding-bottom: .4rem; border-bottom: 1px dashed var(--form-linie); }
+    .vorrat-zeile { grid-template-columns: 1fr auto; gap: .2rem .6rem; }
+    .vorrat-liste .vorrat-posten li { grid-template-columns: minmax(0, 1fr) auto; }
+    .vorrat-posten .vorrat-posten-wert { display: none; }
+    .vorrat-posten .vorrat-anzahl { max-width: 9.5rem; white-space: normal; }
+    summary.vorrat-zeile::before { top: .1rem; }
     .vorrat-liste .wohlstand-balken { grid-column: 1 / -1; order: 3; }
     .vorrat-liste .wohlstand-wert { grid-column: 1 / -1; order: 4; }
 }

@@ -598,6 +598,14 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(vk.supplies.groups.map(g => g.key).join(',') === 'food,silver', 'Vorräte: bekannte Sorten in fester Reihenfolge, Unsinn entfällt');
     pruefe(vk.supplies.groups[0].label === 'Nahrung' && vk.supplies.groups[0].value === null, 'Vorräte: Name als Ersatz, kaputter Wert null');
     pruefe(K.nahrungTage(100, 4) === 15 && K.nahrungTage(null, 4) === null && K.nahrungTage(100, 0) === null, 'Vorräte: Nahrung in Tagen');
+    pruefe(K.vorratNaehrwert(vk.supplies) === null && K.vorratPortionen(vk.supplies.groups[0]) === null, 'Vorräte: ohne Einzelposten keine Aufteilung');
+    const vp = K.normalisiereKolonie({ supplies: { nutrition: 60, groups: [
+        { key: 'meals', count: 330, value: 5, items: [{ label: 'Einfache Mahlzeit', count: 10, value: 5, nutrition: 9 }, { label: 'Pemmikan', count: 320, nutrition: 16 }, { label: '', count: 3 }, 'x'] },
+        { key: 'food', count: 200, items: [{ label: 'Reis', count: 100, nutrition: 5 }, { label: 'Heu', count: 100 }] }] } }).supplies;
+    const mz = vp.groups.find(g => g.key === 'meals');
+    pruefe(mz.items.length === 2 && K.stueckJePortion(mz.items[1]) === 16 && K.stueckJePortion(mz.items[0]) === 1, 'Vorräte: Pemmikan 16 Stück je Portion, Unsinn entfällt (Nutzer, 22.12.2026)');
+    pruefe(K.vorratPortionen(mz) === 30, 'Vorräte: Mahlzeiten in Portionen');
+    pruefe(K.vorratNaehrwert(vp).mahlzeiten === 25 && K.vorratNaehrwert(vp).gesamt === 30, 'Vorräte: Nährwert getrennt nach Mahlzeiten und roher Nahrung');
     pruefe(K.normalisiereKolonie({ schemaVersion: 1 }).supplies === null, 'Vorräte: ältere Stände ohne supplies');
     // Tiere (Mod-Spec kartei.md, „Tiere“)
     const tk = K.normalisiereKolonie({ schemaVersion: 1, colonyAnimals: [
@@ -710,7 +718,8 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     const kolHtml = fs.readFileSync(path.join(WURZEL, 'rimworld/kolonie/index.html'), 'utf8');
     pruefe(/id="zur-akten-sprung"/.test(kolHtml.match(/<nav class="sprung[\s\S]*?<\/nav>/)[0]), 'Kolonie: Personalakten in der Sprungleiste (Nutzer, 17.12.2026)');
 
-    pruefe(['wohlstand', 'vorraete', 'tiere', 'stammbaeume', 'mods'].every(id => kolHtml.includes('<section id="' + id + '"') && kolHtml.includes('id="sprung-' + id + '"')), 'Kolonie: Vorräte und Tiere mit auf der Statistik-Seite (Nutzer, 22.12.2026)');
+    pruefe(['wohlstand', 'vorraete', 'tiere', 'zuchtlinien'].every(id => kolHtml.includes('<section id="' + id + '"') && kolHtml.includes('id="sprung-' + id + '"')), 'Kolonie: Vorräte und Tiere mit auf der Statistik-Seite (Nutzer, 22.12.2026)');
+    pruefe(rwHtml.indexOf('id="mods"') > rwHtml.indexOf('id="totenkopf"') && !/id="mods"/.test(kolHtml), 'RimWorld: Mods unten auf der Hauptseite, nicht in der Statistik (Nutzer, 22.12.2026)');
     pruefe(!/href="(vorraete|tiere)\//.test(rwHtml), 'RimWorld: Vorräte und Tiere nicht in der Hauptnavigation');
     ['vorraete', 'tiere'].forEach(d => pruefe(fs.readFileSync(path.join(WURZEL, 'rimworld', d, 'index.html'), 'utf8').includes('url=../kolonie/#' + d), 'Alte Adresse ' + d + ' leitet weiter'));
 

@@ -41,7 +41,7 @@
      * Kolonie oben als Karte, wie die Bootskarte bei UBOAT (Nutzer, 2.12.2026):
      * Name, Fraktion und Tag seit der Landung, darunter Erzähler,
      * Schwierigkeit und Biom, dann die Bewohner. Wohlstand und Mods stehen
-     * auf der Unterseite „Statistik der Kolonie“.
+     * auf der Unterseite „Reichtum & Tierzucht“.
      */
     function zeigeKolonie(k) {
         var abschnitt = document.getElementById('kolonie');
@@ -85,12 +85,12 @@
             dazu('Karma der Kolonie', k.colonyKarma.value !== null ? K.formatZahl(k.colonyKarma.value) : k.colonyKarma.label,
                 k.colonyKarma.value !== null ? k.colonyKarma.label : null);
         }
-        // Silbergesamtwert auch hier; ein Klick führt zur Statistik der Kolonie
+        // Silbergesamtwert auch hier; ein Klick führt zu Reichtum & Tierzucht
         // mit den Anteilen (Nutzer, 2.12.2026).
         if (k.wealth && k.wealth.total !== null) {
             zahlen.appendChild(el('div', { className: 'kennzahl kennzahl-link' },
                 el('dt', null, 'Wohlstand ', el('span', { className: 'kennzahl-pfeil', 'aria-hidden': 'true', text: '→' })),
-                el('dd', null, el('a', { href: K.mitModus('kolonie/') + '#wohlstand', title: 'Zur Statistik der Kolonie' },
+                el('dd', null, el('a', { href: K.mitModus('kolonie/') + '#wohlstand', title: 'Zu Reichtum & Tierzucht' },
                     el('span', { className: 'kennzahl-wert', text: K.formatZahl(Math.round(k.wealth.total)) }),
                     el('span', { className: 'kennzahl-zusatz', text: ' Silber' })))));
         }
@@ -412,6 +412,21 @@
         k.addEventListener('click', function () { zeigeRangliste(k.getAttribute('data-art')); });
     });
 
+    /** Mods: bei RimWorld nur Namen (ohne die offiziellen Inhalte), Reihenfolge wie geliefert. */
+    function zeigeMods(mods) {
+        var abschnitt = document.getElementById('mods');
+        var ziel = document.getElementById('mods-inhalt');
+        ziel.textContent = '';
+        abschnitt.hidden = mods.length === 0;
+        document.getElementById('sprung-mods').hidden = mods.length === 0;
+        if (!mods.length) return;
+        document.getElementById('mods-anzahl').textContent = '(' + mods.length + ')';
+        ziel.appendChild(el('p', { className: 'mods-satz', text: 'Aktiv im Spiel, ohne die offiziellen Inhalte, Reihenfolge der Ladeliste.' }));
+        ziel.appendChild(el.apply(null, ['ol', { className: 'mods-liste' }].concat(mods.map(function (m) {
+            return el('li', null, el('span', { text: m }));
+        }))));
+    }
+
     // ------------------------------------------------------- Laden
 
     function zeige(ergebnisse) {
@@ -442,6 +457,7 @@
         zeigeKolonisten(daten.colonists);
         zeigeVerstorbene(daten.deceased);
         zeigeBodycount(daten.colonists, daten.deceased);
+        zeigeMods(kolonie ? kolonie.mods : []);
         seite.hidden = false;
     }
 

@@ -19,12 +19,12 @@
     <meta property="og:image:alt" content="Aktenordner mit der Aufschrift Streamkartei und dem bF-Logo von BombingFritz">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
-    <link rel="stylesheet" href="../../assets/css/kartei.css?v=0c51654e3d">
+    <link rel="stylesheet" href="../../assets/css/kartei.css?v=54e37841d2">
 </head>
 <body class="seite-rimworld seite-geflecht">
     <header class="kopf">
         <div class="kopf-innen">
-            <p class="kopf-marke"><a href="../" id="zur-akten">← Personalakten</a></p>
+            <p class="kopf-marke"><a href="../" id="zur-akten">← Generelle Statistik</a></p>
             <h1>RimWorld <span class="kopf-unter">Soziales Geflecht</span></h1>
             <dl class="kopf-stand" id="stand" aria-live="polite">
                 <div><dt>Letzte Meldung vom</dt><dd id="stand-gespeichert">…</dd></div>
@@ -36,16 +36,25 @@
 
     <main class="inhalt" id="inhalt">
         <nav class="sprung sprung-kolonie" aria-label="Auf dieser Seite">
-            <a href="../" id="zur-akten-sprung" class="sprung-unterseite">← Personalakten der Kolonie</a>
+            <a href="../" id="zur-akten-sprung" class="sprung-unterseite">← Generelle Statistik</a>
+            <a href="#organigramm" id="sprung-organigramm" hidden>Organigramm</a>
             <a href="#paare" id="sprung-paare" hidden>Paare</a>
             <a href="#familien" id="sprung-familien" hidden>Familien</a>
-            <a href="#organigramm" id="sprung-organigramm" hidden>Organigramm</a>
-            <a href="../kolonie/" id="zur-kolonie-sprung" class="sprung-unterseite">Statistik der Kolonie →</a>
+            <a href="../kolonie/" id="zur-kolonie-sprung" class="sprung-unterseite">Reichtum &amp; Tierzucht →</a>
         </nav>
 
         <div id="hinweise"></div>
 
         <div id="seite" hidden>
+            <section id="organigramm" aria-labelledby="organigramm-titel" hidden>
+                <h2 id="organigramm-titel" class="abschnitt-titel">Organigramm der Kolonie</h2>
+                <div class="geflecht-blatt">
+                    <ul class="orga-legende" id="orga-legende"></ul>
+                    <div class="orga-bild" id="orga-bild"></div>
+                    <div class="orga-auswahl" id="orga-person" aria-live="polite"></div>
+                </div>
+            </section>
+
             <section id="paare" aria-labelledby="paare-titel" hidden>
                 <h2 id="paare-titel" class="abschnitt-titel">Paare</h2>
                 <ul class="geflecht-blatt paar-liste" id="paare-liste"></ul>
@@ -56,26 +65,17 @@
                 <p class="geflecht-satz">Älteste Generation oben. Verwandte außerhalb der Kolonie sind gestrichelt umrandet.</p>
                 <div id="familien-liste"></div>
             </section>
-
-            <section id="organigramm" aria-labelledby="organigramm-titel" hidden>
-                <h2 id="organigramm-titel" class="abschnitt-titel">Organigramm der Kolonie</h2>
-                <div class="geflecht-blatt">
-                    <ul class="orga-legende" id="orga-legende"></ul>
-                    <div class="orga-bild" id="orga-bild"></div>
-                    <div class="orga-auswahl" id="orga-person" aria-live="polite"></div>
-                </div>
-            </section>
         </div>
     </main>
 
     <footer class="fuss">
-        <p><a href="../" id="zur-akten-fuss">← Personalakten der Kolonie</a> · <a href="../kolonie/" id="zur-kolonie-fuss">Statistik der Kolonie</a> · <a href="../../" id="zur-start-fuss">Spielauswahl</a></p>
+        <p><a href="../" id="zur-akten-fuss">← Generelle Statistik</a> · <a href="../kolonie/" id="zur-kolonie-fuss">Reichtum &amp; Tierzucht</a> · <a href="../../" id="zur-start-fuss">Spielauswahl</a></p>
         <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Twitch-Namen und -Konten stehen nicht hier.</p>
         <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
     </footer>
 
-    <script src="../../assets/js/notfall.js?v=0c51654e3d"></script>
-    <script src="../../assets/js/kartei.js?v=0c51654e3d"></script>
-    <script src="../../assets/js/geflecht.js?v=0c51654e3d"></script>
+    <script src="../../assets/js/notfall.js?v=54e37841d2"></script>
+    <script src="../../assets/js/kartei.js?v=54e37841d2"></script>
+    <script src="../../assets/js/geflecht.js?v=54e37841d2"></script>
 </body>
 </html>

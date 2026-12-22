@@ -981,6 +981,50 @@
     var VORRAT_SORTEN = ['food', 'meals', 'medicine', 'drugs', 'weapons', 'apparel', 'resources', 'silver'];
     var VORRAT_NAMEN = { food: 'Nahrung', meals: 'Mahlzeiten', medicine: 'Medizin', drugs: 'Drogen', weapons: 'Waffen', apparel: 'Kleidung', resources: 'Rohstoffe', silver: 'Silber' };
 
+    /**
+     * Einzelposten einer Sorte (`items`, freiwillig; Vorschlag vom 22.12.2026, die Mod schickt sie noch nicht):
+     * { label, count, value, nutrition }, nutrition = Nährwert des ganzen Postens für Menschen.
+     */
+    function vorratPosten(liste) {
+        if (!Array.isArray(liste)) return [];
+        return liste.filter(istObjekt).map(function (p) {
+            var name = rwText(p.label), anzahl = ganzzahlOderNull(p.count), wert = zahl(p.value), naehr = zahl(p.nutrition);
+            if (name === null || anzahl === null || anzahl <= 0) return null;
+            return { label: name, count: anzahl, value: wert !== null && wert >= 0 ? wert : null, nutrition: naehr !== null && naehr >= 0 ? naehr : null };
+        }).filter(function (p) { return p !== null; });
+    }
+
+    /**
+     * Stück je Essvorgang (Nutzer, 22.12.2026): Von den üblichen Mahlzeiten isst ein Kolonist eine,
+     * von Pemmikan (Nährwert 0,05) 16 Stück, zusammen 0,8 Nährwert. Gilt so für alles Kleinteilige.
+     */
+    function stueckJePortion(p) {
+        if (!p.nutrition) return 1;
+        var jeStueck = p.nutrition / p.count;
+        return jeStueck < 0.3 ? Math.max(1, Math.round(0.8 / jeStueck)) : 1;
+    }
+
+    /** Portionen einer Sorte aus den Einzelposten; null ohne Einzelposten. */
+    function vorratPortionen(g) {
+        if (!g.items.length) return null;
+        return g.items.reduce(function (s, p) { return s + Math.floor(p.count / stueckJePortion(p)); }, 0);
+    }
+
+    /** Nährwert { mahlzeiten, gesamt } aus den Einzelposten; null, wenn sie für eine vorhandene Sorte fehlen. */
+    function vorratNaehrwert(v) {
+        var summe = {};
+        var bekannt = ['meals', 'food'].every(function (key) {
+            var g = v.groups.filter(function (x) { return x.key === key; })[0];
+            summe[key] = 0;
+            if (!g || g.count === 0) return true;
+            if (!g.items.some(function (p) { return p.nutrition !== null; })) return false;
+            g.items.forEach(function (p) { summe[key] += p.nutrition || 0; });
+            return true;
+        });
+        if (!bekannt || !(summe.meals + summe.food)) return null;
+        return { mahlzeiten: summe.meals, gesamt: summe.meals + summe.food };
+    }
+
     /** supplies aus colony.json (Mod-Spec kartei.md, „Vorräte“): bekannte Sorten in fester Reihenfolge, sonst null. */
     function vorraete(j) {
         if (!istObjekt(j)) return null;
@@ -989,7 +1033,7 @@
             var anzahl = ganzzahlOderNull(g.count);
             if (VORRAT_SORTEN.indexOf(key) < 0 || anzahl === null) return null;
             var wert = zahl(g.value);
-            return { key: key, label: rwText(g.label) || VORRAT_NAMEN[key], count: anzahl, value: wert !== null && wert >= 0 ? wert : null };
+            return { key: key, label: rwText(g.label) || VORRAT_NAMEN[key], count: anzahl, value: wert !== null && wert >= 0 ? wert : null, items: vorratPosten(g.items) };
         }).filter(function (g) { return g !== null; }) : [];
         gruppen.sort(function (a, b) { return VORRAT_SORTEN.indexOf(a.key) - VORRAT_SORTEN.indexOf(b.key); });
         var naehr = zahl(j.nutrition);
@@ -1763,6 +1807,9 @@
         rimworldBande: rimworldBande,
         bandeListe: bandeListe,
         nahrungTage: nahrungTage,
+        stueckJePortion: stueckJePortion,
+        vorratPortionen: vorratPortionen,
+        vorratNaehrwert: vorratNaehrwert,
         tierStammbaeume: tierStammbaeume,
         wikiLink: wikiLink,
         begriff: begriff,
