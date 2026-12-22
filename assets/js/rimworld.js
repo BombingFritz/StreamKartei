@@ -412,6 +412,21 @@
         k.addEventListener('click', function () { zeigeRangliste(k.getAttribute('data-art')); });
     });
 
+    /** Mods: bei RimWorld nur Namen (ohne die offiziellen Inhalte), Reihenfolge wie geliefert. */
+    function zeigeMods(mods) {
+        var abschnitt = document.getElementById('mods');
+        var ziel = document.getElementById('mods-inhalt');
+        ziel.textContent = '';
+        abschnitt.hidden = mods.length === 0;
+        document.getElementById('sprung-mods').hidden = mods.length === 0;
+        if (!mods.length) return;
+        document.getElementById('mods-anzahl').textContent = '(' + mods.length + ')';
+        ziel.appendChild(el('p', { className: 'mods-satz', text: 'Aktiv im Spiel, ohne die offiziellen Inhalte, Reihenfolge der Ladeliste.' }));
+        ziel.appendChild(el.apply(null, ['ol', { className: 'mods-liste' }].concat(mods.map(function (m) {
+            return el('li', null, el('span', { text: m }));
+        }))));
+    }
+
     // ------------------------------------------------------- Laden
 
     function zeige(ergebnisse) {
@@ -442,6 +457,7 @@
         zeigeKolonisten(daten.colonists);
         zeigeVerstorbene(daten.deceased);
         zeigeBodycount(daten.colonists, daten.deceased);
+        zeigeMods(kolonie ? kolonie.mods : []);
         seite.hidden = false;
     }
 

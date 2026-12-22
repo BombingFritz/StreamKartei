@@ -1106,7 +1106,7 @@ a.wiki:hover, a.wiki:focus-visible { color: var(--form); text-decoration-color: 
 .tier-angaben dt::after { content: ": "; }
 .tier-angaben dd { display: inline; margin: 0; color: var(--tinte); }
 .tier-unbenannt { margin: .6rem 0 0; font-style: italic; color: var(--tinte-2); }
-#stammbaeume > .geflecht-satz { color: var(--auf-tisch-2); }
+#zuchtlinien > .geflecht-satz { color: var(--auf-tisch-2); }
 
 /* Soziales Geflecht (RimWorld-Unterseite): Paare, Stammbaum nach Generationen, Organigramm */
 .seite-geflecht section { margin-bottom: 2rem; }

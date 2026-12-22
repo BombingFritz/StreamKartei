@@ -710,7 +710,8 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     const kolHtml = fs.readFileSync(path.join(WURZEL, 'rimworld/kolonie/index.html'), 'utf8');
     pruefe(/id="zur-akten-sprung"/.test(kolHtml.match(/<nav class="sprung[\s\S]*?<\/nav>/)[0]), 'Kolonie: Personalakten in der Sprungleiste (Nutzer, 17.12.2026)');
 
-    pruefe(['wohlstand', 'vorraete', 'tiere', 'stammbaeume', 'mods'].every(id => kolHtml.includes('<section id="' + id + '"') && kolHtml.includes('id="sprung-' + id + '"')), 'Kolonie: Vorräte und Tiere mit auf der Statistik-Seite (Nutzer, 22.12.2026)');
+    pruefe(['wohlstand', 'vorraete', 'tiere', 'zuchtlinien'].every(id => kolHtml.includes('<section id="' + id + '"') && kolHtml.includes('id="sprung-' + id + '"')), 'Kolonie: Vorräte und Tiere mit auf der Statistik-Seite (Nutzer, 22.12.2026)');
+    pruefe(rwHtml.indexOf('id="mods"') > rwHtml.indexOf('id="totenkopf"') && !/id="mods"/.test(kolHtml), 'RimWorld: Mods unten auf der Hauptseite, nicht in der Statistik (Nutzer, 22.12.2026)');
     pruefe(!/href="(vorraete|tiere)\//.test(rwHtml), 'RimWorld: Vorräte und Tiere nicht in der Hauptnavigation');
     ['vorraete', 'tiere'].forEach(d => pruefe(fs.readFileSync(path.join(WURZEL, 'rimworld', d, 'index.html'), 'utf8').includes('url=../kolonie/#' + d), 'Alte Adresse ' + d + ' leitet weiter'));
 

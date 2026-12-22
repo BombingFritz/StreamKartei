@@ -18,7 +18,7 @@
     });
 
     // Kolonie und Bewohner stehen seit dem 2.12.2026 oben auf der Hauptseite
-    // (Wunsch des Nutzers); hier bleiben Wohlstand, Vorräte, Tiere und Mods.
+    // (Wunsch des Nutzers); hier bleiben Wohlstand, Vorräte und Tiere (Mods seit dem 22.12.2026 auch auf der Hauptseite).
 
     function abschnitt(id, sichtbar) {
         document.getElementById(id).hidden = !sichtbar;
@@ -152,14 +152,14 @@
         if (k.colonyAnimalsTruncated) ziel.appendChild(K.hinweis('info', 'Gekürzt.', 'Die Kolonie hat sehr viele Tiere; gezeigt sind höchstens 300, benannte und gebundene zuerst.'));
     }
 
-    function zeigeStammbaeume(k) {
-        var ziel = document.getElementById('stammbaeume-liste');
+    function zeigeZuchtlinien(k) {
+        var ziel = document.getElementById('zuchtlinien-liste');
         ziel.textContent = '';
-        if (!k.colonyAnimals) { abschnitt('stammbaeume', false); return; }
+        if (!k.colonyAnimals) { abschnitt('zuchtlinien', false); return; }
         var familien = K.tierStammbaeume(k.colonyAnimals, k.colonyAnimalsDeceased);
-        abschnitt('stammbaeume', familien.length > 0);
+        abschnitt('zuchtlinien', familien.length > 0);
         familien.forEach(function (f, i) {
-            var baum = el('div', { className: 'geflecht-blatt stammbaum', role: 'group', 'aria-label': 'Stammbaum ' + (i + 1) + ': ' + f.species });
+            var baum = el('div', { className: 'geflecht-blatt stammbaum', role: 'group', 'aria-label': 'Zuchtlinie ' + (i + 1) + ': ' + f.species });
             f.stufen.forEach(function (stufe, g) {
                 var reihe = el('ul', { className: 'stammbaum-reihe', 'aria-label': 'Generation ' + (g + 1) });
                 stufe.forEach(function (n) {
@@ -172,21 +172,6 @@
             });
             ziel.appendChild(baum);
         });
-    }
-
-    /** Mods: bei RimWorld nur Namen (ohne die offiziellen Inhalte), Reihenfolge wie geliefert. */
-    function zeigeMods(mods) {
-        var abschnitt = document.getElementById('mods');
-        var ziel = document.getElementById('mods-inhalt');
-        ziel.textContent = '';
-        abschnitt.hidden = mods.length === 0;
-        document.getElementById('sprung-mods').hidden = mods.length === 0;
-        if (!mods.length) return;
-        document.getElementById('mods-anzahl').textContent = '(' + mods.length + ')';
-        ziel.appendChild(el('p', { className: 'mods-satz', text: 'Aktiv im Spiel, ohne die offiziellen Inhalte, Reihenfolge der Ladeliste.' }));
-        ziel.appendChild(el.apply(null, ['ol', { className: 'mods-liste' }].concat(mods.map(function (m) {
-            return el('li', null, el('span', { text: m }));
-        }))));
     }
 
     function zeige(ergebnisse) {
@@ -219,8 +204,7 @@
         zeigeWohlstand(k.wealth);
         zeigeVorraete(k.supplies, k.colonists);
         zeigeTiere(k, menschen);
-        zeigeStammbaeume(k);
-        zeigeMods(k.mods);
+        zeigeZuchtlinien(k);
         seite.hidden = false;
         // Die Abschnitte gibt es erst jetzt: Sprungziel aus der Adresse nachholen (z. B. #tiere).
         var sprungziel = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
