@@ -575,6 +575,21 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(gg.familien[0].stufen[0][0].name === 'Hilde' && gg.familien[0].stufen[2][0].name === 'Name unbekannt', 'Geflecht: Mutter oben, Kind ohne Namen unten');
     pruefe(gg.familien[0].stufen[1].some(k => k.name === 'Dora' && k.tot), 'Geflecht: Verstorbene in der Familie');
     pruefe(gg.beziehungen.length === 2 && gg.beziehungen.some(b => b.a.name === 'Anna' && b.b.name === 'Carl' && b.art === 'gemischt'), 'Geflecht: Freunde und Rivalen in beide Richtungen');
+    // Organigramm und gegliederte Beziehungen (Nutzer, 22.12.2026)
+    const og = K.rimworldOrganigramm(gg);
+    pruefe(og.personen.length === 3 && !og.personen.some(p => p.tot), 'Organigramm: alle Lebenden, keine Verstorbenen');
+    const linie = (a, b) => og.linien.find(l => [l.a.name, l.b.name].sort().join() === [a, b].sort().join());
+    pruefe(og.linien.length === 2 && linie('Anna', 'Bert').paar === 'Spouse' && linie('Anna', 'Bert').staerke === 75, 'Organigramm: Ehe und Freundschaft auf einer Linie');
+    pruefe(linie('Anna', 'Carl').art === 'gemischt' && !linie('Anna', 'Carl').totenkopf, 'Organigramm: zwiespältig ohne Totenkopf');
+    const feind = (ab, ba) => K.rimworldOrganigramm(K.rimworldGeflecht(K.normalisiereRimworld({ colonists: [
+        { id: 'a', name: 'A', social: [{ otherId: 'b', opinion: ab }] }, { id: 'b', name: 'B', social: [{ otherId: 'a', opinion: ba }] }] }))).linien[0];
+    pruefe(feind(-40, -20).totenkopf && !feind(-30, -29).totenkopf && !feind(-90, null).totenkopf, 'Organigramm: Totenkopf nur bei beidseitiger, schlimmer Feindschaft');
+    const bd = K.rimworldBande(gg, 'p1');
+    pruefe(bd.map(x => x.art).join() === 'partner,familie,gemischt', 'Beziehungen: gegliedert, Partner nicht doppelt unter Freunde');
+    pruefe(bd[0].eintraege[0].label === 'Ehemann' && bd[0].eintraege[0].von === 70 && bd[0].eintraege[0].zu === 80, 'Beziehungen: Meinung in beide Richtungen');
+    pruefe(bd[1].eintraege.length === 2 && bd[1].eintraege[0].aussen && bd[1].eintraege[0].von === undefined, 'Beziehungen: Verwandte außerhalb ohne Meinung');
+    pruefe(K.rimworldBande(gg, 'p3')[0].eintraege[0].von === 25 && K.rimworldBande(gg, 'p3')[0].eintraege[0].zu === -30, 'Beziehungen: aus Sicht der jeweiligen Person');
+    pruefe(K.rimworldBande(gg, null).length === 0, 'Beziehungen: ohne Kennung leer');
     pruefe(!K.rimworldGeflecht(K.normalisiereRimworld({ colonists: [{ id: 'p1', name: 'A' }] })).vorhanden, 'Geflecht: ältere Stände ohne social');
     // Vorräte (Mod-Spec kartei.md, Summen je Sorte, Nutzer 17.12.2026)
     const vk = K.normalisiereKolonie({ schemaVersion: 1, colonists: 4, supplies: { nutrition: 100, groups: [

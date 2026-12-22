@@ -56,36 +56,227 @@
         });
     }
 
-    var ARTEN = {
-        'freunde': 'Freunde',
-        'einseitig-freund': 'einseitig',
-        'gemischt': 'zwiespältig',
-        'einseitig-rivale': 'einseitig',
-        'rivalen': 'Rivalen'
+    // ------------------------------------------------------- Organigramm (Nutzer, 22.12.2026)
+
+    var orga = null;          // { plan, geflecht }
+    var gewaehlt = null;      // Kennung der angetippten Person
+    var gezeichneteBreite = 0;
+
+    /** SVG-Element; Texte nur per textContent. */
+    function svg(tag, eigenschaften, text) {
+        var knoten = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.keys(eigenschaften || {}).forEach(function (k) { knoten.setAttribute(k, String(eigenschaften[k])); });
+        if (text !== undefined) knoten.textContent = text;
+        return knoten;
+    }
+
+    /** Eigene, schlichte Zeichen um den Nullpunkt, etwa 20 Einheiten hoch. */
+    var ZEICHEN = {
+        herz: [['path', { d: 'M0 9 C-14 -1 -9 -10 -4.5 -10 C-2 -10 0 -8 0 -6 C0 -8 2 -10 4.5 -10 C9 -10 14 -1 0 9 Z', 'class': 'z-herz' }]],
+        ringe: [['circle', { cx: -4.5, cy: 0, r: 6.5, 'class': 'z-ring' }], ['circle', { cx: 4.5, cy: 0, r: 6.5, 'class': 'z-ring' }]],
+        totenkopf: [['path', { d: 'M0 -11 C-7 -11 -10 -6 -10 -1.5 C-10 2 -8 4 -5.5 5 L-5.5 10 L5.5 10 L5.5 5 C8 4 10 2 10 -1.5 C10 -6 7 -11 0 -11 Z', 'class': 'z-schaedel' }],
+            ['circle', { cx: -4, cy: -1.5, r: 2.6, 'class': 'z-loch' }], ['circle', { cx: 4, cy: -1.5, r: 2.6, 'class': 'z-loch' }],
+            ['path', { d: 'M0 1.8 L-1.4 4.4 L1.4 4.4 Z', 'class': 'z-loch' }], ['path', { d: 'M-2 6.5 V10 M2 6.5 V10', 'class': 'z-zahn' }]]
     };
 
-    function meinung(w) {
-        if (w === null) return 'neutral';
-        return (w > 0 ? '+' : w < 0 ? '−' : '') + Math.abs(w);
+    function zeichenFuer(l) {
+        var z = [];
+        if (l.paar) z.push('herz');
+        if (l.paar === 'Spouse') z.push('ringe');
+        if (l.totenkopf) z.push('totenkopf');
+        return z;
     }
 
-    function zeigeFreunde(beziehungen, grenzen) {
-        var ziel = document.getElementById('freunde-liste');
+    /** Gruppe mit einem oder mehreren Zeichen nebeneinander auf Papiergrund. */
+    function zeichenGruppe(namen, x, y) {
+        var breite = 26 * namen.length;
+        var g = svg('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' });
+        g.appendChild(svg('rect', { x: -breite / 2 - 1, y: -14, width: breite + 2, height: 28, rx: 14, 'class': 'z-grund' }));
+        namen.forEach(function (n, i) {
+            var teil = svg('g', { transform: 'translate(' + (26 * i - breite / 2 + 13) + ' 0)' });
+            ZEICHEN[n].forEach(function (f) { teil.appendChild(svg(f[0], f[1])); });
+            g.appendChild(teil);
+        });
+        return g;
+    }
+
+    function dicke(staerke) { return Math.max(1.5, Math.min(11, staerke / 7)); }
+
+    function farbe(l, vonA) {
+        if (l.art === 'gemischt') return (vonA ? l.ab : l.ba) > 0 ? 'freund' : 'feind';
+        return l.art === 'neutral' ? 'neutral' : /freund/.test(l.art) ? 'freund' : 'feind';
+    }
+
+    function abstandZurLinie(x, y, p, q) {
+        var dx = q.x - p.x, dy = q.y - p.y;
+        var t = Math.max(0, Math.min(1, ((x - p.x) * dx + (y - p.y) * dy) / (dx * dx + dy * dy || 1)));
+        return Math.hypot(p.x + t * dx - x, p.y + t * dy - y);
+    }
+
+    function zeichne() {
+        var ziel = document.getElementById('orga-bild');
+        var breite = Math.floor(ziel.clientWidth);
+        if (!orga || !breite) return;
+        gezeichneteBreite = breite;
+        var personen = orga.plan.personen, linien = orga.plan.linien, n = personen.length;
+        // Breit: Kreis, Namen außen daneben. Reicht der Platz dafür nicht: hochkant in zwei
+        // gewölbten Reihen, die Namen am Rand über bzw. unter den Punkten.
+        var laengster = personen.reduce(function (m, p) { return Math.max(m, p.name.length); }, 0);
+        var rx = Math.min(breite / 2 - laengster * 9 - 26, 330);
+        var schmal = rx < 170;
+        if (schmal) rx = breite / 2 - 14;
+        var ry = Math.max(170, schmal ? n * 24 : Math.min(290, rx));
+        var hoehe = 2 * (ry + 42);
+        var mx = breite / 2, my = hoehe / 2;
+        var orte = {};
+        personen.forEach(function (p, i) {
+            var w = -Math.PI / 2 + 2 * Math.PI * i / n;
+            var c = Math.cos(w), s = Math.sin(w);
+            if (schmal) {
+                // Gleicher Zeilenabstand, damit sich die Namen nicht überlappen
+                s = 4 * Math.min(i, n - i) / n - 1;
+                c = Math.abs(c) < 0.01 ? 0 : (c < 0 ? -1 : 1) * (1 - 0.6 * s * s);
+            }
+            orte[p.id] = { x: mx + rx * c, y: my + ry * s, c: c, s: s };
+        });
+
+        var bild = svg('svg', { width: breite, height: hoehe, viewBox: '0 0 ' + breite + ' ' + hoehe, role: 'group',
+            'aria-label': 'Organigramm der Kolonie. Eine Person wählen, um ihre Beziehungen zu lesen.' });
+        var ebeneLinien = svg('g', { 'aria-hidden': 'true' });
+        var ebeneZeichen = svg('g', { 'aria-hidden': 'true' });
+        var belegt = [];
+        linien.slice().sort(function (a, b) { return a.staerke - b.staerke; }).forEach(function (l) {
+            var a = orte[l.a.id], b = orte[l.b.id];
+            var mitteX = (a.x + b.x) / 2, mitteY = (a.y + b.y) / 2;
+            var g = svg('g', { 'class': 'orga-linie', 'data-a': l.a.id, 'data-b': l.b.id });
+            var strecke = function (x1, y1, x2, y2, f) {
+                g.appendChild(svg('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1),
+                    'class': 'orga-' + f, 'stroke-width': dicke(l.staerke).toFixed(1) }));
+            };
+            if (l.art === 'gemischt') {
+                // Zwiespältig: jede Hälfte in der Farbe der Meinung der Person an diesem Ende
+                strecke(a.x, a.y, mitteX, mitteY, farbe(l, true));
+                strecke(mitteX, mitteY, b.x, b.y, farbe(l, false));
+            } else strecke(a.x, a.y, b.x, b.y, farbe(l, true));
+            ebeneLinien.appendChild(g);
+
+            var zeichen = zeichenFuer(l);
+            if (!zeichen.length) return;
+            // Platz auf der Linie suchen: nicht auf anderen Zeichen, möglichst nicht auf fremden Linien
+            var bester = null;
+            for (var schritt = 0; schritt <= 16; schritt++) {
+                var t = 0.5 + (schritt % 2 ? 1 : -1) * Math.ceil(schritt / 2) * 0.03;
+                var x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+                var zuZeichen = belegt.reduce(function (m, o) { return Math.min(m, Math.hypot(o.x - x, o.y - y)); }, 60);
+                var zuLinien = linien.reduce(function (m, o) { return o === l ? m : Math.min(m, abstandZurLinie(x, y, orte[o.a.id], orte[o.b.id])); }, 18);
+                var wert = zuZeichen + zuLinien;
+                if (!bester || wert > bester.wert + 1) bester = { x: x, y: y, wert: wert };
+            }
+            belegt.push(bester);
+            var zg = zeichenGruppe(zeichen, bester.x, bester.y);
+            zg.setAttribute('class', 'orga-zeichen');
+            zg.setAttribute('data-a', l.a.id);
+            zg.setAttribute('data-b', l.b.id);
+            ebeneZeichen.appendChild(zg);
+        });
+        bild.appendChild(ebeneLinien);
+        bild.appendChild(ebeneZeichen);
+
+        personen.forEach(function (p, i) {
+            var o = orte[p.id];
+            var mitte = Math.abs(o.c) < 0.15;
+            var anker = mitte ? 'middle' : (o.c < 0) === schmal ? 'start' : 'end';
+            var tx = mitte ? o.x : schmal ? (o.c < 0 ? 2 : breite - 2) : o.x + (o.c < 0 ? -16 : 16);
+            var ty = !mitte && !schmal ? o.y + 5 : o.s <= 0.01 ? o.y - 16 : o.y + 26;
+            // Sehr lange Namen kürzen, wenn sich links und rechts sonst treffen; ganz steht der Name in der Auswahl.
+            var platz = schmal && !mitte ? Math.max(Math.floor((breite / 2 - 6) / 7.9), Math.floor((breite - 12) / 7.9) - personen[(n - i) % n].name.length) : Infinity;
+            var kurz = p.name.length > platz ? p.name.slice(0, platz - 1) + '…' : p.name;
+            var g = svg('g', { 'class': 'orga-person', 'data-id': p.id, role: 'button', tabindex: '0', 'aria-label': p.name, 'aria-pressed': 'false' });
+            g.appendChild(svg('circle', { cx: o.x, cy: o.y, r: 22, 'class': 'orga-treffer' }));
+            g.appendChild(svg('circle', { cx: o.x, cy: o.y, r: 9, 'class': 'orga-punkt' }));
+            g.appendChild(svg('text', { x: tx, y: ty, 'text-anchor': anker }, kurz));
+            g.addEventListener('click', function () { waehle(gewaehlt === p.id ? null : p.id); });
+            g.addEventListener('keydown', function (e) {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                waehle(gewaehlt === p.id ? null : p.id);
+            });
+            bild.appendChild(g);
+        });
+
+        ziel.classList.toggle('orga-schmal', schmal);
         ziel.textContent = '';
-        abschnitt('freunde', beziehungen.length > 0);
-        document.getElementById('freunde-satz').textContent = 'Meinung voneinander, wie im Spiel von −100 bis +100. Freund ab +' +
-            grenzen.friend + ', Rivale ab −' + Math.abs(grenzen.rival) + '. Nur Lebende.';
-        beziehungen.forEach(function (b) {
-            var gut = b.art === 'freunde' || b.art === 'einseitig-freund';
-            var klasse = gut ? 'freund' : b.art === 'gemischt' ? 'gemischt' : 'rivale';
-            ziel.appendChild(el('li', { className: 'freunde-eintrag freunde-' + klasse },
-                el('span', { className: 'freunde-art', text: ARTEN[b.art] }),
-                el('span', { className: 'freunde-paar', text: b.a.name + ' und ' + b.b.name }),
-                el('span', { className: 'freunde-meinung' },
-                    el('span', { text: b.a.name + ' → ' + b.b.name + ': ' + meinung(b.ab) }),
-                    el('span', { text: b.b.name + ' → ' + b.a.name + ': ' + meinung(b.ba) }))));
+        ziel.appendChild(bild);
+        hebeHervor();
+    }
+
+    /** Linien der gewählten Person hervorheben, alles andere verblassen lassen. */
+    function hebeHervor() {
+        var ziel = document.getElementById('orga-bild');
+        var verbunden = {};
+        verbunden[gewaehlt] = true;
+        Array.prototype.forEach.call(ziel.querySelectorAll('[data-a]'), function (l) {
+            var a = l.getAttribute('data-a'), b = l.getAttribute('data-b');
+            var dabei = gewaehlt === null || a === gewaehlt || b === gewaehlt;
+            l.classList.toggle('orga-blass', !dabei);
+            if (dabei) { verbunden[a] = true; verbunden[b] = true; }
+        });
+        Array.prototype.forEach.call(ziel.querySelectorAll('.orga-person'), function (g) {
+            var id = g.getAttribute('data-id');
+            g.classList.toggle('orga-gewaehlt', id === gewaehlt);
+            g.classList.toggle('orga-blass', gewaehlt !== null && !verbunden[id]);
+            g.setAttribute('aria-pressed', String(id === gewaehlt));
         });
     }
+
+    function waehle(id) {
+        gewaehlt = id;
+        hebeHervor();
+        var ziel = document.getElementById('orga-person');
+        ziel.textContent = '';
+        var p = orga.plan.personen.filter(function (x) { return x.id === id; })[0];
+        if (!p) {
+            ziel.appendChild(el('p', { className: 'geflecht-satz', text: 'Tippe auf eine Person, um nur ihre Linien zu sehen und ihre Beziehungen zu lesen.' }));
+            return;
+        }
+        ziel.appendChild(el('h3', { className: 'orga-name', text: p.name }));
+        var gruppen = K.rimworldBande(orga.geflecht, id);
+        ziel.appendChild(gruppen.length ? K.bandeListe(gruppen) : el('p', { className: 'geflecht-satz', text: 'Noch keine engen Bande.' }));
+    }
+
+    function zeigeLegende(grenzen) {
+        var ziel = document.getElementById('orga-legende');
+        ziel.textContent = '';
+        function eintrag(inhalt, text) {
+            var bild = svg('svg', { width: 56, height: 28, viewBox: '-28 -14 56 28', 'aria-hidden': 'true' });
+            inhalt.forEach(function (k) { bild.appendChild(k); });
+            ziel.appendChild(el('li', null, bild, el('span', { text: text })));
+        }
+        function strich(f, w, x1, x2) { return svg('line', { x1: x1, y1: 0, x2: x2, y2: 0, 'class': 'orga-' + f, 'stroke-width': w }); }
+        eintrag([strich('freund', 5, -26, 26)], 'Freundschaft (ab +' + grenzen.friend + ')');
+        eintrag([strich('feind', 5, -26, 26)], 'Feindschaft (ab −' + Math.abs(grenzen.rival) + ')');
+        eintrag([strich('freund', 5, -26, 0), strich('feind', 5, 0, 26)], 'zwiespältig: einer mag, einer nicht');
+        eintrag([strich('freund', 2, -26, -2), strich('freund', 9, 2, 26)], 'je dicker, desto stärker');
+        eintrag([zeichenGruppe(['herz'], 0, 0)], 'Liebespaar');
+        eintrag([zeichenGruppe(['herz', 'ringe'], 0, 0)], 'verheiratet');
+        eintrag([zeichenGruppe(['totenkopf'], 0, 0)], 'schlimme Feindschaft');
+    }
+
+    function zeigeOrganigramm(g) {
+        orga = { plan: K.rimworldOrganigramm(g), geflecht: g };
+        abschnitt('organigramm', orga.plan.linien.length > 0);
+        if (!orga.plan.linien.length) return;
+        zeigeLegende(g.grenzen);
+        waehle(null);
+    }
+
+    var warteAufGroesse = null;
+    window.addEventListener('resize', function () {
+        clearTimeout(warteAufGroesse);
+        warteAufGroesse = setTimeout(function () {
+            if (document.getElementById('orga-bild').clientWidth !== gezeichneteBreite) zeichne();
+        }, 150);
+    });
 
     function zeige(ergebnis) {
         var daten = K.normalisiereRimworld(ergebnis.json);
@@ -113,11 +304,12 @@
         }
         zeigePaare(g.paare);
         zeigeFamilien(g.familien);
-        zeigeFreunde(g.beziehungen, g.grenzen);
+        zeigeOrganigramm(g);
         if (!g.paare.length && !g.familien.length && !g.beziehungen.length) {
             hinweise.appendChild(K.hinweis('info', 'Noch keine engen Bande.', 'In der Kolonie gibt es noch keine Paare, Verwandten, Freunde oder Rivalen.'));
         }
         seite.hidden = false;
+        zeichne(); // erst jetzt steht die Breite fest
     }
 
     function lade() {

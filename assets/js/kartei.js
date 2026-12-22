@@ -562,12 +562,13 @@
         GreatGrandparent: -3, GreatGrandchild: 3, UncleOrAunt: -1, NephewOrNiece: 1, GranduncleOrGrandaunt: -2,
         Cousin: 0, Kin: 0
     };
+    var EHEMALS = { ExSpouse: true, ExLover: true };
     var FAMILIE_EHE = { Spouse: 0, Fiance: 0 };
 
     /**
      * Wertet das Geflecht aus (Seite rimworld/geflecht/). Erwartet aufbereitete Daten nach
      * nummeriereNamen. Verbindungen zu Kennungen, die nicht im Stand stehen, entfallen (Mod #57).
-     * Ergebnis: { vorhanden, paare, familien, beziehungen }.
+     * Ergebnis: { vorhanden, personen, paare, familien, beziehungen, grenzen }.
      */
     function rimworldGeflecht(daten) {
         var grenzen = daten.socialThresholds || { friend: 20, rival: -20 };
@@ -706,7 +707,120 @@
         var ordnung = ['freunde', 'einseitig-freund', 'gemischt', 'einseitig-rivale', 'rivalen'];
         beziehungen.sort(function (x, y) { return ordnung.indexOf(x.art) - ordnung.indexOf(y.art); });
 
-        return { vorhanden: vorhanden, paare: paare, familien: familien, beziehungen: beziehungen, grenzen: grenzen };
+        return { vorhanden: vorhanden, personen: reihenfolge.map(function (id) { return personen[id]; }), paare: paare, familien: familien, beziehungen: beziehungen, grenzen: grenzen };
+    }
+
+    /** Mittel beider Meinungen, −100 bis +100. Ohne Meinung (neutral) zählt 0. */
+    function mittlereMeinung(b) { return ((b.ab || 0) + (b.ba || 0)) / 2; }
+
+    /** Ab diesem Mittel beider Meinungen gilt eine Feindschaft als schlimm (Totenkopf im Organigramm). */
+    var SCHLIMME_FEINDSCHAFT = -30;
+
+    /**
+     * Organigramm der Kolonie (Nutzer, 22.12.2026): alle Lebenden im Kreis, dazu die Linien.
+     * Erwartet das Ergebnis von rimworldGeflecht. Freunde und Paare stehen möglichst nebeneinander,
+     * Rivalen möglichst gegenüber; gleiche Daten ergeben immer die gleiche Anordnung.
+     * Ergebnis: { personen, linien: [{ a, b, art, ab, ba, staerke, paar, totenkopf }] }.
+     */
+    function rimworldOrganigramm(g) {
+        var linien = [];
+        var nachPaar = {};
+        function linie(a, b) {
+            var schluessel = [a.id, b.id].sort().join('|');
+            if (!nachPaar[schluessel]) {
+                nachPaar[schluessel] = { a: a, b: b, art: 'neutral', ab: null, ba: null, staerke: 0, paar: null, totenkopf: false };
+                linien.push(nachPaar[schluessel]);
+            }
+            return nachPaar[schluessel];
+        }
+        g.beziehungen.forEach(function (b) {
+            var l = linie(b.a, b.b);
+            l.art = b.art; l.ab = b.ab; l.ba = b.ba;
+            l.staerke = b.art === 'gemischt' ? (Math.abs(b.ab) + Math.abs(b.ba)) / 2 : Math.abs(mittlereMeinung(b));
+            l.totenkopf = b.art === 'rivalen' && mittlereMeinung(b) <= SCHLIMME_FEINDSCHAFT;
+        });
+        // Paare sind nach Art sortiert (Ehe zuerst); frühere Paare bekommen kein Zeichen.
+        g.paare.forEach(function (p) {
+            if (p.a.tot || p.b.tot || EHEMALS[p.def]) return;
+            var l = linie(p.a, p.b);
+            if (!l.paar) l.paar = p.def;
+        });
+
+        var kreis = g.personen.filter(function (p) { return !p.tot; });
+        var n = kreis.length;
+        var platz = {};
+        kreis.forEach(function (p, i) { platz[p.id] = i; });
+        var gewicht = linien.map(function (l) {
+            var w = /rivale/.test(l.art) ? -l.staerke : l.art === 'gemischt' ? 0 : l.staerke;
+            return { a: l.a.id, b: l.b.id, w: w + (l.paar ? 200 : 0) };
+        });
+        function kosten() {
+            return gewicht.reduce(function (s, k) { return s + k.w * Math.sin(Math.PI * Math.abs(platz[k.a] - platz[k.b]) / n); }, 0);
+        }
+        function tausche(i, j) {
+            var p = kreis[i]; kreis[i] = kreis[j]; kreis[j] = p;
+            platz[kreis[i].id] = i; platz[kreis[j].id] = j;
+        }
+        var beste = kosten();
+        for (var runde = 0, besser = true; besser && runde < 20; runde++) {
+            besser = false;
+            for (var i = 0; i < n; i++) {
+                for (var j = i + 1; j < n; j++) {
+                    tausche(i, j);
+                    var neu = kosten();
+                    if (neu < beste - 1e-6) { beste = neu; besser = true; } else tausche(i, j);
+                }
+            }
+        }
+        return { personen: kreis, linien: linien };
+    }
+
+    /**
+     * Beziehungen einer Figur für die Personalakte, gegliedert (Nutzer, 22.12.2026).
+     * Ergebnis: Liste { art, titel, eintraege: [{ label, name, tot, aussen, von, zu }] } ohne leere Gruppen.
+     * von = Meinung dieser Figur über die andere, zu = umgekehrt (null = neutral);
+     * beide fehlen (undefined), wenn es keine Meinung geben kann (Verstorbene, außerhalb der Kolonie).
+     */
+    function rimworldBande(g, id) {
+        var ich = g.personen.filter(function (p) { return p.id === id; })[0];
+        if (!ich) return [];
+        var nachId = {};
+        g.personen.forEach(function (p) { nachId[p.id] = p; });
+        var gruppen = { partner: [], familie: [], freunde: [], gemischt: [], feinde: [] };
+        var schonPartner = {};
+        function sicht(eintrag, anderer) {
+            if (ich.tot || anderer.tot) return eintrag;
+            eintrag.von = null; eintrag.zu = null;
+            ich.person.social.forEach(function (x) { if (x.otherId === anderer.id) eintrag.von = x.opinion; });
+            anderer.person.social.forEach(function (x) { if (x.otherId === id) eintrag.zu = x.opinion; });
+            return eintrag;
+        }
+        ich.person.social.forEach(function (x) {
+            var anderer = nachId[x.otherId];
+            if (!anderer || x.otherId === id) return;
+            x.relations.forEach(function (r) {
+                var paar = PAAR_ARTEN.hasOwnProperty(r.def);
+                var eintrag = sicht({ label: r.label || PAAR_ARTEN[r.def] || 'verwandt', name: anderer.name, tot: anderer.tot, aussen: false }, anderer);
+                gruppen[paar ? 'partner' : 'familie'].push(eintrag);
+                if (paar && !EHEMALS[r.def]) schonPartner[anderer.id] = true;
+            });
+        });
+        ich.person.familyOutside.forEach(function (f) {
+            gruppen[PAAR_ARTEN.hasOwnProperty(f.def) ? 'partner' : 'familie']
+                .push({ label: f.label, name: f.name || 'Name unbekannt', tot: f.dead, aussen: true });
+        });
+        g.beziehungen.filter(function (b) { return b.a.id === id || b.b.id === id; })
+            .sort(function (x, y) { return Math.abs(mittlereMeinung(y)) - Math.abs(mittlereMeinung(x)); })
+            .forEach(function (b) {
+                var anderer = b.a.id === id ? b.b : b.a;
+                var ziel = b.art === 'gemischt' ? 'gemischt' : /freund/.test(b.art) ? 'freunde' : 'feinde';
+                // Der Partner steht schon oben, mit Meinung; nur Ärger wird zusätzlich genannt.
+                if (ziel === 'freunde' && schonPartner[anderer.id]) return;
+                gruppen[ziel].push(sicht({ label: null, name: anderer.name, tot: false, aussen: false }, anderer));
+            });
+        return [['partner', 'Partnerschaft'], ['familie', 'Familie'], ['freunde', 'Freunde'], ['gemischt', 'Zwiespältig'], ['feinde', 'Feinde und Rivalen']]
+            .filter(function (t) { return gruppen[t[0]].length; })
+            .map(function (t) { return { art: t[0], titel: t[1], eintraege: gruppen[t[0]] }; });
     }
 
     /** rimworld/colony.json → aufbereitet. Wirft bei unbrauchbarer Form. */
@@ -1497,6 +1611,36 @@
         return knoten;
     }
 
+    /** Meinung mit Vorzeichen: „+33“, „−20“, ohne Meinung „neutral“. */
+    function meinungText(w) {
+        if (w === null || w === undefined) return 'neutral';
+        return (w > 0 ? '+' : w < 0 ? '−' : '') + Math.abs(w);
+    }
+
+    function meinungFarbig(w) {
+        return el('span', { className: w > 0 ? 'meinung-gut' : w < 0 ? 'meinung-schlecht' : null, text: meinungText(w) });
+    }
+
+    /** Gegliederte Liste der Beziehungen (aus rimworldBande). */
+    function bandeListe(gruppen) {
+        var ziel = el('div', { className: 'bande' });
+        gruppen.forEach(function (g) {
+            ziel.appendChild(el('h4', { className: 'merkmale-titel', text: g.titel }));
+            ziel.appendChild(el.apply(null, ['ul', { className: 'bande-liste bande-' + g.art }].concat(g.eintraege.map(function (e) {
+                return el('li', null,
+                    el('span', { className: 'bande-wer' },
+                        e.label ? el('span', { className: 'bande-label', text: e.label + ': ' }) : null,
+                        el('span', { className: 'bande-name', text: e.name + (e.tot ? ' †' : '') }),
+                        e.aussen ? el('span', { className: 'bande-label', text: ' (außerhalb der Kolonie)' }) : null),
+                    e.von === undefined ? null : el('span', { className: 'bande-meinung' }, meinungFarbig(e.von), ' / ', meinungFarbig(e.zu)));
+            }))));
+        });
+        if (gruppen.some(function (g) { return g.eintraege.some(function (e) { return e.von !== undefined; }); })) {
+            ziel.appendChild(el('p', { className: 'bande-hinweis', text: 'Zahlen: eigene Meinung / Meinung der anderen Person, von −100 bis +100.' }));
+        }
+        return ziel;
+    }
+
     /** Hinweisfeld: art = 'info' | 'warnung' | 'fehler' | 'beispiel'. */
     function hinweis(art, titel, satz) {
         var kinder = [el('strong', { text: titel })];
@@ -1615,6 +1759,9 @@
         nummeriereNamen: nummeriereNamen,
         loeseBeziehungenAuf: loeseBeziehungenAuf,
         rimworldGeflecht: rimworldGeflecht,
+        rimworldOrganigramm: rimworldOrganigramm,
+        rimworldBande: rimworldBande,
+        bandeListe: bandeListe,
         nahrungTage: nahrungTage,
         tierStammbaeume: tierStammbaeume,
         wikiLink: wikiLink,
