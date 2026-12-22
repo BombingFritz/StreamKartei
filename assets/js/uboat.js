@@ -93,8 +93,10 @@
     var hilfeNr = 0;
     var offeneHilfe = null;
 
-    function erklaerung(name) {
-        return erklaerungen.faehigkeiten[name] || erklaerungen.charakter[name] || null;
+    /** Erklärung zu einem Begriff, im Wortlaut passend zur Rolle der Person. */
+    function erklaerung(name, rolle) {
+        var t = erklaerungen.faehigkeiten[name] || erklaerungen.charakter[name] || null;
+        return t ? K.textFuerRolle(t, rolle) : null;
     }
 
     function schliesseHilfe() {
@@ -118,8 +120,8 @@
         if (verschiebung) hilfe.style.left = verschiebung + 'px';
     }
 
-    function merkmal(name) {
-        var t = erklaerung(name);
+    function merkmal(name, rolle) {
+        var t = erklaerung(name, rolle);
         if (!t) return el('span', { className: 'merkmal', text: name });
         var id = 'merkmal-hilfe-' + (++hilfeNr);
         var knoten = el('span', { className: 'merkmal merkmal-erklaert', tabIndex: 0, 'aria-describedby': id },
@@ -132,12 +134,12 @@
         return knoten;
     }
 
-    /** Begriffe mit Komma getrennt, jeder mit seiner Erklärung. */
-    function merkmalListe(namen) {
+    /** Begriffe mit Komma getrennt, jeder mit seiner Erklärung (rolle: typeLabel der Person). */
+    function merkmalListe(namen, rolle) {
         var liste = el('span', { className: 'merkmal-liste' });
         namen.forEach(function (n, i) {
             if (i) liste.appendChild(document.createTextNode(', '));
-            liste.appendChild(merkmal(n));
+            liste.appendChild(merkmal(n, rolle));
         });
         return liste;
     }
@@ -208,8 +210,8 @@
         var orden = ordenWert(p);
         if (orden) zeilen.push(['Orden', orden]);
         // Leere Listen (z. B. noch nicht aufgedeckte Charakterzüge) ohne Zeile.
-        if (p.traits.length) zeilen.push(['Charakter', merkmalListe(p.traits)]);
-        if (p.skills.length) zeilen.push(['Fähigkeiten', merkmalListe(p.skills)]);
+        if (p.traits.length) zeilen.push(['Charakter', merkmalListe(p.traits, p.typeLabel)]);
+        if (p.skills.length) zeilen.push(['Fähigkeiten', merkmalListe(p.skills, p.typeLabel)]);
         var formular = el('dl', { className: 'formular' });
         zeilen.forEach(function (z, i) { formular.appendChild(formularZeile(i + 1, z[0], z[1])); });
 
@@ -249,7 +251,7 @@
                 el('time', { datetime: p.died ? [p.died.jahr, ('0' + p.died.monat).slice(-2), ('0' + p.died.tag).slice(-2)].join('-') : null,
                     text: K.formatKalenderdatum(p.died) })),
             p.decorationNames.length ? K.ordenListe(p.decorationNames, 'tafel-orden') : null,
-            merkmale.length ? el('p', { className: 'tafel-merkmale' }, merkmalListe(merkmale)) : null,
+            merkmale.length ? el('p', { className: 'tafel-merkmale' }, merkmalListe(merkmale, p.typeLabel)) : null,
             tafelAkte);
     }
 

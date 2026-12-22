@@ -490,6 +490,17 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(ms([], '2026-12-21T22:00:00Z', '2026-12-21T22:00:00Z') === null && ms([], '2026-12-21T22:00:00Z', null) === null && ms(null, '2026-12-21T22:00:00Z', '2026-12-20T10:00:00Z') === null,
         'Mods: gleicher Stand, ohne Zeit oder ohne Liste nicht als älter');
 
+    // Beschreibungen passend zur Rolle: Matrose statt Offizier, nur Einzahl (Nutzer, 22.12.2026)
+    pruefe(K.textFuerRolle('Der Offizier spricht Spanisch. Dem Offizier kann ein Matrose zugeteilt werden.', 'Matrose')
+        === 'Der Matrose spricht Spanisch. Dem Matrosen kann ein Matrose zugeteilt werden.', 'Rolle: Nominativ und Dativ');
+    pruefe(K.textFuerRolle('Wenn dieser Offizier an der Station ist; die Anwesenheit des Offiziers', 'Matrose')
+        === 'Wenn dieser Matrose an der Station ist; die Anwesenheit des Matrosen', 'Rolle: Kleinschreibung und Genitiv');
+    pruefe(K.textFuerRolle('Er hat zu Offizieren gute Beziehungen. Torpedooffizier. Offiziersmesse.', 'Matrose')
+        === 'Er hat zu Offizieren gute Beziehungen. Torpedooffizier. Offiziersmesse.', 'Rolle: Mehrzahl und Zusammensetzungen bleiben');
+    pruefe(K.textFuerRolle('Der Offizier lädt schneller.', 'Offizier') === 'Der Offizier lädt schneller.'
+        && K.textFuerRolle('Der Offizier lädt schneller.', 'Kommandant') === 'Der Offizier lädt schneller.'
+        && K.textFuerRolle(null, 'Matrose') === null, 'Rolle: Offiziere und Kommandant unverändert');
+
     // Versionskennung: alle Seiten laden Skripte und Stile mit dem aktuellen Prüfwert, Notfall-Skript zuerst (Nutzer, 22.12.2026)
     const Stand = require('../tools/stand.js');
     const v = Stand.stand();
