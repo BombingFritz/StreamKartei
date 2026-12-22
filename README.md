@@ -68,6 +68,8 @@ Weitere Hinweise auf der Seite:
 | `beispiel/` | Erfundene Beispieldaten |
 | `test/format-test.js` | Prüft Beispieldaten und Hilfen |
 | `tools/serve.js` | Kleiner Server zum lokalen Testen |
+| `tools/stand.js` | Setzt die Versionskennung `?v=…` (Prüfwert über Skripte und Stile) in allen Seiten; nach jeder Änderung an `assets/js` oder `assets/css` ausführen |
+| `assets/js/notfall.js` | Lädt als erstes Skript: bricht ein Skript beim Laden ab, zeigt die Seite „Neu laden“ statt leer zu bleiben |
 | `.nojekyll` | GitHub Pages veröffentlicht die Dateien unverändert |
 
 Eine neue Spielseite: eigener Ordner wie `uboat/` oder `rimworld/`, eigenes Skript, Eintrag in `SPIELSEITEN` in `assets/js/kartei.js`. Spiele aus `index.json` ohne eigene Seite zeigt die Startseite mit „Seite folgt“.

@@ -24,6 +24,7 @@
 ## Arbeitsweise
 - Eigener Branch vom aktuellen `main` (`git checkout --no-track -b <name> origin/main`), kleine Commits.
 - Kann die Session nicht pushen, veröffentlicht der Nutzer den Branch (GitHub Desktop); danach den Pull Request sofort anlegen. Gemergt wird nur vom Nutzer.
+- Nach jeder Änderung an `assets/js` oder `assets/css`: `node tools/stand.js` (setzt die Versionskennung `?v=` in allen Seiten, damit Browser keine alten und neuen Dateien mischen; Nutzer, 22.12.2026). Der Test prüft das.
 - Vor jedem Commit: `node test/format-test.js`. Änderungen an der Seite lokal ansehen (`node tools/serve.js`, dann http://localhost:8080/?beispiel), auch in Handybreite.
 - Ergebnisse ehrlich trennen: statisch geprüft, automatisiert getestet, im Browser angesehen, vom Nutzer bestätigt.
 

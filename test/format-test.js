@@ -490,6 +490,18 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(ms([], '2026-12-21T22:00:00Z', '2026-12-21T22:00:00Z') === null && ms([], '2026-12-21T22:00:00Z', null) === null && ms(null, '2026-12-21T22:00:00Z', '2026-12-20T10:00:00Z') === null,
         'Mods: gleicher Stand, ohne Zeit oder ohne Liste nicht als älter');
 
+    // Versionskennung: alle Seiten laden Skripte und Stile mit dem aktuellen Prüfwert, Notfall-Skript zuerst (Nutzer, 22.12.2026)
+    const Stand = require('../tools/stand.js');
+    const v = Stand.stand();
+    for (const seite of Stand.seiten()) {
+        const html = fs.readFileSync(seite, 'utf8');
+        const rel = path.relative(WURZEL, seite);
+        const verweise = [...html.matchAll(/(?:src|href)="((?:\.\.\/)*assets\/(?:js|css)\/[^"]+)"/g)].map(m => m[1]);
+        pruefe(verweise.length > 0 && verweise.every(a => a.endsWith('?v=' + v)), rel + ': Skripte und Stile mit aktueller Kennung (sonst „node tools/stand.js“ ausführen)');
+        const skripte = verweise.filter(a => /\.js\?/.test(a));
+        pruefe(/assets\/js\/notfall\.js\?/.test(skripte[0] || '') && /assets\/js\/kartei\.js\?/.test(skripte[1] || ''), rel + ': erst notfall.js, dann kartei.js');
+    }
+
     // Turmembleme: jede Datei aus TURMEMBLEME in uboat.js liegt vor und ist klein
     const uboatJs = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'uboat.js'), 'utf8');
     const embleme = [...uboatJs.matchAll(/bild: '([^']+)'/g)].map(m => m[1]);

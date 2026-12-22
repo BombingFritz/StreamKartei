@@ -425,7 +425,7 @@
         hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Personalakten …' }));
         // colony.json ist freiwillig: fehlt sie, bleibt die Kolonie-Karte weg.
         var kolonie = K.ladeDaten('rimworld/colony.json', wurzel).catch(function () { return null; });
-        Promise.all([K.ladeDaten('rimworld/pawns.json', wurzel), kolonie]).then(zeige).catch(function (fehler) {
+        Promise.all([K.ladeDaten('rimworld/pawns.json', wurzel), kolonie]).then(zeige, function (fehler) {
             hinweise.textContent = '';
             seite.hidden = true;
             ['stand-gespeichert', 'stand-veroeffentlicht'].forEach(function (id) {

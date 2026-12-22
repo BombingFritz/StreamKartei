@@ -88,7 +88,8 @@
      * 21.12.2026). Texte aus dem Spiel über den Server (skillDescriptions,
      * traitDescriptions); ohne Text bleibt der Begriff schlicht.
      */
-    var erklaerungen = { faehigkeiten: K.beschreibungen(null), charakter: K.beschreibungen(null) };
+    // Beim Laden nichts aus kartei.js aufrufen, was neuer ist als die Seite selbst
+    var erklaerungen = { faehigkeiten: Object.create(null), charakter: Object.create(null) };
     var hilfeNr = 0;
     var offeneHilfe = null;
 
@@ -718,7 +719,7 @@
     function lade() {
         hinweise.textContent = '';
         hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Besatzungsliste …' }));
-        K.ladeDaten('uboat/crew.json', wurzel).then(zeige).catch(function (fehler) {
+        K.ladeDaten('uboat/crew.json', wurzel).then(zeige, function (fehler) {
             hinweise.textContent = '';
             seite.hidden = true;
             ['stand-gespeichert', 'stand-veroeffentlicht'].forEach(function (id) {
