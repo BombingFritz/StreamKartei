@@ -576,6 +576,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
     pruefe(gg.familien[0].stufen[0][0].name === 'Hilde' && gg.familien[0].stufen[2][0].name === 'Name unbekannt', 'Geflecht: Mutter oben, Kind ohne Namen unten');
     pruefe(gg.familien[0].stufen[1].some(k => k.name === 'Dora' && k.tot), 'Geflecht: Verstorbene in der Familie');
     pruefe(gg.beziehungen.length === 2 && gg.beziehungen.some(b => b.a.name === 'Anna' && b.b.name === 'Carl' && b.art === 'gemischt'), 'Geflecht: Freunde und Rivalen in beide Richtungen');
+    pruefe(K.rimworldModLink(' Harmony') === 'https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077' && K.rimworldModLink('Unbekannt') === null && K.rimworldModLink('constructor') === null, 'RimWorld: Mods mit Steam-Link, unbekannte ohne (Nutzer, 22.12.2026)');
     // Organigramm und gegliederte Beziehungen (Nutzer, 22.12.2026)
     const og = K.rimworldOrganigramm(gg);
     pruefe(og.personen.length === 3 && !og.personen.some(p => p.tot), 'Organigramm: alle Lebenden, keine Verstorbenen');

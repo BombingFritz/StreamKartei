@@ -412,7 +412,7 @@
         k.addEventListener('click', function () { zeigeRangliste(k.getAttribute('data-art')); });
     });
 
-    /** Mods: bei RimWorld nur Namen (ohne die offiziellen Inhalte), Reihenfolge wie geliefert. */
+    /** Mods: bei RimWorld nur Namen (ohne die offiziellen Inhalte), bekannte mit Link zu Steam, Reihenfolge wie geliefert. */
     function zeigeMods(mods) {
         var abschnitt = document.getElementById('mods');
         var ziel = document.getElementById('mods-inhalt');
@@ -423,7 +423,10 @@
         document.getElementById('mods-anzahl').textContent = '(' + mods.length + ')';
         ziel.appendChild(el('p', { className: 'mods-satz', text: 'Aktiv im Spiel, ohne die offiziellen Inhalte, Reihenfolge der Ladeliste.' }));
         ziel.appendChild(el.apply(null, ['ol', { className: 'mods-liste' }].concat(mods.map(function (m) {
-            return el('li', null, el('span', { text: m }));
+            var link = K.rimworldModLink(m);
+            return el('li', null, link
+                ? el('a', { href: link, target: '_blank', rel: 'noopener noreferrer', title: 'Im Steam Workshop ansehen', text: m })
+                : el('span', { text: m }));
         }))));
     }
 

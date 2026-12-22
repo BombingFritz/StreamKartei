@@ -352,6 +352,25 @@
         }).join(' ') || String(id);
     }
 
+    /**
+     * Steam-Workshop-Nummern der RimWorld-Mods nach Namen (Nutzer, 22.12.2026). Die Mod schickt nur Namen;
+     * eingetragen ist nur, was im Workshop unter genau diesem Namen gefunden wurde. Neue Mods hier ergänzen,
+     * unbekannte bleiben ohne Link.
+     */
+    var RIMWORLD_WORKSHOP = {
+        'harmony': '2009463077',
+        '[cap] rimworld interactive chat service': '3603078790',
+        'i will be back': '3400259397',
+        'pick up and haul': '1279012058',
+        'treat dying first': '3636672522'
+    };
+
+    /** Link zur Steam-Seite einer RimWorld-Mod oder null. */
+    function rimworldModLink(name) {
+        var schluessel = String(name || '').trim().toLowerCase();
+        return RIMWORLD_WORKSHOP.hasOwnProperty(schluessel) ? steamLink(RIMWORLD_WORKSHOP[schluessel]) : null;
+    }
+
     function steamLink(workshopId) {
         return workshopId ? 'https://steamcommunity.com/sharedfiles/filedetails/?id=' + encodeURIComponent(workshopId) : null;
     }
@@ -1802,6 +1821,7 @@
         rimworldTag: rimworldTag,
         nummeriereNamen: nummeriereNamen,
         loeseBeziehungenAuf: loeseBeziehungenAuf,
+        rimworldModLink: rimworldModLink,
         rimworldGeflecht: rimworldGeflecht,
         rimworldOrganigramm: rimworldOrganigramm,
         rimworldBande: rimworldBande,
