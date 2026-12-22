@@ -509,6 +509,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
         const rel = path.relative(WURZEL, seite);
         const verweise = [...html.matchAll(/(?:src|href)="((?:\.\.\/)*assets\/(?:js|css)\/[^"]+)"/g)].map(m => m[1]);
         pruefe(verweise.length > 0 && verweise.every(a => a.endsWith('?v=' + v)), rel + ': Skripte und Stile mit aktueller Kennung (sonst „node tools/stand.js“ ausführen)');
+        if (/http-equiv="refresh"/.test(html)) continue; // reine Weiterleitung ohne Skripte
         const skripte = verweise.filter(a => /\.js\?/.test(a));
         pruefe(/assets\/js\/notfall\.js\?/.test(skripte[0] || '') && /assets\/js\/kartei\.js\?/.test(skripte[1] || ''), rel + ': erst notfall.js, dann kartei.js');
     }
@@ -669,7 +670,7 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 (function seiten() {
     const vorher = fehler;
     const dateien = ['index.html', 'uboat/index.html', 'rimworld/index.html', 'rimworld/kolonie/index.html',
-        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js', 'rimworld/vorraete/index.html', 'assets/js/vorraete.js', 'rimworld/tiere/index.html', 'assets/js/tiere.js'];
+        'assets/js/kartei.js', 'assets/js/start.js', 'assets/js/uboat.js', 'assets/js/rimworld.js', 'assets/js/kolonie.js', 'rimworld/geflecht/index.html', 'assets/js/geflecht.js', 'rimworld/vorraete/index.html', 'rimworld/tiere/index.html'];
     dateien.forEach(d => {
         const inhalt = fs.readFileSync(path.join(WURZEL, d), 'utf8');
         pruefe(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(inhalt), d + ': kein HTML aus Daten');
@@ -708,6 +709,10 @@ if (extra[1]) pruefeIndexDatei(path.resolve(extra[1]));
 
     const kolHtml = fs.readFileSync(path.join(WURZEL, 'rimworld/kolonie/index.html'), 'utf8');
     pruefe(/id="zur-akten-sprung"/.test(kolHtml.match(/<nav class="sprung[\s\S]*?<\/nav>/)[0]), 'Kolonie: Personalakten in der Sprungleiste (Nutzer, 17.12.2026)');
+
+    pruefe(['wohlstand', 'vorraete', 'tiere', 'stammbaeume', 'mods'].every(id => kolHtml.includes('<section id="' + id + '"') && kolHtml.includes('id="sprung-' + id + '"')), 'Kolonie: Vorräte und Tiere mit auf der Statistik-Seite (Nutzer, 22.12.2026)');
+    pruefe(!/href="(vorraete|tiere)\//.test(rwHtml), 'RimWorld: Vorräte und Tiere nicht in der Hauptnavigation');
+    ['vorraete', 'tiere'].forEach(d => pruefe(fs.readFileSync(path.join(WURZEL, 'rimworld', d, 'index.html'), 'utf8').includes('url=../kolonie/#' + d), 'Alte Adresse ' + d + ' leitet weiter'));
 
     if (fehler === vorher) ok('Seiten ohne innerHTML, Cookies und fremde Skripte; UBOAT-Aufbau wie gewünscht');
 })();

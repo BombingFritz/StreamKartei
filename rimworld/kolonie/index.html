@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta name="description" content="Statistik unserer RimWorld-Kolonie: Wohlstand, Bewohner, Stimmung und aktive Mods">
+    <meta name="description" content="Statistik unserer RimWorld-Kolonie: Wohlstand, Vorräte, Tiere und aktive Mods">
     <title>Statistik der Kolonie – RimWorld</title>
     <!-- Vorschau beim Verlinken (Discord, Messenger usw.) -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://bombingfritz.github.io/StreamKartei/rimworld/kolonie/">
     <meta property="og:title" content="Statistik der Kolonie – RimWorld">
-    <meta property="og:description" content="Statistik unserer RimWorld-Kolonie: Wohlstand, Bewohner, Stimmung und aktive Mods">
+    <meta property="og:description" content="Statistik unserer RimWorld-Kolonie: Wohlstand, Vorräte, Tiere und aktive Mods">
     <meta property="og:image" content="https://bombingfritz.github.io/StreamKartei/assets/img/vorschau.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="Aktenordner mit der Aufschrift Streamkartei und dem bF-Logo von BombingFritz">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
-    <link rel="stylesheet" href="../../assets/css/kartei.css?v=096c149517">
+    <link rel="stylesheet" href="../../assets/css/kartei.css?v=0c51654e3d">
 </head>
 <body class="seite-rimworld seite-kolonie">
     <header class="kopf">
@@ -38,11 +38,12 @@
         <nav class="sprung sprung-kolonie" aria-label="Auf dieser Seite">
             <a href="../" id="zur-akten-sprung" class="sprung-unterseite">← Personalakten der Kolonie</a>
             <a href="#wohlstand" id="sprung-wohlstand" hidden>Wohlstand</a>
+            <a href="#vorraete" id="sprung-vorraete" hidden>Vorräte</a>
+            <a href="#tiere" id="sprung-tiere" hidden>Tiere</a>
+            <a href="#stammbaeume" id="sprung-stammbaeume" hidden>Stammbäume</a>
             <a href="#mods" id="sprung-mods" hidden>Mods</a>
             <a href="../geflecht/" id="zum-geflecht" class="sprung-unterseite">Soziales Geflecht →</a>
-            <a href="../vorraete/" id="zu-vorraeten" class="sprung-unterseite">Vorräte →</a>
-            <a href="../tiere/" id="zu-tieren" class="sprung-unterseite">Tiere →</a>
-            <a href="https://bombingfritz.github.io/RimWorld-Preisliste/" id="zum-regelwerk" class="sprung-unterseite" rel="noopener">Regelwerk: Befehle, Preise, Mechaniken →</a>
+            <a href="https://bombingfritz.github.io/RimWorld-Preisliste/" id="zum-regelwerk" class="sprung-unterseite sprung-regelwerk" rel="noopener">Regelwerk der Twitch Integration →</a>
         </nav>
 
         <div id="hinweise"></div>
@@ -51,6 +52,22 @@
             <section id="wohlstand" aria-labelledby="wohlstand-titel" hidden>
                 <h2 id="wohlstand-titel" class="abschnitt-titel">Wohlstand</h2>
                 <div class="karriere" id="wohlstand-inhalt"></div>
+            </section>
+
+            <section id="vorraete" aria-labelledby="vorraete-titel" hidden>
+                <h2 id="vorraete-titel" class="abschnitt-titel">Vorräte</h2>
+                <div class="karriere" id="vorraete-inhalt"></div>
+            </section>
+
+            <section id="tiere" aria-labelledby="tiere-titel" hidden>
+                <h2 id="tiere-titel" class="abschnitt-titel">Tiere <span class="anzahl" id="tiere-anzahl"></span></h2>
+                <div class="tier-arten" id="tiere-liste"></div>
+            </section>
+
+            <section id="stammbaeume" aria-labelledby="stammbaeume-titel" hidden>
+                <h2 id="stammbaeume-titel" class="abschnitt-titel">Stammbäume</h2>
+                <p class="geflecht-satz">Älteste Generation oben. Das Spiel kennt die Eltern nur bei Tieren, die in der Kolonie geboren oder geschlüpft sind.</p>
+                <div id="stammbaeume-liste"></div>
             </section>
 
             <section id="mods" class="mods" aria-labelledby="mods-titel" hidden>
@@ -62,12 +79,12 @@
 
     <footer class="fuss">
         <p><a href="../" id="zur-akten-fuss">← Personalakten der Kolonie</a> · <a href="../../" id="zur-start-fuss">Spielauswahl</a></p>
-        <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Werte der Heimatkarte mit den meisten Kolonisten.</p>
+        <p>Die Daten schickt die RimWorld-Mod an den Stream-Server, der sie veröffentlicht, höchstens alle 10 Minuten. Werte der Heimatkarte mit den meisten Kolonisten. Vorräte: was dort in Lagerzonen und Regalen liegt. Tiere: alle der Kolonie, auch in Karawanen.</p>
         <p>Keine Cookies, kein Tracking, keine fremden Skripte. Fanseite ohne Verbindung zum Hersteller des Spiels.</p>
     </footer>
 
-    <script src="../../assets/js/notfall.js?v=096c149517"></script>
-    <script src="../../assets/js/kartei.js?v=096c149517"></script>
-    <script src="../../assets/js/kolonie.js?v=096c149517"></script>
+    <script src="../../assets/js/notfall.js?v=0c51654e3d"></script>
+    <script src="../../assets/js/kartei.js?v=0c51654e3d"></script>
+    <script src="../../assets/js/kolonie.js?v=0c51654e3d"></script>
 </body>
 </html>
