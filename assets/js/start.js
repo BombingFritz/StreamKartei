@@ -45,7 +45,7 @@
         ziel.setAttribute('aria-busy', 'true');
         ziel.textContent = '';
         ziel.appendChild(el('p', { className: 'laedt', text: 'Lade Spiele …' }));
-        K.ladeDaten('index.json', wurzel).then(zeige).catch(function (fehler) {
+        K.ladeDaten('index.json', wurzel).then(zeige, function (fehler) {
             ziel.textContent = '';
             ziel.removeAttribute('aria-busy');
             ziel.appendChild(K.fehlerHinweis(fehler, lade));

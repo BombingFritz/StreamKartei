@@ -84,7 +84,7 @@
     function lade() {
         hinweise.textContent = '';
         hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Statistik der Kolonie …' }));
-        K.ladeDaten('rimworld/colony.json', wurzel).then(zeige).catch(function (fehler) {
+        K.ladeDaten('rimworld/colony.json', wurzel).then(zeige, function (fehler) {
             hinweise.textContent = '';
             seite.hidden = true;
             ['stand-gespeichert', 'stand-veroeffentlicht'].forEach(function (id) {

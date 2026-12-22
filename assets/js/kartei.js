@@ -281,6 +281,34 @@
         return tabelle;
     }
 
+    /*
+     * Die Spieltexte der Fähigkeiten sprechen immer vom Offizier („Der
+     * Offizier spricht fließend Spanisch.“). Bei Matrosen (im Spiel sieht man
+     * ihre Fähigkeiten sonst nicht) steht stattdessen die passende Form von
+     * „Matrose“ (Wunsch Nutzer, 22.12.2026). Nur die Einzahl mit Artikel oder
+     * Pronomen davor; die Mehrzahl („zu Offizieren im Hauptquartier“) meint
+     * andere Personen und bleibt. Kommandant und Offiziere: Text wie im Spiel.
+     */
+    var ROLLEN_FORMEN = [
+        // [Wort davor (Groß- oder Kleinschreibung wird übernommen), Offizier-Form, Matrose-Form]
+        ['der', 'Offizier', 'Matrose'], ['dieser', 'Offizier', 'Matrose'], ['ein', 'Offizier', 'Matrose'],
+        ['jeder', 'Offizier', 'Matrose'], ['kein', 'Offizier', 'Matrose'],
+        ['den', 'Offizier', 'Matrosen'], ['diesen', 'Offizier', 'Matrosen'], ['einen', 'Offizier', 'Matrosen'],
+        ['dem', 'Offizier', 'Matrosen'], ['diesem', 'Offizier', 'Matrosen'], ['einem', 'Offizier', 'Matrosen'],
+        ['des', 'Offiziers', 'Matrosen'], ['dieses', 'Offiziers', 'Matrosen'], ['eines', 'Offiziers', 'Matrosen']
+    ];
+
+    /** Beschreibung passend zur Rolle der Person (typeLabel aus den Daten). */
+    function textFuerRolle(beschreibung, rolle) {
+        if (typeof beschreibung !== 'string' || rolle !== 'Matrose') return beschreibung;
+        var t = beschreibung;
+        ROLLEN_FORMEN.forEach(function (f) {
+            var muster = new RegExp('(^|[^A-Za-zÄÖÜäöüß])([' + f[0].charAt(0).toUpperCase() + f[0].charAt(0) + ']' + f[0].slice(1) + ')(\\s+)' + f[1] + '(?![A-Za-zÄÖÜäöüß])', 'g');
+            t = t.replace(muster, function (m, vor, wort, raum) { return vor + wort + raum + f[2]; });
+        });
+        return t;
+    }
+
     /**
      * Mod-Liste aus einem älteren Spielstand derselben Kampagne? Dann die
      * Speicherzeit dieses Spielstands, sonst null.
@@ -1558,6 +1586,7 @@
         normalisiereIndex: normalisiereIndex,
         normalisiereUboat: normalisiereUboat,
         beschreibungen: beschreibungen,
+        textFuerRolle: textFuerRolle,
         modsAusAelteremStand: modsAusAelteremStand,
         gruppiereCrew: gruppiereCrew,
         istReserve: istReserve,

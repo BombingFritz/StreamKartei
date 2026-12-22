@@ -149,7 +149,7 @@
         hinweise.textContent = '';
         hinweise.appendChild(el('p', { className: 'laedt', text: 'Lade die Tiere der Kolonie …' }));
         var akten = K.ladeDaten('rimworld/pawns.json', wurzel).catch(function () { return null; });
-        Promise.all([K.ladeDaten('rimworld/colony.json', wurzel), akten]).then(zeige).catch(function (fehler) {
+        Promise.all([K.ladeDaten('rimworld/colony.json', wurzel), akten]).then(zeige, function (fehler) {
             hinweise.textContent = '';
             seite.hidden = true;
             ['stand-gespeichert', 'stand-veroeffentlicht'].forEach(function (id) {
