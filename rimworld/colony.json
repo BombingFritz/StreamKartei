@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "game": "rimworld",
+  "gameVersion": "1.7.5041 rev1065",
+  "generatedAt": "2026-12-24T00:52:28.910Z",
+  "colonyName": "Spargonien",
+  "factionName": "Die Spargeldübler",
+  "dateLabel": "4. Dezebruar 5500",
+  "daysPassed": 33,
+  "storyteller": "Cassandra Classic",
+  "difficulty": "Ums Überleben kämpfen",
+  "biome": "Borealer Nadelwald",
+  "wealth": {
+    "total": 52169,
+    "items": 28984,
+    "buildings": 12646,
+    "pawns": 10539
+  },
+  "colonists": 13,
+  "prisoners": 1,
+  "animals": 13,
+  "deceased": 4,
+  "averageMood": 74,
+  "colonyKarma": {
+    "value": 3,
+    "label": "ausgeglichen"
+  },
+  "mods": [
+    "Harmony",
+    "[CAP] Rimworld Interactive Chat Service",
+    "I will be back",
+    "Pick Up And Haul",
+    "Twitch Companion for RimWorld",
+    "Treat Dying First"
+  ],
+  "colonyAnimals": [
+    {
+      "id": "a247317",
+      "name": null,
+      "species": "Esel",
+      "genderLabel": "Weibchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (zweites Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a247318",
+      "name": null,
+      "species": "Esel",
+      "genderLabel": "Männchen",
+      "ageBiological": 10,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a38443",
+      "name": "Cha-Cha",
+      "species": "Meerschweinchen",
+      "genderLabel": "Weibchen",
+      "ageBiological": 2,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a47470",
+      "name": "Heinz",
+      "species": "Muffalo",
+      "genderLabel": "Männchen",
+      "ageBiological": 18,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a230353",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Männchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": []
+    },
+    {
+      "id": "a250788",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": []
+    },
+    {
+      "id": "a47469",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 3,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a47473",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Männchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Kratznarbe (juckend)",
+          "part": "Linkes Vorderbein"
+        }
+      ]
+    },
+    {
+      "id": "a92630",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Jugendlicher",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": []
+    },
+    {
+      "id": "a248962",
+      "name": "Fresssack",
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107749",
+      "fatherId": "a107747",
+      "health": [
+        {
+          "label": "Hypothermie (zitternd)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a107746",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 2,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a107747",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Männchen",
+      "ageBiological": 4,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Hypothermie (zitternd)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a107748",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (erstes Trimester)",
+          "part": null
+        },
+        {
+          "label": "Hypothermie (zitternd)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a107749",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 6,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (zweites Trimester)",
+          "part": null
+        },
+        {
+          "label": "Hypothermie (zitternd)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a250335",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107748",
+      "fatherId": "a107747",
+      "health": [
+        {
+          "label": "Hypothermie (zitternd)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a250520",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107746",
+      "fatherId": "a107747",
+      "health": [
+        {
+          "label": "Hypothermie (zitternd)",
+          "part": null
+        }
+      ]
+    }
+  ],
+  "colonyAnimalsDeceased": [],
+  "colonyAnimalsTruncated": false,
+  "wiki": {
+    "Cassandra Classic": "Cassandra Classic",
+    "Ums Überleben kämpfen": "Strive to survive",
+    "Borealer Nadelwald": "Boreal forest",
+    "Meerschweinchen": "Guinea pig",
+    "Zahmheit": "Tameness",
+    "Ziege": "Goat",
+    "Trächtig (zweites Trimester)": "Pregnant",
+    "Hypothermie (zitternd)": "Hypothermia",
+    "Muffalo": "Muffalo",
+    "Trächtig (erstes Trimester)": "Pregnant",
+    "Kratznarbe (juckend)": "Scratch",
+    "Esel": "Donkey"
+  },
+  "supplies": {
+    "nutrition": 227.1,
+    "groups": [
+      {
+        "key": "food",
+        "label": "Nahrung",
+        "count": 2975,
+        "value": 2822
+      },
+      {
+        "key": "meals",
+        "label": "Mahlzeiten",
+        "count": 1906,
+        "value": 3199
+      },
+      {
+        "key": "medicine",
+        "label": "Medizin",
+        "count": 9,
+        "value": 90
+      },
+      {
+        "key": "drugs",
+        "label": "Drogen",
+        "count": 26,
+        "value": 380
+      },
+      {
+        "key": "weapons",
+        "label": "Waffen",
+        "count": 12,
+        "value": 784
+      },
+      {
+        "key": "apparel",
+        "label": "Kleidung",
+        "count": 29,
+        "value": 2601
+      },
+      {
+        "key": "resources",
+        "label": "Rohstoffe",
+        "count": 3043,
+        "value": 5882
+      }
+    ]
+  },
+  "publishedAt": "2026-12-24T00:52:28.978Z"
+}

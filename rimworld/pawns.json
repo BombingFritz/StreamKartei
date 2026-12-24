@@ -1,0 +1,3021 @@
+{
+  "schemaVersion": 1,
+  "game": "rimworld",
+  "gameVersion": "1.7.5041 rev1065",
+  "generatedAt": "2026-12-24T00:52:28.910Z",
+  "socialThresholds": {
+    "friend": 20,
+    "rival": -20
+  },
+  "colonists": [
+    {
+      "id": "p93035",
+      "name": "ArktossGaming",
+      "nameFirst": "Danny",
+      "nameNick": "ArktossGaming",
+      "nameLast": "Zitro",
+      "title": "Waldstreuner",
+      "genderLabel": "Männlich",
+      "ageBiological": 39,
+      "ageChronological": 128,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 100,
+      "childhood": {
+        "title": "Waldkind",
+        "description": "Als <color=#D09B61FF>ArktossGaming</color> noch ein Baby war, verlierte seine Mutter den Verstand und setzte ihn im Wald aus.\n\n<color=#D09B61FF>ArktossGaming</color> wurde von wilden Menschen aufgezogen. Er hatte den Ruf, Tiere sowohl zu mögen als auch zu töten.\r\n\r\nNahkampf: +2\r\nTiere: +2\r\n\r\nForschen deaktiviert\r\nHandwerk: Drogen synthetisieren deaktiviert"
+      },
+      "adulthood": {
+        "title": "Waldstreuner",
+        "description": "<color=#D09B61FF>ArktossGaming</color> war der Anführer einer Gruppe wilder Waldmenschen. Sie suchten nach Nahrung, jagten Tiere und ermordeten sogar zivilisiertere Menschen, um an ihre glänzenden Gegenstände zu kommen.\r\n\r\nNahkampf: +3\r\nHandwerk: +2\r\nSozial: +4\r\n\r\nBergbau deaktiviert"
+      },
+      "traits": [
+        "Drogen-Faszination"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 10,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Kochen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 8,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        }
+      ],
+      "health": [
+        {
+          "label": "Alte Schussverletzung",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": "Speer aus Stahl (gut)",
+      "apparel": [
+        "Hemd aus Schafwolle (normal 92%)",
+        "Hose aus Stoff (normal 89%)",
+        "Parka aus Stoff (normal 94%)",
+        "Helm aus Stahl (normal 96%)"
+      ],
+      "relations": [
+        {
+          "label": "Geliebte",
+          "otherId": "p47529"
+        }
+      ],
+      "social": [
+        {
+          "otherId": "p50513",
+          "opinion": 23,
+          "relations": []
+        },
+        {
+          "otherId": "p52659",
+          "opinion": 32,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 57,
+          "relations": []
+        },
+        {
+          "otherId": "p89370",
+          "opinion": 56,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -26,
+          "relations": []
+        },
+        {
+          "otherId": "p230492",
+          "opinion": 19,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -10,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": 42,
+          "relations": [
+            {
+              "def": "Lover",
+              "label": "Geliebte"
+            }
+          ]
+        },
+        {
+          "otherId": "p248811",
+          "opinion": 32,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 4,
+      "killsAnimals": 0,
+      "daysAsColonist": 19.1,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p50513",
+      "name": "binneo_",
+      "nameFirst": "Irbiarño",
+      "nameNick": "binneo_",
+      "nameLast": "Ivas",
+      "title": "Wissenshüterin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 31,
+      "ageChronological": 110,
+      "xenotype": "Normal",
+      "statusLabel": "mit einer Karawane unterwegs",
+      "mood": 69,
+      "childhood": {
+        "title": "Stammeskind",
+        "description": "<color=#D09B61FF>Binneo_</color> wuchs in einem Stamm auf, lief im Dorf herum, begleitete die Muffaloherden und bekam von ihren Eltern wichtige Fertigkeiten beigebracht.\n\nSie hat weder lesen gelernt noch eine Maschine gesehen, die keine antike Ruine war.\r\n\r\nFernkampf: +2\r\nNahkampf: +2\r\nPflanzen: +2\r\nIntellekt: -3"
+      },
+      "adulthood": {
+        "title": "Wissenshüterin",
+        "description": "<color=#D09B61FF>Binneo_</color> entstammte einer langen Ahnenreihe von Wissenshütern in ihrem Stamm. Allabendlich gab sie am Lagerfeuer altes Wissen und Lebensweisheiten in Form von Geschichten weiter.\r\n\r\nKunst: +2\r\nSozial: +3\r\nIntellekt: +2"
+      },
+      "traits": [
+        "Raufbold"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 12,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 8,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 7,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Bissnarbe",
+          "part": "Linkes Auge"
+        },
+        {
+          "label": "Zertrümmert",
+          "part": "Nase"
+        }
+      ],
+      "weapon": "Speer aus Stahl (gut)",
+      "apparel": [
+        "Stammeskleidung aus Blaufell (normal 99%)",
+        "Parka aus Stoff (gut 92%)",
+        "Schlappmütze aus Stoff (normal 84%)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 25,
+          "relations": []
+        },
+        {
+          "otherId": "p52659",
+          "opinion": 15,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 63,
+          "relations": []
+        },
+        {
+          "otherId": "p1190",
+          "opinion": 27,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": 12,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -15,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": 30,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 7,
+      "killsAnimals": 3,
+      "daysAsColonist": 29.4,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p251333",
+      "name": "dasandro1988",
+      "nameFirst": "Omar",
+      "nameNick": "dasandro1988",
+      "nameLast": "Biaa",
+      "title": "Buddlerin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 44,
+      "ageChronological": 64,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 50,
+      "childhood": {
+        "title": "Ausgesetztes Kind",
+        "description": "<color=#D09B61FF>Dasandro1988</color> kam krank und schwach zur Welt. Ihre Eltern glaubten, dass sie dem Stamm eine Last sein würde und setzten sie den Elementen aus. Doch irgendwie überlebte sie.\r\n\r\nNahkampf: +3\r\nHandwerk: +3\r\nSozial: -2"
+      },
+      "adulthood": {
+        "title": "Buddlerin",
+        "description": "<color=#D09B61FF>Dasandro1988</color> arbeitete in Minen und Höhlen, und schuf Hohlräume, in denen man Gegenstände lagern und sich vor Gefahren verstecken konnte. Dank ihrer Arbeit fanden ihre Freunde bei vielen Gelegenheiten Unterschlupf.\r\n\r\nBergbau: +8"
+      },
+      "traits": [
+        "Aufreibend"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 11,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 5,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Asthma (leicht)",
+          "part": "Rechter Lungenflügel"
+        },
+        {
+          "label": "Asthma (leicht)",
+          "part": "Linker Lungenflügel"
+        },
+        {
+          "label": "Künstliches Herz",
+          "part": "Herz"
+        }
+      ],
+      "weapon": null,
+      "apparel": [
+        "Stammeskleidung aus Stoff (normal)",
+        "Jacke aus Stoff (normal)",
+        "Schlappmütze aus Stoff (normal)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p50513",
+          "opinion": -15,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 40,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -25,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -10,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -15,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 0,
+      "killsAnimals": 0,
+      "daysAsColonist": 0,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p52659",
+      "name": "F4Bl",
+      "nameFirst": "Choco",
+      "nameNick": "F4Bl",
+      "nameLast": "Busto",
+      "title": "Späherin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 20,
+      "ageChronological": 34,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 58,
+      "childhood": {
+        "title": "Plünderin",
+        "description": "Als Kind entzog sich <color=#D09B61FF>F4Bl</color> dem Alltag, um in Wracks und Ruinen nach Schätzen zu graben. Ihre angeborene Neugier brachte ihr viel Ärger, aber auch viele interessante Funde ein.\r\n\r\nBergbau: +3\r\nIntellekt: +3\r\n\r\nTransport deaktiviert\r\nReinigen deaktiviert"
+      },
+      "adulthood": {
+        "title": "Späherin",
+        "description": "Seit ihr Stamm Kontakt zu den Außenweltlern hatte, verdingte sich <color=#D09B61FF>F4Bl</color> als Fremdenführerin. Durch den häufigen Kontakt mit alter Technologie war sie bestens mit den antiken Maschinen vertraut.\r\n\r\nFernkampf: +2\r\nSozial: +2\r\nIntellekt: +2"
+      },
+      "traits": [
+        "Jogger",
+        "Weichei",
+        "Drogen-Faszination"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 10,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 9,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 11,
+          "passion": "Interesse",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": "Recurvebogen (gut 99%)",
+      "apparel": [
+        "Hose aus Stoff (normal 88%)",
+        "Hemd aus Großkatzenfell (normal 84%)",
+        "Burka aus Muffalowolle (gut 85%)",
+        "Schlappmütze aus Stoff (normal 86%)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 16,
+          "relations": []
+        },
+        {
+          "otherId": "p50513",
+          "opinion": 27,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 52,
+          "relations": []
+        },
+        {
+          "otherId": "p89370",
+          "opinion": 14,
+          "relations": []
+        },
+        {
+          "otherId": "p1190",
+          "opinion": 10,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -20,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 7,
+      "killsAnimals": 21,
+      "daysAsColonist": 27,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p1059",
+      "name": "falkonhawkreal",
+      "nameFirst": "Comulo",
+      "nameNick": "falkonhawkreal",
+      "nameLast": "Comboa",
+      "title": "Einsiedlerin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 30,
+      "ageChronological": 30,
+      "xenotype": "Normal",
+      "statusLabel": "mit einer Karawane unterwegs",
+      "mood": 75,
+      "childhood": {
+        "title": "Ausgesetztes Kind",
+        "description": "<color=#D09B61FF>Falkonhawkreal</color> kam krank und schwach zur Welt. Ihre Eltern glaubten, dass sie dem Stamm eine Last sein würde und setzten sie den Elementen aus. Doch irgendwie überlebte sie.\r\n\r\nNahkampf: +3\r\nHandwerk: +3\r\nSozial: -2"
+      },
+      "adulthood": {
+        "title": "Einsiedlerin",
+        "description": "<color=#D09B61FF>Falkonhawkreal</color> konnte mit dem Stammesrat und den jährlichen Festen nie viel anfangen. Sie bevorzugte die weiten Ebenen und das Pfeifen des Windes zwischen den Felsen.\n\nAb und zu besuchte sie ihren Stamm, aber die meiste Zeit sorgte sie für sich selbst, dank der Überlebenstechniken, die sie sich angeeignet hatte.\r\n\r\nFernkampf: +3\r\nNahkampf: +2\r\nKonstruktion: +1\r\nPflanzen: +5\r\n\r\nWärterarbeit deaktiviert\r\nKinderpflege deaktiviert\r\nVerarzten: Kranke Patienten besuchen deaktiviert"
+      },
+      "traits": [
+        "Neurotisch",
+        "Wunderschön",
+        "Körpermodifizierer"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 11,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 11,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Bergbau",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Kochen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Pflanzen",
+          "level": 10,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 8,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 0,
+          "passion": "Interesse",
+          "disabled": true
+        },
+        {
+          "name": "Kunst",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": "Revolver (gut)",
+      "apparel": [
+        "Stammeskleidung aus Megafaultierwolle (normal 91%)",
+        "Parka aus Stoff (gut 97%)",
+        "Schlappmütze aus Stoff (normal 86%)"
+      ],
+      "relations": [
+        {
+          "label": "Ehemann",
+          "otherId": "p1190"
+        }
+      ],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 21,
+          "relations": []
+        },
+        {
+          "otherId": "p50513",
+          "opinion": 26,
+          "relations": []
+        },
+        {
+          "otherId": "p52659",
+          "opinion": 15,
+          "relations": []
+        },
+        {
+          "otherId": "p1190",
+          "opinion": 87,
+          "relations": [
+            {
+              "def": "Spouse",
+              "label": "Ehemann"
+            }
+          ]
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -25,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -15,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": -12,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 4,
+      "killsAnimals": 39,
+      "daysAsColonist": 33.5,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p89370",
+      "name": "LoboVanDerKlatsche",
+      "nameFirst": "Xosñoca",
+      "nameNick": "LoboVanDerKlatsche",
+      "nameLast": "Codo",
+      "title": "Weber",
+      "genderLabel": "Männlich",
+      "ageBiological": 49,
+      "ageChronological": 77,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 79,
+      "childhood": {
+        "title": "Unnahbares Kind",
+        "description": "<color=#D09B61FF>LoboVanDerKlatsche</color> lernte erst zu sprechen, als er etwa fünf Jahre alt war. Auch dann blieb er lieber für sich.\n\nZum Leidwesen seiner Betreuer lief er immer wieder weg, um wochenlang in der Wildnis zu leben.\r\n\r\nNahkampf: +4\r\nHandwerk: +3\r\n\r\nWärterarbeit deaktiviert\r\nKinderpflege deaktiviert\r\nVerarzten: Kranke Patienten besuchen deaktiviert"
+      },
+      "adulthood": {
+        "title": "Weber",
+        "description": "<color=#D09B61FF>LoboVanDerKlatsche</color> verstand es, aus Wolle, Pflanzenfasern und natürlichen Farbstoffen schöne Kleidungsstücke für seine Sippe zu fertigen. Seine Handarbeiten waren ein begehrtes Handelsgut in anderen Siedlungen.\r\n\r\nPflanzen: +2\r\nHandwerk: +6"
+      },
+      "traits": [
+        "Pyromane",
+        "Eiserner Wille"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 9,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 7,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 11,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": "Speer aus Stahl (normal)",
+      "apparel": [
+        "Stammeskleidung aus Blaufell (schlecht 96%)",
+        "Parka aus dickem Fell (normal 97%)",
+        "Schlappmütze aus Stoff (normal 85%)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 52,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 40,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": 32,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -20,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": 12,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 0,
+      "killsAnimals": 4,
+      "daysAsColonist": 24.2,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p1190",
+      "name": "Lycan_Lynx",
+      "nameFirst": "Nele",
+      "nameNick": "Lycan_Lynx",
+      "nameLast": "Legua",
+      "title": "Heiler",
+      "genderLabel": "Männlich",
+      "ageBiological": 38,
+      "ageChronological": 38,
+      "xenotype": "Normal",
+      "statusLabel": "mit einer Karawane unterwegs",
+      "mood": 87,
+      "childhood": {
+        "title": "Höhlenkind",
+        "description": "<color=#D09B61FF>Lycan_Lynx</color> wuchs in einem großen und komplexen Höhlensystem auf, das sich tief in einen Berghang hinein erstreckte. Er half den Erwachsenen bei der Instandhaltung und Verbesserung der tiefen Höhlen.\r\n\r\nKonstruktion: +3\r\nBergbau: +3"
+      },
+      "adulthood": {
+        "title": "Heiler",
+        "description": "Als der älteste Heiler seines Stammes bei einem Überfall getötet wurde, übernahm <color=#D09B61FF>Lycan_Lynx</color> dessen Aufgabe. Er verbrachte seine Tage damit, Kräuter und Mineralien in der Nähe zu sammeln, um daraus erstaunlich wirksame Heilmittel zu machen.\r\n\r\nPflanzen: +3\r\nMedizin: +5"
+      },
+      "traits": [
+        "Stubenhocker"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 13,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 8,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 6,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 9,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [],
+      "weapon": "Ikwa aus Stahl (normal 83%)",
+      "apparel": [
+        "Stammeskleidung aus Blaufell (gut 99%)",
+        "Parka aus Stoff (normal 88%)",
+        "Schlappmütze aus Stoff (normal 79%)"
+      ],
+      "relations": [
+        {
+          "label": "Ehefrau",
+          "otherId": "p1059"
+        }
+      ],
+      "social": [
+        {
+          "otherId": "p50513",
+          "opinion": 27,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 100,
+          "relations": [
+            {
+              "def": "Spouse",
+              "label": "Ehefrau"
+            }
+          ]
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -37,
+          "relations": []
+        },
+        {
+          "otherId": "p230492",
+          "opinion": 38,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -13,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -15,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 1,
+      "killsAnimals": 1,
+      "daysAsColonist": 33.5,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p1027",
+      "name": "maxztt",
+      "nameFirst": "Guasea",
+      "nameNick": "maxztt",
+      "nameLast": "Matovexaño",
+      "title": "Brettschneider",
+      "genderLabel": "Männlich",
+      "ageBiological": 42,
+      "ageChronological": 42,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 86,
+      "childhood": {
+        "title": "Einziger Überlebender",
+        "description": "<color=#D09B61FF>Maxztt</color>s kompletter Stamm wurde bei einem Überfall ausgelöscht. Obwohl er von einem anderen Stamm adoptiert wurde, war er seelisch gezeichnet und zog es vor, in der Nähe seines Zuhauses zu bleiben, zu kochen und die Felder zu bestellen.\r\n\r\nKochen: +3\r\nPflanzen: +3\r\n\r\nJagen deaktiviert"
+      },
+      "adulthood": {
+        "title": "Brettschneider",
+        "description": "<color=#D09B61FF>Maxztt</color> half seinem Stamm, riesige Holzstrukturen zu bauen, indem er Baumstämme zu robusten Brettern schnitt. <color=#D09B61FF>Maxztt</color> entwickelte ein feines Verständnis dafür, wie Holz wächst und gespalten wird.\r\n\r\nNahkampf: +3\r\nPflanzen: +6"
+      },
+      "traits": [
+        "Gruselige Atmung",
+        "Misogynist",
+        "Neidisch"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Nahkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Konstruktion",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 11,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 14,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 5,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": null,
+      "apparel": [
+        "Stammeskleidung aus Schafwolle (gut 84%)",
+        "Parka aus Stoff (normal 96%)",
+        "Stammeskopftuch aus Teufelsgarn (gut 98%)"
+      ],
+      "relations": [
+        {
+          "label": "Tante",
+          "otherId": "p230492"
+        }
+      ],
+      "social": [
+        {
+          "otherId": "p50513",
+          "opinion": 17,
+          "relations": []
+        },
+        {
+          "otherId": "p251333",
+          "opinion": -25,
+          "relations": []
+        },
+        {
+          "otherId": "p52659",
+          "opinion": 11,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 15,
+          "relations": []
+        },
+        {
+          "otherId": "p89370",
+          "opinion": 42,
+          "relations": []
+        },
+        {
+          "otherId": "p230492",
+          "opinion": -19,
+          "relations": [
+            {
+              "def": "UncleOrAunt",
+              "label": "Tante"
+            }
+          ]
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -13,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -44,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": -10,
+          "relations": []
+        }
+      ],
+      "familyOutside": [
+        {
+          "ref": "x1089",
+          "name": "Haruto",
+          "def": "Parent",
+          "label": "Vater",
+          "dead": false
+        },
+        {
+          "ref": "x1087",
+          "name": "Anya",
+          "def": "Parent",
+          "label": "Mutter",
+          "dead": false
+        },
+        {
+          "ref": "x230493",
+          "name": "Boyd",
+          "def": "Grandparent",
+          "label": "Großmutter",
+          "dead": false
+        }
+      ],
+      "killsHumanlike": 0,
+      "killsAnimals": 0,
+      "daysAsColonist": 33.5,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p230492",
+      "name": "mayday_10_7",
+      "nameFirst": "Ivy",
+      "nameNick": "mayday_10_7",
+      "nameLast": "Collins",
+      "title": "Wissenshüterin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 28,
+      "ageChronological": 54,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 59,
+      "childhood": {
+        "title": "Einzige Überlebende",
+        "description": "<color=#D09B61FF>Mayday_10_7</color>s kompletter Stamm wurde bei einem Überfall ausgelöscht. Obwohl sie von einem anderen Stamm adoptiert wurde, war sie seelisch gezeichnet und zog es vor, in der Nähe ihres Zuhauses zu bleiben, zu kochen und die Felder zu bestellen.\r\n\r\nKochen: +3\r\nPflanzen: +3\r\n\r\nJagen deaktiviert"
+      },
+      "adulthood": {
+        "title": "Wissenshüterin",
+        "description": "<color=#D09B61FF>Mayday_10_7</color> entstammte einer langen Ahnenreihe von Wissenshütern in ihrem Stamm. Allabendlich gab sie am Lagerfeuer altes Wissen und Lebensweisheiten in Form von Geschichten weiter.\r\n\r\nKunst: +2\r\nSozial: +3\r\nIntellekt: +2"
+      },
+      "traits": [
+        "Neidisch"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Nahkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Konstruktion",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 6,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 5,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Stichnarbe",
+          "part": "Linker Arm"
+        },
+        {
+          "label": "Prellung (Mensch, Faust)",
+          "part": "Torso"
+        },
+        {
+          "label": "Psychittoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": null,
+      "apparel": [
+        "Stammeskleidung aus Blaufell (gut 96%)",
+        "Parka aus Glattleder (normal 89%)",
+        "Schlappmütze aus Stoff (normal 89%)"
+      ],
+      "relations": [
+        {
+          "label": "Neffe",
+          "otherId": "p1027"
+        }
+      ],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 28,
+          "relations": []
+        },
+        {
+          "otherId": "p50513",
+          "opinion": -14,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 52,
+          "relations": []
+        },
+        {
+          "otherId": "p89370",
+          "opinion": -11,
+          "relations": []
+        },
+        {
+          "otherId": "p1190",
+          "opinion": 38,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": 2,
+          "relations": [
+            {
+              "def": "NephewOrNiece",
+              "label": "Neffe"
+            }
+          ]
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -10,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -15,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": -62,
+          "relations": []
+        },
+        {
+          "otherId": "p248811",
+          "opinion": 38,
+          "relations": []
+        }
+      ],
+      "familyOutside": [
+        {
+          "ref": "x1087",
+          "name": "Anya",
+          "def": "Sibling",
+          "label": "Schwester",
+          "dead": false
+        },
+        {
+          "ref": "x230493",
+          "name": "Boyd",
+          "def": "Parent",
+          "label": "Mutter",
+          "dead": false
+        }
+      ],
+      "killsHumanlike": 0,
+      "killsAnimals": 0,
+      "daysAsColonist": 8.9,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p1030",
+      "name": "SirVivalAlpaka",
+      "nameFirst": "Gabela",
+      "nameNick": "SirVivalAlpaka",
+      "nameLast": "Dorgolán",
+      "title": "Absturzkind",
+      "genderLabel": "Männlich",
+      "ageBiological": 17,
+      "ageChronological": 16,
+      "xenotype": "Normal",
+      "statusLabel": "mit einer Karawane unterwegs",
+      "mood": 73,
+      "childhood": {
+        "title": "Absturzkind",
+        "description": "Als Baby war <color=#D09B61FF>SirVivalAlpaka</color> der einzige Überlebende eines tödlichen Raumschiffabsturzes. Ein vorbeiziehender Stamm fand ihn in den Trümmern und nahm ihn in seine Obhut.\r\n\r\nSozial: +3\r\nIntellekt: +2"
+      },
+      "adulthood": null,
+      "traits": [
+        "Psychopath",
+        "Neidisch",
+        "Kannibale"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 9,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 6,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 9,
+          "passion": "Leidenschaft",
+          "disabled": false
+        }
+      ],
+      "health": [],
+      "weapon": "Pistole (gut)",
+      "apparel": [
+        "Stammeskleidung aus Stoff (normal 86%)",
+        "Parka aus Stoff (normal 88%)",
+        "Turban aus Alpakawolle (normal 98%)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p1059",
+          "opinion": 48,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -29,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -15,
+          "relations": []
+        }
+      ],
+      "familyOutside": [
+        {
+          "ref": "x1048",
+          "name": "Combarro",
+          "def": "Parent",
+          "label": "Vater",
+          "dead": false
+        },
+        {
+          "ref": "x1045",
+          "name": "Colbanraalo",
+          "def": "Sibling",
+          "label": "Bruder",
+          "dead": false
+        },
+        {
+          "ref": "x1046",
+          "name": "Fuba",
+          "def": "Parent",
+          "label": "Mutter",
+          "dead": false
+        }
+      ],
+      "killsHumanlike": 7,
+      "killsAnimals": 4,
+      "daysAsColonist": 33.5,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p229889",
+      "name": "treakorizor",
+      "nameFirst": "Gopow",
+      "nameNick": "treakorizor",
+      "nameLast": "Buopp",
+      "title": "Holzfällerin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 56,
+      "ageChronological": 56,
+      "xenotype": "Schweinehaut",
+      "statusLabel": "in der Kolonie",
+      "mood": 66,
+      "childhood": {
+        "title": "Kränkliches Kind",
+        "description": "Als Kind litt <color=#D09B61FF>treakorizor</color> an einer seltenen Krankheit. In einer Krankenstation unter Quarantäne gestellt, hatte sie nur wenig menschlichen Kontakt und körperliche Bewegung. Allerdings konnte sie sich in der sterilen Umgebung intensiv mit Wissenschaft und Medizin vertraut machen.\r\n\r\nNahkampf: -2\r\nKonstruktion: -2\r\nMedizin: +5\r\nSozial: -2\r\nIntellekt: +4"
+      },
+      "adulthood": {
+        "title": "Holzfällerin",
+        "description": "<color=#D09B61FF>Treakorizor</color> fällte Bäume und sammelte Holz auf hügeligen Pässen und in Schluchten. Dabei lernte sie nicht nur, wie man Bäume sicher fällt, sondern auch, wie man den Wald pflegt und gesund erhält.\r\n\r\nPflanzen: +8"
+      },
+      "traits": [
+        "Misandrist",
+        "Psychopath",
+        "Geschickt"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 13,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 10,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 7,
+          "passion": "Interesse",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Bissnarbe",
+          "part": "Linkes Auge"
+        },
+        {
+          "label": "Stichnarbe (juckend)",
+          "part": "Linkes Bein"
+        }
+      ],
+      "weapon": "Ikwa aus Stahl (normal 78%)",
+      "apparel": [
+        "Stammeskleidung aus Stoff (normal 80%)",
+        "Parka aus Stoff (normal 92%)",
+        "Schlappmütze aus Stoff (normal 92%)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p50513",
+          "opinion": 31,
+          "relations": []
+        },
+        {
+          "otherId": "p251333",
+          "opinion": -30,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 10,
+          "relations": []
+        },
+        {
+          "otherId": "p89370",
+          "opinion": -55,
+          "relations": []
+        },
+        {
+          "otherId": "p1190",
+          "opinion": -55,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -80,
+          "relations": []
+        },
+        {
+          "otherId": "p230492",
+          "opinion": -30,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -28,
+          "relations": []
+        },
+        {
+          "otherId": "p47529",
+          "opinion": -30,
+          "relations": []
+        },
+        {
+          "otherId": "p248811",
+          "opinion": -19,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 0,
+      "killsAnimals": 1,
+      "daysAsColonist": 3.1,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p47529",
+      "name": "xKyoSatou",
+      "nameFirst": "Laño",
+      "nameNick": "xKyoSatou",
+      "nameLast": "Dabanbust",
+      "title": "Ausgräberin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 42,
+      "ageChronological": 70,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 77,
+      "childhood": {
+        "title": "Schüchternes Kind",
+        "description": "<color=#D09B61FF>XKyoSatou</color>s Eltern waren überfürsorglich und der Grund dafür, dass sie fast jeden Tag zu Hause blieb. Die meiste Zeit verbrachte sie mit Lesen und Basteln. Für soziale Aktivitäten blieb da wenig Zeit.\r\n\r\nHandwerk: +3\r\nSozial: -2\r\nIntellekt: +3"
+      },
+      "adulthood": {
+        "title": "Ausgräberin",
+        "description": "<color=#D09B61FF>XKyoSatou</color> arbeitete an Ausgrabungsstätten, um wertvolle Gegenstände und Materialien aus alten, verschütteten Ruinen zu bergen. Sie lernte, wie man Bodenschätze aufspürt und verschiedene Grabungswerkzeuge einsetzt.\r\n\r\nBergbau: +8"
+      },
+      "traits": [
+        "Körperpurist",
+        "Fleißig"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 14,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 5,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 5,
+          "passion": "Interesse",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Bissnarbe (quälend)",
+          "part": "Torso"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechter Arm"
+        },
+        {
+          "label": "Zertrümmert",
+          "part": "Rechter Oberarmknochen"
+        },
+        {
+          "label": "Zertrümmert",
+          "part": "Rechte Speiche"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechte Hand"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechter kleiner Finger"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechter Ringfinger"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechter Mittelfinger"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechter Zeigefinger"
+        },
+        {
+          "label": "Abgeschnitten",
+          "part": "Rechter Daumen"
+        },
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        }
+      ],
+      "weapon": "Recurvebogen (normal 92%)",
+      "apparel": [
+        "Stammeskleidung aus Blaufell (normal 98%)",
+        "Parka aus Stoff (normal 88%)",
+        "Schlappmütze aus Stoff (normal 78%)"
+      ],
+      "relations": [
+        {
+          "label": "Geliebter",
+          "otherId": "p93035"
+        }
+      ],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 42,
+          "relations": [
+            {
+              "def": "Lover",
+              "label": "Geliebter"
+            }
+          ]
+        },
+        {
+          "otherId": "p50513",
+          "opinion": 29,
+          "relations": []
+        },
+        {
+          "otherId": "p251333",
+          "opinion": -13,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 24,
+          "relations": []
+        },
+        {
+          "otherId": "p230492",
+          "opinion": -54,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -13,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -24,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 0,
+      "killsAnimals": 0,
+      "daysAsColonist": 33.5,
+      "viewerLinked": true,
+      "diedLabel": null
+    },
+    {
+      "id": "p248811",
+      "name": "zwergwildsau",
+      "nameFirst": "Leo",
+      "nameNick": "zwergwildsau",
+      "nameLast": "Molina",
+      "title": "Berater",
+      "genderLabel": "Männlich",
+      "ageBiological": 55,
+      "ageChronological": 82,
+      "xenotype": "Normal",
+      "statusLabel": "in der Kolonie",
+      "mood": 78,
+      "childhood": {
+        "title": "Komakind",
+        "description": "Ein Unfall in der Kindheit versetzte <color=#D09B61FF>zwergwildsau</color> in ein Koma. Er erwachte erst in seinen späten Teenagerjahren. Sein Körper hat sich nie von den Jahren der Untätigkeit erholt, aber die Menschen empfinden Mitleid mit ihm, wenn sie seine Geschichte hören.\r\n\r\nKonstruktion: -2\r\nBergbau: -2\r\nSozial: +4"
+      },
+      "adulthood": {
+        "title": "Berater",
+        "description": "Ein schreckliches Trauma als junger Erwachsener führte dazu, dass <color=#D09B61FF>zwergwildsau</color> eine schwere Essstörung entwickelte. Durch Beratung lernte er, sich gesünder zu ernähren, und beschloss, seine neuen Kenntnisse einzusetzen, um anderen bei der Bewältigung ihrer emotionalen Probleme zu helfen.\r\n\r\nSozial: +9\r\n\r\nKochen deaktiviert"
+      },
+      "traits": [
+        "Sorgfältiger Schütze",
+        "Standhaft",
+        "Frohnatur"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": true
+        },
+        {
+          "name": "Pflanzen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 5,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 15,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [],
+      "weapon": "Molotowcocktails (99%)",
+      "apparel": [
+        "Hose aus Flickenleder (schlecht 75%)",
+        "Hemd aus Schafwolle (normal 77%)",
+        "Parka aus Muffalowolle (normal 92%)",
+        "Schlappmütze aus Stoff (normal 89%)"
+      ],
+      "relations": [],
+      "social": [
+        {
+          "otherId": "p93035",
+          "opinion": 26,
+          "relations": []
+        },
+        {
+          "otherId": "p50513",
+          "opinion": -15,
+          "relations": []
+        },
+        {
+          "otherId": "p1059",
+          "opinion": 40,
+          "relations": []
+        },
+        {
+          "otherId": "p1027",
+          "opinion": -25,
+          "relations": []
+        },
+        {
+          "otherId": "p230492",
+          "opinion": 28,
+          "relations": []
+        },
+        {
+          "otherId": "p1030",
+          "opinion": -10,
+          "relations": []
+        },
+        {
+          "otherId": "p229889",
+          "opinion": -55,
+          "relations": []
+        }
+      ],
+      "familyOutside": [],
+      "killsHumanlike": 0,
+      "killsAnimals": 0,
+      "daysAsColonist": 4.1,
+      "viewerLinked": true,
+      "diedLabel": null
+    }
+  ],
+  "deceased": [
+    {
+      "id": "p50492",
+      "name": "arktossgaming",
+      "nameFirst": "Ñotas",
+      "nameNick": "arktossgaming",
+      "nameLast": "Gorocrou",
+      "title": "Brettschneider",
+      "genderLabel": "Männlich",
+      "ageBiological": 25,
+      "ageChronological": 80,
+      "xenotype": "Normal",
+      "statusLabel": "verstorben",
+      "mood": null,
+      "childhood": {
+        "title": "Ausgesetztes Kind",
+        "description": "<color=#D09B61FF>Arktossgaming</color> kam krank und schwach zur Welt. Seine Eltern glaubten, dass er dem Stamm eine Last sein würde und setzten ihn den Elementen aus. Doch irgendwie überlebte er.\r\n\r\nNahkampf: +3\r\nHandwerk: +3\r\nSozial: -2"
+      },
+      "adulthood": {
+        "title": "Brettschneider",
+        "description": "<color=#D09B61FF>Arktossgaming</color> half seinem Stamm, riesige Holzstrukturen zu bauen, indem er Baumstämme zu robusten Brettern schnitt. <color=#D09B61FF>Arktossgaming</color> entwickelte ein feines Verständnis dafür, wie Holz wächst und gespalten wird.\r\n\r\nNahkampf: +3\r\nPflanzen: +6"
+      },
+      "traits": [
+        "Abstinenzler"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 8,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 11,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 9,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 5,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Abgeschlagen",
+          "part": "Rechter Ringzeh"
+        },
+        {
+          "label": "Schnitt",
+          "part": "Hals"
+        }
+      ],
+      "weapon": null,
+      "apparel": [],
+      "relations": [],
+      "social": [],
+      "familyOutside": [
+        {
+          "ref": "x230129",
+          "name": "Grüne Schnecke",
+          "def": "Child",
+          "label": "Sohn",
+          "dead": false
+        }
+      ],
+      "killsHumanlike": 2,
+      "killsAnimals": 0,
+      "daysAsColonist": 8.1,
+      "viewerLinked": false,
+      "diedLabel": null
+    },
+    {
+      "id": "p91007",
+      "name": "DaSandro1988",
+      "nameFirst": "Emily",
+      "nameNick": "DaSandro1988",
+      "nameLast": "Guest",
+      "title": "Musikalisches Kind",
+      "genderLabel": "Weiblich",
+      "ageBiological": 15,
+      "ageChronological": 14,
+      "xenotype": "Normal",
+      "statusLabel": "verstorben",
+      "mood": null,
+      "childhood": {
+        "title": "Musikalisches Kind",
+        "description": "Als Kind war <color=#D09B61FF>DaSandro1988</color> begabt darin, Musikinstrumente zu spielen und zu singen. Sie erhielt eine fachkundige Ausbildung und liebte es, bei Aufführungen und Konzerten aufzutreten, auch wenn sie das überschwängliche Lob, das sie erhielt, ein wenig selbstverliebt machte.\r\n\r\nKunst: +5\r\nSozial: -2"
+      },
+      "adulthood": null,
+      "traits": [
+        "Drogen-Interesse"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 6,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 9,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 3,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 6,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 3,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Ambrosiatoleranz (gering)",
+          "part": null
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechte Schulter"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        },
+        {
+          "label": "Blutverlust (extrem)",
+          "part": null
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Hals"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechter Arm"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechte Hand"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Biss (Ratte, Zähne)",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Linker Arm"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Linke Schulter"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechte Schulter"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechter Fuß"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Linke Schulter"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Linke Schulter"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Linker Arm"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Linke Schulter"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Kratzer (Ratte, Pfötchen)",
+          "part": "Torso"
+        }
+      ],
+      "weapon": null,
+      "apparel": [
+        "Hemd aus Bisonwolle (normal 84% V)",
+        "Hose aus Bisonwolle (normal 54% V)",
+        "Parka aus Alpakawolle (gut 92% V)",
+        "Mütze aus Syngarn (schlecht 65% V)"
+      ],
+      "relations": [],
+      "social": [],
+      "familyOutside": [],
+      "killsHumanlike": 3,
+      "killsAnimals": 1,
+      "daysAsColonist": 22,
+      "viewerLinked": false,
+      "diedLabel": null
+    },
+    {
+      "id": "p52077",
+      "name": "f4bl",
+      "nameFirst": "Camba",
+      "nameNick": "f4bl",
+      "nameLast": "Busto",
+      "title": "Pflanzensammlerin",
+      "genderLabel": "Weiblich",
+      "ageBiological": 37,
+      "ageChronological": 133,
+      "xenotype": "Normal",
+      "statusLabel": "verstorben",
+      "mood": null,
+      "childhood": {
+        "title": "Höhlenkind",
+        "description": "<color=#D09B61FF>F4bl</color> wuchs in einem großen und komplexen Höhlensystem auf, das sich tief in einen Berghang hinein erstreckte. Sie half den Erwachsenen bei der Instandhaltung und Verbesserung der tiefen Höhlen.\r\n\r\nKonstruktion: +3\r\nBergbau: +3"
+      },
+      "adulthood": {
+        "title": "Pflanzensammlerin",
+        "description": "Mit ihrem Wissen über Pflanzen, Wurzeln und Beeren konnte <color=#D09B61FF>f4bl</color> auch in den kargsten Landschaften Nahrung finden. Sie hielt sich von Tieren fern.\r\n\r\nPflanzen: +8\r\nTiere: -2"
+      },
+      "traits": [
+        "Stubenhocker",
+        "Freundlich",
+        "Körperpurist"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 5,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 10,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 4,
+          "passion": "Interesse",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Prellung (Mensch, Faust)",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Bruch (Mensch, Faust)",
+          "part": "Rechter Oberschenkel"
+        },
+        {
+          "label": "Prellung (Keule, Kopf)",
+          "part": "Linker Arm"
+        },
+        {
+          "label": "Prellung (Keule, Kopf)",
+          "part": "Linker Arm"
+        },
+        {
+          "label": "Prellung (Keule, Kopf)",
+          "part": "Torso"
+        },
+        {
+          "label": "Prellung (Keule, Kopf)",
+          "part": "Torso"
+        },
+        {
+          "label": "Prellung (Mensch, Faust)",
+          "part": "Linkes Bein"
+        },
+        {
+          "label": "Stich (Ikwa, Kopf)",
+          "part": "Magen"
+        },
+        {
+          "label": "Stich (Ikwa, Kopf)",
+          "part": "Torso"
+        },
+        {
+          "label": "Prellung (Keule, Kopf)",
+          "part": "Torso"
+        }
+      ],
+      "weapon": null,
+      "apparel": [
+        "Stammeskleidung aus Stoff (normal 56% V)",
+        "Parka aus Stoff (normal 69% V)",
+        "Schlappmütze aus Stoff (normal 59% V)"
+      ],
+      "relations": [],
+      "social": [],
+      "familyOutside": [],
+      "killsHumanlike": 0,
+      "killsAnimals": 0,
+      "daysAsColonist": 0.4,
+      "viewerLinked": false,
+      "diedLabel": null
+    },
+    {
+      "id": "p1033",
+      "name": "xenondead",
+      "nameFirst": "Caroscu",
+      "nameNick": "xenondead",
+      "nameLast": "Curba",
+      "title": "Gräber",
+      "genderLabel": "Männlich",
+      "ageBiological": 41,
+      "ageChronological": 42,
+      "xenotype": "Normal",
+      "statusLabel": "verstorben",
+      "mood": null,
+      "childhood": {
+        "title": "Ausgesetztes Kind",
+        "description": "<color=#D09B61FF>Xenondead</color> kam krank und schwach zur Welt. Seine Eltern glaubten, dass er dem Stamm eine Last sein würde und setzten ihn den Elementen aus. Doch irgendwie überlebte er.\r\n\r\nNahkampf: +3\r\nHandwerk: +3\r\nSozial: -2"
+      },
+      "adulthood": {
+        "title": "Gräber",
+        "description": "<color=#D09B61FF>Xenondead</color> meißelte sich durch Hügel und Berge, um Wohnräume zu schaffen und Erze abzubauen. Er wurde gut darin, sich durch Stein zu hacken und Höhlenwände abzustützen.\r\n\r\nKonstruktion: +2\r\nBergbau: +6"
+      },
+      "traits": [
+        "Stubenhocker",
+        "Einsiedler"
+      ],
+      "skills": [
+        {
+          "name": "Fernkampf",
+          "level": 3,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Nahkampf",
+          "level": 7,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Konstruktion",
+          "level": 7,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Bergbau",
+          "level": 8,
+          "passion": "Leidenschaft",
+          "disabled": false
+        },
+        {
+          "name": "Kochen",
+          "level": 4,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Pflanzen",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Tiere",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Handwerk",
+          "level": 8,
+          "passion": "Interesse",
+          "disabled": false
+        },
+        {
+          "name": "Kunst",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Medizin",
+          "level": 2,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Sozial",
+          "level": 0,
+          "passion": "keine",
+          "disabled": false
+        },
+        {
+          "name": "Intellekt",
+          "level": 1,
+          "passion": "keine",
+          "disabled": false
+        }
+      ],
+      "health": [
+        {
+          "label": "Alte Schussverletzung (juckend)",
+          "part": "Torso"
+        },
+        {
+          "label": "Rauchblatttoleranz (gering)",
+          "part": null
+        },
+        {
+          "label": "Bruch (Ikwa, Kopf)",
+          "part": "Becken"
+        },
+        {
+          "label": "Stich (Ikwa, Kopf)",
+          "part": "Torso"
+        },
+        {
+          "label": "Blutverlust (extrem)",
+          "part": null
+        },
+        {
+          "label": "Prellung (Ikwa, Griff)",
+          "part": "Torso"
+        },
+        {
+          "label": "Bruch (Ikwa, Griff)",
+          "part": "Becken"
+        },
+        {
+          "label": "Bruch (Ikwa, Klinge)",
+          "part": "Rechtes Schienbein"
+        },
+        {
+          "label": "Schnitt (Ikwa, Klinge)",
+          "part": "Rechter Fuß"
+        },
+        {
+          "label": "Schnitt (Ikwa, Klinge)",
+          "part": "Rechtes Bein"
+        },
+        {
+          "label": "Unterernährung (trivial)",
+          "part": null
+        }
+      ],
+      "weapon": null,
+      "apparel": [
+        "Stammeskleidung aus Stoff (normal 84% V)",
+        "Schlappmütze aus Stoff (normal 90% V)"
+      ],
+      "relations": [],
+      "social": [],
+      "familyOutside": [
+        {
+          "ref": "x1055",
+          "name": "Bortox",
+          "def": "Parent",
+          "label": "Vater",
+          "dead": false
+        },
+        {
+          "ref": "x1052",
+          "name": "Grünes Nashorn",
+          "def": "Sibling",
+          "label": "Bruder",
+          "dead": false
+        },
+        {
+          "ref": "x1053",
+          "name": "Missy",
+          "def": "Parent",
+          "label": "Mutter",
+          "dead": false
+        }
+      ],
+      "killsHumanlike": 2,
+      "killsAnimals": 2,
+      "daysAsColonist": 7,
+      "viewerLinked": true,
+      "diedLabel": null
+    }
+  ],
+  "wiki": {
+    "Drogen-Faszination": "Chemical fascination",
+    "Fernkampf": "Shooting",
+    "Nahkampf": "Melee",
+    "Konstruktion": "Construction",
+    "Bergbau": "Mining",
+    "Kochen": "Cooking",
+    "Pflanzen": "Plants",
+    "Tiere": "Animals",
+    "Handwerk": "Crafting",
+    "Kunst": "Artistic",
+    "Medizin": "Medical",
+    "Sozial": "Social",
+    "Intellekt": "Intellectual",
+    "Alte Schussverletzung": "Gunshot",
+    "Ambrosiatoleranz (gering)": "Ambrosia tolerance",
+    "Speer aus Stahl (gut)": "Spear",
+    "Hemd aus Schafwolle (normal 92%)": "Button-down shirt",
+    "Hose aus Stoff (normal 89%)": "Pants",
+    "Parka aus Stoff (normal 94%)": "Parka",
+    "Helm aus Stahl (normal 96%)": "Simple helmet",
+    "Normal": "Baseliner",
+    "Raufbold": "Brawler",
+    "Bissnarbe": "Bite",
+    "Zertrümmert": "Missing body part",
+    "Stammeskleidung aus Blaufell (normal 99%)": "Tribalwear",
+    "Parka aus Stoff (gut 92%)": "Parka",
+    "Schlappmütze aus Stoff (normal 84%)": "Flophat",
+    "Aufreibend": "Abrasive",
+    "Asthma (leicht)": "Asthma",
+    "Künstliches Herz": "Prosthetic heart",
+    "Stammeskleidung aus Stoff (normal)": "Tribalwear",
+    "Jacke aus Stoff (normal)": "Jacket",
+    "Schlappmütze aus Stoff (normal)": "Flophat",
+    "Jogger": "Jogger",
+    "Weichei": "Wimp",
+    "Recurvebogen (gut 99%)": "Recurve bow",
+    "Hose aus Stoff (normal 88%)": "Pants",
+    "Hemd aus Großkatzenfell (normal 84%)": "Button-down shirt",
+    "Burka aus Muffalowolle (gut 85%)": "Burka",
+    "Schlappmütze aus Stoff (normal 86%)": "Flophat",
+    "Neurotisch": "Neurotic",
+    "Wunderschön": "Beautiful",
+    "Körpermodifizierer": "Body modder",
+    "Revolver (gut)": "Revolver",
+    "Stammeskleidung aus Megafaultierwolle (normal 91%)": "Tribalwear",
+    "Parka aus Stoff (gut 97%)": "Parka",
+    "Pyromane": "Pyromaniac",
+    "Eiserner Wille": "Iron-willed",
+    "Speer aus Stahl (normal)": "Spear",
+    "Stammeskleidung aus Blaufell (schlecht 96%)": "Tribalwear",
+    "Parka aus dickem Fell (normal 97%)": "Parka",
+    "Schlappmütze aus Stoff (normal 85%)": "Flophat",
+    "Stubenhocker": "Undergrounder",
+    "Ikwa aus Stahl (normal 83%)": "Ikwa",
+    "Stammeskleidung aus Blaufell (gut 99%)": "Tribalwear",
+    "Parka aus Stoff (normal 88%)": "Parka",
+    "Schlappmütze aus Stoff (normal 79%)": "Flophat",
+    "Gruselige Atmung": "Creepy breathing",
+    "Misogynist": "Misogynist",
+    "Neidisch": "Jealous",
+    "Stammeskleidung aus Schafwolle (gut 84%)": "Tribalwear",
+    "Parka aus Stoff (normal 96%)": "Parka",
+    "Stammeskopftuch aus Teufelsgarn (gut 98%)": "Tribal headdress",
+    "Stichnarbe": "Stab",
+    "Prellung (Mensch, Faust)": "Bruise",
+    "Psychittoleranz (gering)": "Psychite tolerance",
+    "Stammeskleidung aus Blaufell (gut 96%)": "Tribalwear",
+    "Parka aus Glattleder (normal 89%)": "Parka",
+    "Schlappmütze aus Stoff (normal 89%)": "Flophat",
+    "Psychopath": "Psychopath",
+    "Kannibale": "Cannibal",
+    "Pistole (gut)": "Autopistol",
+    "Stammeskleidung aus Stoff (normal 86%)": "Tribalwear",
+    "Turban aus Alpakawolle (normal 98%)": "Headwrap",
+    "Misandrist": "Misandrist",
+    "Geschickt": "Nimble",
+    "Stichnarbe (juckend)": "Stab",
+    "Ikwa aus Stahl (normal 78%)": "Ikwa",
+    "Stammeskleidung aus Stoff (normal 80%)": "Tribalwear",
+    "Parka aus Stoff (normal 92%)": "Parka",
+    "Schlappmütze aus Stoff (normal 92%)": "Flophat",
+    "Schweinehaut": "Pigskin",
+    "Körperpurist": "Body purist",
+    "Fleißig": "Industrious",
+    "Bissnarbe (quälend)": "Bite",
+    "Abgeschnitten": "Missing body part",
+    "Recurvebogen (normal 92%)": "Recurve bow",
+    "Stammeskleidung aus Blaufell (normal 98%)": "Tribalwear",
+    "Schlappmütze aus Stoff (normal 78%)": "Flophat",
+    "Sorgfältiger Schütze": "Careful shooter",
+    "Standhaft": "Steadfast",
+    "Frohnatur": "Sanguine",
+    "Molotowcocktails (99%)": "Molotov cocktails",
+    "Hose aus Flickenleder (schlecht 75%)": "Pants",
+    "Hemd aus Schafwolle (normal 77%)": "Button-down shirt",
+    "Parka aus Muffalowolle (normal 92%)": "Parka",
+    "Abstinenzler": "Teetotaler",
+    "Abgeschlagen": "Missing body part",
+    "Schnitt": "Cut",
+    "Drogen-Interesse": "Chemical interest",
+    "Kratzer (Ratte, Pfötchen)": "Scratch",
+    "Blutverlust (extrem)": "Blood loss",
+    "Biss (Ratte, Zähne)": "Bite",
+    "Hemd aus Bisonwolle (normal 84% V)": "Button-down shirt",
+    "Hose aus Bisonwolle (normal 54% V)": "Pants",
+    "Parka aus Alpakawolle (gut 92% V)": "Parka",
+    "Mütze aus Syngarn (schlecht 65% V)": "Tuque",
+    "Freundlich": "Kind",
+    "Bruch (Mensch, Faust)": "Crack",
+    "Prellung (Keule, Kopf)": "Bruise",
+    "Stich (Ikwa, Kopf)": "Stab",
+    "Stammeskleidung aus Stoff (normal 56% V)": "Tribalwear",
+    "Parka aus Stoff (normal 69% V)": "Parka",
+    "Schlappmütze aus Stoff (normal 59% V)": "Flophat",
+    "Einsiedler": "Recluse",
+    "Alte Schussverletzung (juckend)": "Gunshot",
+    "Rauchblatttoleranz (gering)": "Smokeleaf tolerance",
+    "Bruch (Ikwa, Kopf)": "Crack",
+    "Prellung (Ikwa, Griff)": "Bruise",
+    "Bruch (Ikwa, Griff)": "Crack",
+    "Bruch (Ikwa, Klinge)": "Crack",
+    "Schnitt (Ikwa, Klinge)": "Cut",
+    "Unterernährung (trivial)": "Malnutrition",
+    "Stammeskleidung aus Stoff (normal 84% V)": "Tribalwear",
+    "Schlappmütze aus Stoff (normal 90% V)": "Flophat"
+  },
+  "publishedAt": "2026-12-24T00:52:28.978Z"
+}
