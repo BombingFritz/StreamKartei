@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "game": "rimworld",
+  "gameVersion": "1.7.5041 rev1065",
+  "generatedAt": "2026-12-31T00:18:27.308Z",
+  "colonyName": "Spargonien",
+  "factionName": "Die Spargeldübler",
+  "dateLabel": "14. Dezebruar 5500",
+  "daysPassed": 42,
+  "storyteller": "Cassandra Classic",
+  "difficulty": "Ums Überleben kämpfen",
+  "biome": "Borealer Nadelwald",
+  "wealth": {
+    "total": 69950,
+    "items": 37803,
+    "buildings": 14929,
+    "pawns": 17218
+  },
+  "colonists": 14,
+  "prisoners": 0,
+  "animals": 19,
+  "deceased": 5,
+  "averageMood": 71,
+  "colonyKarma": {
+    "value": -33,
+    "label": "schlecht"
+  },
+  "mods": [
+    "Harmony",
+    "[CAP] Rimworld Interactive Chat Service",
+    "I will be back",
+    "Pick Up And Haul",
+    "Twitch Companion for RimWorld",
+    "Treat Dying First"
+  ],
+  "colonyAnimals": [
+    {
+      "id": "a247317",
+      "name": null,
+      "species": "Esel",
+      "genderLabel": "Weibchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (erstes Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a247318",
+      "name": null,
+      "species": "Esel",
+      "genderLabel": "Männchen",
+      "ageBiological": 10,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a310607",
+      "name": null,
+      "species": "Esel",
+      "genderLabel": "Männchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a247317",
+      "fatherId": "a247318",
+      "health": []
+    },
+    {
+      "id": "a230353",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Männchen",
+      "ageBiological": 0,
+      "lifeStage": "Jugendlicher",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": []
+    },
+    {
+      "id": "a250788",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": []
+    },
+    {
+      "id": "a47469",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 3,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (zweites Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a92630",
+      "name": null,
+      "species": "Muffalo",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a47469",
+      "fatherId": "a47470",
+      "health": [
+        {
+          "label": "Trächtig (zweites Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a326612",
+      "name": null,
+      "species": "Pferd",
+      "genderLabel": "Weibchen",
+      "ageBiological": 14,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (erstes Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a326613",
+      "name": null,
+      "species": "Pferd",
+      "genderLabel": "Männchen",
+      "ageBiological": 20,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Stichnarbe (juckend)",
+          "part": "Rumpf"
+        }
+      ]
+    },
+    {
+      "id": "a107749",
+      "name": "Dr. No",
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 6,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Abgefroren",
+          "part": "Nase"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Rechter Hinterhuf"
+        },
+        {
+          "label": "Trächtig (drittes Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a248962",
+      "name": "Fresssack",
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Jugendlicher",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107749",
+      "fatherId": "a107747",
+      "health": [
+        {
+          "label": "Abgefroren",
+          "part": "Rechter Hinterhuf"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Nase"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Rechtes Ohr"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Linker Vorderhuf"
+        }
+      ]
+    },
+    {
+      "id": "a250335",
+      "name": "Rumpfi OhneNas",
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Jugendlicher",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107748",
+      "fatherId": "a107747",
+      "health": [
+        {
+          "label": "Abgefroren",
+          "part": "Nase"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Linker Hinterhuf"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Rechter Hinterhuf"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Linkes Ohr"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Rechter Vorderhuf"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Linker Vorderhuf"
+        }
+      ]
+    },
+    {
+      "id": "a107746",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 2,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": []
+    },
+    {
+      "id": "a107747",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Männchen",
+      "ageBiological": 5,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Abgefroren",
+          "part": "Linker Vorderhuf"
+        }
+      ]
+    },
+    {
+      "id": "a107748",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 7,
+      "lifeStage": "Erwachsener",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": null,
+      "fatherId": null,
+      "health": [
+        {
+          "label": "Trächtig (zweites Trimester)",
+          "part": null
+        }
+      ]
+    },
+    {
+      "id": "a250520",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Jugendlicher",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107746",
+      "fatherId": "a107747",
+      "health": [
+        {
+          "label": "Abgefroren",
+          "part": "Rechter Vorderhuf"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Rechter Hinterhuf"
+        },
+        {
+          "label": "Abgefroren",
+          "part": "Linker Vorderhuf"
+        }
+      ]
+    },
+    {
+      "id": "a310238",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Männchen",
+      "ageBiological": 0,
+      "lifeStage": "Jugendlicher",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107749",
+      "fatherId": "a107747",
+      "health": []
+    },
+    {
+      "id": "a325151",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Weibchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107748",
+      "fatherId": "a107747",
+      "health": []
+    },
+    {
+      "id": "a327598",
+      "name": null,
+      "species": "Ziege",
+      "genderLabel": "Männchen",
+      "ageBiological": 0,
+      "lifeStage": "Junges",
+      "trainings": [
+        "Zahmheit"
+      ],
+      "bondedWithId": null,
+      "motherId": "a107746",
+      "fatherId": "a107747",
+      "health": []
+    }
+  ],
+  "colonyAnimalsDeceased": [],
+  "colonyAnimalsTruncated": false,
+  "wiki": {
+    "Cassandra Classic": "Cassandra Classic",
+    "Ums Überleben kämpfen": "Strive to survive",
+    "Borealer Nadelwald": "Boreal forest",
+    "Muffalo": "Muffalo",
+    "Zahmheit": "Tameness",
+    "Ziege": "Goat",
+    "Abgefroren": "Missing body part",
+    "Trächtig (drittes Trimester)": "Pregnant",
+    "Trächtig (zweites Trimester)": "Pregnant",
+    "Esel": "Donkey",
+    "Trächtig (erstes Trimester)": "Pregnant",
+    "Pferd": "Horse",
+    "Stichnarbe (juckend)": "Stab"
+  },
+  "supplies": {
+    "nutrition": 230.5,
+    "groups": [
+      {
+        "key": "food",
+        "label": "Nahrung",
+        "count": 2131,
+        "value": 2032
+      },
+      {
+        "key": "meals",
+        "label": "Mahlzeiten",
+        "count": 2838,
+        "value": 4232
+      },
+      {
+        "key": "medicine",
+        "label": "Medizin",
+        "count": 15,
+        "value": 150
+      },
+      {
+        "key": "drugs",
+        "label": "Drogen",
+        "count": 68,
+        "value": 748
+      },
+      {
+        "key": "weapons",
+        "label": "Waffen",
+        "count": 34,
+        "value": 4134
+      },
+      {
+        "key": "apparel",
+        "label": "Kleidung",
+        "count": 43,
+        "value": 4110
+      },
+      {
+        "key": "resources",
+        "label": "Rohstoffe",
+        "count": 2409,
+        "value": 5118
+      },
+      {
+        "key": "silver",
+        "label": "Silber",
+        "count": 16,
+        "value": 16
+      }
+    ]
+  },
+  "publishedAt": "2026-12-31T00:18:27.381Z"
+}
